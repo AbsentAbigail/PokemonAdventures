@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using PokemonMod.GameSystems;
 using PokemonMod.Patches;
+using UnityEngine.Events;
 
 namespace PokemonMod.StatusEffectImplementations;
 
@@ -10,6 +11,13 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 {
     public CardData evolveInto;
     public CardAnimation animation;
+    
+    public static event UnityAction<Entity> OnEvolve;
+
+    private static void InvokeSuperEffectiveEvent(Entity entity)
+    {
+        OnEvolve?.Invoke(entity);
+    }
 
     public override IEnumerator Process()
     {
@@ -56,6 +64,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
         CustomStats.AddPokemonEvolved();
         CardDiscoverSystem.instance.DiscoverCard(evolvedForm);
         SaveDeckMidBattleSystem.PromptSave();
+        InvokeSuperEffectiveEvent(target);
         yield break;
     }
 

@@ -546,9 +546,13 @@
         <Compile Include="Builders\Cards\FieldEffects\Snowfall.cs"/>
         <Compile Include="Builders\Cards\Items\ApicotBerry.cs"/>
         <Compile Include="Builders\Cards\Items\AssaultVest.cs"/>
+        <Compile Include="Builders\Cards\Items\BlastoiseDoll.cs" />
         <Compile Include="Builders\Cards\Items\BluePresent.cs"/>
         <Compile Include="Builders\Cards\Items\BulletPunch.cs"/>
+        <Compile Include="Builders\Cards\Items\CharizardDoll.cs" />
+        <Compile Include="Builders\Cards\Items\ChikoritaDoll.cs" />
         <Compile Include="Builders\Cards\Items\Curry.cs"/>
+        <Compile Include="Builders\Cards\Items\CyndaquilDoll.cs" />
         <Compile Include="Builders\Cards\Items\DarkBell.cs"/>
         <Compile Include="Builders\Cards\Items\FlameOrb.cs"/>
         <Compile Include="Builders\Cards\Items\GanlonBerry.cs"/>
@@ -556,13 +560,17 @@
         <Compile Include="Builders\Cards\Items\Honey.cs"/>
         <Compile Include="Builders\Cards\Items\Item.cs"/>
         <Compile Include="Builders\Cards\Items\JabocaBerry.cs"/>
+        <Compile Include="Builders\Cards\Items\JiglypuffDoll.cs" />
         <Compile Include="Builders\Cards\Items\KasibBerry.cs"/>
+        <Compile Include="Builders\Cards\Items\LaprasDoll.cs" />
         <Compile Include="Builders\Cards\Items\LeppaBerry.cs"/>
         <Compile Include="Builders\Cards\Items\LiechiBerry.cs"/>
         <Compile Include="Builders\Cards\Items\LifeOrb.cs"/>
         <Compile Include="Builders\Cards\Items\LumBerry.cs"/>
+        <Compile Include="Builders\Cards\Items\MeowthDoll.cs" />
         <Compile Include="Builders\Cards\Items\MudBall.cs"/>
         <Compile Include="Builders\Cards\Items\OranBerry.cs"/>
+        <Compile Include="Builders\Cards\Items\PikachuDoll.cs" />
         <Compile Include="Builders\Cards\Items\PinkPresent.cs"/>
         <Compile Include="Builders\Cards\Items\Pokeball.cs"/>
         <Compile Include="Builders\Cards\Items\Potion.cs"/>
@@ -575,8 +583,10 @@
         <Compile Include="Builders\Cards\Items\SitrusBerry.cs"/>
         <Compile Include="Builders\Cards\Items\SpelonBerry.cs"/>
         <Compile Include="Builders\Cards\Items\PokeDoll.cs"/>
+        <Compile Include="Builders\Cards\Items\TotodileDoll.cs" />
         <Compile Include="Builders\Cards\Items\ToxicOrb.cs"/>
         <Compile Include="Builders\Cards\Items\AuxPowerguard.cs"/>
+        <Compile Include="Builders\Cards\Items\VenusaurDoll.cs" />
         <Compile Include="Builders\Cards\LeaderPokemon\Bayleaf.cs"/>
         <Compile Include="Builders\Cards\LeaderPokemon\Blastoise.cs"/>
         <Compile Include="Builders\Cards\LeaderPokemon\Bulbasaur.cs"/>
@@ -644,6 +654,7 @@
         <Compile Include="Builders\Keywords\Lum.cs"/>
         <Compile Include="Builders\Keywords\ParalysisResist.cs"/>
         <Compile Include="Builders\Keywords\Pokeball.cs"/>
+        <Compile Include="Builders\Keywords\PokeMerch.cs" />
         <Compile Include="Builders\Keywords\ShroomResist.cs"/>
         <Compile Include="Builders\Keywords\SleepResist.cs"/>
         <Compile Include="Builders\Keywords\Sunny.cs"/>
@@ -726,6 +737,7 @@
         <Compile Include="Builders\StatusEffects\InstantMultipleParalysisToEnemiesAndIncreaseOwnEffects.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysis.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysisSleep.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseEffects.cs" />
         <Compile Include="Builders\StatusEffects\InstantRedraw.cs"/>
         <Compile Include="Builders\StatusEffects\InstantSummonDummyToHand.cs"/>
         <Compile Include="Builders\StatusEffects\InstantSummonSubstitute.cs"/>
@@ -792,6 +804,7 @@
         <Compile Include="Builders\StatusEffects\TagTeamPunkCouple.cs"/>
         <Compile Include="Builders\StatusEffects\TakeHealthText.cs"/>
         <Compile Include="Builders\StatusEffects\TriggerAgainstWhenDemonizeApplied.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffects.cs" />
         <Compile Include="Builders\StatusEffects\WhenAllyHitGainEqualSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAnyoneParalysedDoubleAmount.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAnythingSleepdCountDown.cs"/>
@@ -815,6 +828,16 @@
         <Compile Include="Builders\StatusEffects\WhenDestroyedIncreaseCounterAndFrenzyOfElectricAndSteel.cs"/>
         <Compile Include="Builders\StatusEffects\WhenDestroyedCountAsSacrifice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenDragonWaterGhostSteelRecalledMoveThemToHand.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplyParalysisToRandomEnemy.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplyShellToRandomAlly.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplyShroomToShroomedEnemies.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplySleepToRandomEnemy.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplySnowToRandomEnemy.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplySpiceToItemsInHand.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnApplyTeethToTeethedAllies.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnDealDamageToRandomBurnedEnemy.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnGainBling.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDrawnHealAndCleanseAllies.cs" />
         <Compile Include="Builders\StatusEffects\WhenEatingBerryRestoreOwnHealth.cs"/>
         <Compile Include="Builders\StatusEffects\WhenEnemyEntersBattleApplyShroom.cs"/>
         <Compile Include="Builders\StatusEffects\WhenEnemyEntersBattleDealDamage.cs"/>
@@ -937,6 +960,7 @@
         <Compile Include="Builders\Traits\LeafGuard.cs"/>
         <Compile Include="Builders\Traits\LeechSeed.cs"/>
         <Compile Include="Builders\Traits\Pokeball.cs"/>
+        <Compile Include="Builders\Traits\PokeMerch.cs" />
         <Compile Include="Builders\Traits\TagTeamEeveeAndEevee.cs"/>
         <Compile Include="Builders\Traits\TagTeamPunkCouple.cs"/>
         <Compile Include="Builders\Traits\TagTeamUmbreonAndEspeon.cs"/>
@@ -1003,6 +1027,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectAftershock.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXBeforeCertainCardTrigger.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXInstantMultiplyScriptableAmount.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenACardEvolves.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXToTargetWhenYApplied.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenAllyIsHitEqualAmount.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenAllyIsHitWithConstraint.cs"/>
@@ -1047,6 +1072,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantSwapAttackAndCounter.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectDoNothing.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenCardRecalled.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyIncreaseEffects.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectRecycleConsumeCards.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectOngoingAttackEffect.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectPoisonHeal.cs"/>

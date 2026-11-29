@@ -8,8 +8,6 @@ namespace PokemonMod.Builders.Keywords;
 [UsedImplicitly]
 public class Cast : IKeywordBuilder
 {
-    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
-
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {
         return new KeywordDataBuilder(Mod.Instance)
@@ -24,4 +22,6 @@ public class Cast : IKeywordBuilder
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);
     }
+
+    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
 }

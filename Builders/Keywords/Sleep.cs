@@ -8,8 +8,6 @@ namespace PokemonMod.Builders.Keywords;
 [UsedImplicitly]
 public class Sleep : IKeywordBuilder
 {
-    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
-
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {
         return new KeywordDataBuilder(Mod.Instance)
@@ -21,4 +19,6 @@ public class Sleep : IKeywordBuilder
             .WithNoteColour(KeywordColours.SleepLight)
             .WithCanStack(true);
     }
+
+    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
 }

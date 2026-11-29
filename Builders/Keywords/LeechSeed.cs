@@ -8,8 +8,6 @@ namespace PokemonMod.Builders.Keywords;
 [UsedImplicitly]
 public class LeechSeed : IKeywordBuilder
 {
-    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
-
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {
         return new KeywordDataBuilder(Mod.Instance)
@@ -22,4 +20,6 @@ public class LeechSeed : IKeywordBuilder
             .WithNoteColour(KeywordColours.Orange)
             .WithCanStack(false);
     }
+
+    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
 }

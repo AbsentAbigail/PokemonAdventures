@@ -20,7 +20,7 @@ public class PalletTown : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("PalletTown"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Sky))
-            .DropsBling(35)
+            .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {

@@ -20,7 +20,7 @@ public class SafariZone : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("SafariZone"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Sunny))
-            .DropsBling(35)
+            .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {

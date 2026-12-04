@@ -20,7 +20,7 @@ public class ChargestoneCave : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("ChargestoneCave"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Cave))
-            .DropsBling(35)
+            .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {

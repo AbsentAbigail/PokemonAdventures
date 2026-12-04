@@ -390,6 +390,8 @@
         <Compile Include="Battles\CamperFight.cs"/>
         <Compile Include="Battles\ErikaGym.cs"/>
         <Compile Include="Battles\Battles.cs"/>
+        <Compile Include="Battles\GiovanniFight.cs" />
+        <Compile Include="Battles\IndigoPlateau.cs" />
         <Compile Include="Battles\LassFight.cs"/>
         <Compile Include="Battles\MistyGym.cs"/>
         <Compile Include="Battles\PunkCoupleFight.cs"/>

@@ -22,6 +22,7 @@ public class StatusEffectSleep : StatusEffectData
     private IEnumerator ReplaceTrigger(Trigger trigger)
     {
         trigger.nullified = true;
+        trigger.type = "sleep";
         this.PlayApplyAnimation();
         yield return CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Sleep"), target.data.title);
     }

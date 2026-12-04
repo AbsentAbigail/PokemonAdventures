@@ -401,6 +401,7 @@
         <Compile Include="Builders\Cards\Clunkers\EternaForest.cs"/>
         <Compile Include="Builders\Cards\Clunkers\LakeOfRage.cs"/>
         <Compile Include="Builders\Cards\Clunkers\MtMoon.cs"/>
+        <Compile Include="Builders\Cards\Clunkers\SecretBase.cs" />
         <Compile Include="Builders\Cards\Clunkers\SinjohRuins.cs"/>
         <Compile Include="Builders\Cards\Clunkers\PalletTown.cs"/>
         <Compile Include="Builders\Cards\Clunkers\RuinOfAlph.cs"/>
@@ -657,6 +658,7 @@
         <Compile Include="Builders\Keywords\ParalysisResist.cs"/>
         <Compile Include="Builders\Keywords\Pokeball.cs"/>
         <Compile Include="Builders\Keywords\PokeMerch.cs" />
+        <Compile Include="Builders\Keywords\PokemonDoll.cs" />
         <Compile Include="Builders\Keywords\ShroomResist.cs"/>
         <Compile Include="Builders\Keywords\SleepResist.cs"/>
         <Compile Include="Builders\Keywords\Sunny.cs"/>
@@ -683,6 +685,7 @@
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageEqualToBerriesInHandBoostable.cs"/>
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageEqualToFairyTypes.cs"/>
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageIfDebuffed.cs"/>
+        <Compile Include="Builders\StatusEffects\DollReward.cs" />
         <Compile Include="Builders\StatusEffects\ErikaAndVileplumePhase2.cs"/>
         <Compile Include="Builders\StatusEffects\HitAllPokemonExceptRockSteelGround.cs"/>
         <Compile Include="Builders\StatusEffects\ImmuneToBomDemonizeSpiceFrost.cs"/>
@@ -991,6 +994,7 @@
         <Compile Include="EventHooks\ChangeCompanionLimit.cs"/>
         <Compile Include="EventHooks\ReplaceLeaders.cs"/>
         <Compile Include="GameSystems\CustomRewardSystem.cs"/>
+        <Compile Include="GameSystems\ExtraRewardSystem.cs" />
         <Compile Include="GameSystems\SaveDeckMidBattleSystem.cs"/>
         <Compile Include="GameSystems\ConsumedItemTrackerSystem.cs"/>
         <Compile Include="GameSystems\CustomTextPopupSystem.cs"/>
@@ -1021,6 +1025,7 @@
         <Compile Include="Scriptables\ScriptableAmounts\ScriptableTargetsOnBoard.cs"/>
         <Compile Include="Scriptables\ScriptableAmounts\ScriptableWeatherIntensity.cs"/>
         <Compile Include="Scriptables\ScriptableImages\TagTeamImage.cs"/>
+        <Compile Include="Scriptables\ScriptableImages\TagTeamImageBackground.cs" />
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintCanEvolve.cs"/>
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintDebuffed.cs"/>
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintWeather.cs"/>
@@ -1040,6 +1045,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenEnemyEntersBattle.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectBadlyShroomed.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectCursola.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectExtraCardReward.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddEnemyWave.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCastWeather.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantConsumeRightmost.cs"/>

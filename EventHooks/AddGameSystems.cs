@@ -20,5 +20,6 @@ public static class AddGameSystems
         GameObject.Find("Systems")?.AddComponent<TypePreviewSystem>();
         GameObject.Find("Systems")?.AddComponent<SaveDeckMidBattleSystem>();
         GameObject.Find("Systems")?.AddComponent<CustomRewardSystem>();
+        GameObject.Find("Systems")?.AddComponent<ExtraRewardSystem>();
     }
 }

@@ -5,6 +5,7 @@ using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.Traits;
 using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
+using PokemonMod.Scriptables.ScriptableImages;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Enemies;
@@ -20,14 +21,21 @@ public class TrainerPunkCouple : ICardBuilder
             .SetStats(30, null, 3)
             .DropsBling(15)
             .SetSprites(
-                Mod.GetSprite("PunkCouple"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Battlefield))
+                Mod.GetSprite("PunkCouple1"),
+                Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.traits =
                 [
                     Mod.TStack(TagTeamPunkCouple.Name),
                 ];
+
+                var scriptableCardImage = Mod.CreateScriptableCardImage<TagTeamImageBackground>("Tag Team Punk Couple Image");
+                scriptableCardImage.sprite1 = Mod.GetSprite("PunkCouple1");
+                scriptableCardImage.backgroundSprite1 = Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers);
+                scriptableCardImage.sprite2 = Mod.GetSprite("PunkCouple2");
+                scriptableCardImage.backgroundSprite2 = Mod.GetBackgroundSprite(BackgroundSprites.Graveyard);
+                card.scriptableImagePrefab = scriptableCardImage;
             })
             .WithBossRewards([
                 Mod.PrefixGuid(CardUpgradeWillOWisp.Name),

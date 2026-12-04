@@ -447,11 +447,12 @@ public class Pokemon : WildfrostMod
 
     public override List<T> AddAssets<T, TY>()
     {
-        if (_assets.OfType<T>().Any())
+        var assets = _assets.OfType<T>().ToList();
+        if (assets.Any())
         {
-            Debug.LogWarning($"[{Title}] adding {typeof(TY).Name}s: {_assets.OfType<T>().Select(a => a._data.name).Join()}");
+            Debug.LogWarning($"[{Title}] adding {typeof(TY).Name}s: {assets.Select(a => a._data.name).Join()}");
         }
-        return _assets.OfType<T>().ToList();
+        return assets;
     }
 
     public static T[] RemoveNulls<T>(T[] data) where T : DataFile

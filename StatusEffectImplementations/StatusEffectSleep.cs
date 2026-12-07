@@ -6,7 +6,7 @@ namespace PokemonMod.StatusEffectImplementations;
 
 public class StatusEffectSleep : StatusEffectData
 {
-    public bool primed;
+    private bool _primed;
 
     public override void Init()
     {
@@ -29,16 +29,16 @@ public class StatusEffectSleep : StatusEffectData
 
     public override bool RunTurnStartEvent(Entity entity)
     {
-        if (!primed && entity == target && Battle.IsOnBoard(entity))
+        if (!_primed && entity == target && Battle.IsOnBoard(entity))
         {
-            primed = true;
+            _primed = true;
         }
         return false;
     }
 
     public override bool RunTurnEndEvent(Entity entity)
     {
-        return entity == target && primed;
+        return entity == target && _primed;
     }
 
     private IEnumerator CustomCountDown(Entity entity)

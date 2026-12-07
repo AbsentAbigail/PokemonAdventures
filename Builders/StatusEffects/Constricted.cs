@@ -19,15 +19,15 @@ public class Constricted : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectConstricted>(status =>
             {
-                status.targetConstraints =
-                [
-                    TargetConstraintHelper.General<TargetConstraintCanBeHit>(),
-                ];
-
                 status.type = "constricted";
                 status.offensive = true;
                 status.removeOnDiscard = true;
                 status.doesDamage = true;
+                
+                status.targetConstraints =
+                [
+                    TargetConstraintHelper.General<TargetConstraintCanBeHit>(),
+                ];
             })
             .Subscribe_WithStatusIcon("constricted");
     }

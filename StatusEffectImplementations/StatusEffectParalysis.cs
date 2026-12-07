@@ -7,26 +7,12 @@ namespace PokemonMod.StatusEffectImplementations;
 
 public class StatusEffectParalysis : StatusEffectData
 {
+    private bool _primed;
+    
     public override void Init()
     {
         Events.OnEntityCountDown += Paralysis;
-        OnTurnEnd += Reduce;
-    }
-
-    public override bool RunTurnEndEvent(Entity entity)
-    {
-        return entity == target;
-    }
-
-    private IEnumerator Reduce(Entity entity)
-    {
-        var amount = 1;
-        Events.InvokeStatusEffectCountDown(this, ref amount);
-        if (amount == 0)
-        {
-            yield break;
-        }
-        yield return CountDown(target, amount);
+        OnTurnEnd += CustomCountDown;
     }
 
     private void OnDestroy()
@@ -49,5 +35,31 @@ public class StatusEffectParalysis : StatusEffectData
         this.PlayApplyAnimation();
         ActionQueue.Add(new ActionSequence(CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Paralysed"), target.data.title)));
         countdownAmount = 0;
+    }
+    
+    public override bool RunTurnStartEvent(Entity entity)
+    {
+        if (!_primed && entity == target && Battle.IsOnBoard(entity))
+        {
+            _primed = true;
+        }
+        return false;
+    }
+
+    public override bool RunTurnEndEvent(Entity entity)
+    {
+        return entity == target && _primed;
+    }
+
+    private IEnumerator CustomCountDown(Entity entity)
+    {
+        var amount = 1;
+        Events.InvokeStatusEffectCountDown(this, ref amount);
+        if (amount == 0)
+        {
+            yield break;
+        }
+
+        yield return CountDown(entity, amount);
     }
 }

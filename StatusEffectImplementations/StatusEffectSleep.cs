@@ -6,8 +6,8 @@ namespace PokemonMod.StatusEffectImplementations;
 
 public class StatusEffectSleep : StatusEffectData
 {
-    public bool primed;
-
+    private bool _primed;
+    
     public override void Init()
     {
         PreTrigger += ReplaceTrigger;
@@ -22,22 +22,23 @@ public class StatusEffectSleep : StatusEffectData
     private IEnumerator ReplaceTrigger(Trigger trigger)
     {
         trigger.nullified = true;
+        trigger.type = "sleep";
         this.PlayApplyAnimation();
         yield return CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Sleep"), target.data.title);
     }
 
     public override bool RunTurnStartEvent(Entity entity)
     {
-        if (!primed && entity == target && Battle.IsOnBoard(entity))
+        if (!_primed && entity == target && Battle.IsOnBoard(entity))
         {
-            primed = true;
+            _primed = true;
         }
         return false;
     }
 
     public override bool RunTurnEndEvent(Entity entity)
     {
-        return entity == target && primed;
+        return entity == target && _primed;
     }
 
     private IEnumerator CustomCountDown(Entity entity)

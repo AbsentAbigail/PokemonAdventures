@@ -8,8 +8,6 @@ namespace PokemonMod.Builders.Keywords;
 [UsedImplicitly]
 public class Guts : IKeywordBuilder
 {
-    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
-
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {
         return new KeywordDataBuilder(Mod.Instance)
@@ -23,4 +21,6 @@ public class Guts : IKeywordBuilder
             .WithNoteColour(KeywordColours.Orange)
             .WithCanStack(true);
     }
+
+    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
 }

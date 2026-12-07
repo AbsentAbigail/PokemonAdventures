@@ -20,7 +20,7 @@ public class BerryBush : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("BerryBush"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))
-            .DropsBling(20)
+            .WithValue(20)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

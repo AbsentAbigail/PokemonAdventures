@@ -19,7 +19,7 @@ public class LakeOfRage : ICardBuilder
             .SetStats()
             .SetSprites(
                 Mod.GetSprite("LakeOfRage"),
-                Mod.GetBackgroundSprite(BackgroundSprites.River))
+                Mod.GetBackgroundSprite(BackgroundSprites.Ocean))
             .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>

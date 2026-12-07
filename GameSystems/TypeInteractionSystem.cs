@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using PokemonMod.StatusEffectImplementations;
 using UnityEngine.Events;
 using UnityEngine.Localization;
@@ -90,8 +91,8 @@ public class TypeInteractionSystem : GameSystem
             }
         }
 
-        hit.damage += damageModifier;
-
+        hit.damage = Math.Max(0, hit.damage + damageModifier);
+        
         if (isSupereffective)
         {
             InvokeSuperEffectiveEvent(hit);

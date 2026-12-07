@@ -20,7 +20,8 @@ public static class Battles
 
         // Fight 4
         BikerFight.AddBattle();
-
+        PunkCoupleFight.AddBattle();
+        
         // Fight 5
 
         // Fight 6
@@ -28,8 +29,10 @@ public static class Battles
         // Fight 7
 
         // Eye of the Storm
-
+        GiovanniFight.AddBattle();
+        
         // Heart of the Storm
+        IndigoPlateau.AddBattle();
     }
 
     public static CardData[] GoldGivers()

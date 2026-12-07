@@ -62,6 +62,7 @@ public class StatusEffectRecycleConsumeCards : StatusEffectData
 
         cc.canPress = false;
         cc.pressEvent.RemoveListener(ChooseCard);
+        button.onClick.RemoveListener(Return);
 
         CinemaBarSystem.Clear();
         CinemaBarSystem.Out();

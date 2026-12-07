@@ -20,7 +20,7 @@ public class EternaForest : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("EternaForest"),
                 Mod.GetBackgroundSprite(BackgroundSprites.River))
-            .DropsBling(35)
+            .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {

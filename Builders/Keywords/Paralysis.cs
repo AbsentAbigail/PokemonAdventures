@@ -8,8 +8,6 @@ namespace PokemonMod.Builders.Keywords;
 [UsedImplicitly]
 public class Paralysis : IKeywordBuilder
 {
-    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
-
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {
         return new KeywordDataBuilder(Mod.Instance)
@@ -21,4 +19,6 @@ public class Paralysis : IKeywordBuilder
             .WithNoteColour(KeywordColours.Paralysis)
             .WithCanStack(true);
     }
+
+    public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();
 }

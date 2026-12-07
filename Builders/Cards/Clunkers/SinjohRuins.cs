@@ -19,7 +19,7 @@ public class SinjohRuins : ICardBuilder
             .SetStats()
             .SetSprites(
                 Mod.GetSprite("SinjohRuins"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Cave))
+                Mod.GetBackgroundSprite(BackgroundSprites.Winter))
             .WithValue(35)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>

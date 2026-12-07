@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.StatusEffectImplementations;
 using WildfrostHopeMod.VFX;
 
@@ -21,6 +22,12 @@ public class Sleep : IStatusBuilder
                 status.type = "sleep";
                 status.offensive = true;
                 status.removeOnDiscard = true;
+
+                status.targetConstraints =
+                [
+                    TargetConstraintHelper.DoesTrigger(),
+                    TargetConstraintHelper.General<TargetConstraintIsUnit>(),
+                ];
             })
             .Subscribe_WithStatusIcon("sleep");
     }

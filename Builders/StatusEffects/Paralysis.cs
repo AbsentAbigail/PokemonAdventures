@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.StatusEffectImplementations;
 using WildfrostHopeMod.VFX;
 
@@ -21,6 +22,11 @@ public class Paralysis : IStatusBuilder
                 status.type = "paralysis";
                 status.offensive = true;
                 status.removeOnDiscard = true;
+                
+                status.targetConstraints =
+                [
+                    TargetConstraintHelper.MaxCounterMoreThan(0),
+                ];
             })
             .Subscribe_WithStatusIcon("paralysis");
     }

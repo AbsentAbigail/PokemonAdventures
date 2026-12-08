@@ -29,10 +29,10 @@ public static class Battles
         // Fight 7
 
         // Eye of the Storm
-        GiovanniFight.AddBattle();
+        // GiovanniFight.AddBattle();
 
         // Heart of the Storm
-        IndigoPlateau.AddBattle();
+        // IndigoPlateau.AddBattle();
     }
 
     public static CardData[] GoldGivers()

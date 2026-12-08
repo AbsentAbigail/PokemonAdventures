@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -23,11 +24,12 @@ public static class BugCatcherFight
             .StartWavePoolData(1, "Wave 2: Nidoran")
             .ConstructWaves(3, 1, "NN")
             .StartWavePoolData(2, "Wave 3: Boss")
-            .ConstructWaves(3, 2, "WWCCLB", "WWCSB")
+            .ConstructWaves(3, 2, "WCCLBW", "WCSBW")
             .GiveMiniBossesCharms([TrainerBugCatcher.Name], "CardUpgradeHeart")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();
-            });
+            })
+            .WithAce(Weedle.Name, "CardUpgradeShroom");
     }
 }

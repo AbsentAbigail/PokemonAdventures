@@ -998,6 +998,7 @@
         <Compile Include="EventHooks\AddGameSystems.cs"/>
         <Compile Include="EventHooks\ChangeCompanionLimit.cs"/>
         <Compile Include="EventHooks\ReplaceLeaders.cs"/>
+        <Compile Include="GameSystems\CharmedAceSystem.cs" />
         <Compile Include="GameSystems\CustomRewardSystem.cs"/>
         <Compile Include="GameSystems\ExtraRewardSystem.cs" />
         <Compile Include="GameSystems\SaveDeckMidBattleSystem.cs"/>

@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -21,13 +22,14 @@ public static class LassFight
             ).StartWavePoolData(0, "Wave 1: Jigglypuff and Natu")
             .ConstructWaves(3, 0, "JJN", "JNH")
             .StartWavePoolData(1, "Wave 2: Nidoran")
-            .ConstructWaves(3, 1, "RR")
+            .ConstructWaves(3, 1, "RRN")
             .StartWavePoolData(2, "Wave 3: Boss")
-            .ConstructWaves(3, 2, "HHDNL", "JHDNL", "HDDNL", "RHDNL")
+            .ConstructWaves(3, 2, "HDLH", "JDLH", "DDLH", "RDLH")
             .GiveMiniBossesCharms([TrainerLass.Name], "CardUpgradeHeart")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();
-            });
+            })
+            .WithAce(Hoothoot.Name, "CardUpgradeFrosthand");
     }
 }

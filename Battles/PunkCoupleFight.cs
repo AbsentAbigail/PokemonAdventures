@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -25,11 +26,12 @@ public static class PunkCoupleFight
             .StartWavePoolData(1, "Wave 2: Nido")
             .ConstructWaves(3, 1, "NV", "OP")
             .StartWavePoolData(2, "Wave 3: Boss")
-            .ConstructWaves(3, 2, "HVMMC", "AVVMC", "HVVMC")
+            .ConstructWaves(3, 2, "HVMCM", "AVVCM", "HVVCM")
             .GiveMiniBossesCharms([TrainerPunkCouple.Name], "CardUpgradeHeart")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();
-            });
+            })
+            .WithAce(Murkrow.Name, "CardUpgradeBattle");
     }
 }

@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Linq;
+using BattleEditor;
 using Deadpan.Enums.Engine.Components.Modding;
 using PokemonMod.Builders.Traits;
 using PokemonMod.Builders.Tribes;
+using PokemonMod.GameSystems;
 using PokemonMod.Variables;
 using Object = UnityEngine.Object;
 
@@ -73,6 +75,24 @@ public static class Extensions
         }
     }
 
+    extension(BattleDataEditor battleEditor)
+    {
+        public BattleDataEditor WithAce(string cardName, string upgradeName)
+        {
+            CharmedAceSystem.Profiles =
+            [
+                .. CharmedAceSystem.Profiles,
+                new CharmedAceSystem.Profile
+                {
+                    CardDataName = Mod.GetCard(cardName),
+                    Upgrade = Mod.GetCardUpgrade(upgradeName),
+                },
+            ];
+            
+            return battleEditor;
+        }
+    }
+    
     public static object GetCustomDataOrNull(this CardData cardData, string key)
     {
         return cardData.customData?.Get<object>(key, null);

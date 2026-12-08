@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -23,11 +24,12 @@ public static class BikerFight
             .StartWavePoolData(1, "Wave 2: Zubat")
             .ConstructWaves(3, 1, "ZE", "ZZ")
             .StartWavePoolData(2, "Wave 3: Boss")
-            .ConstructWaves(3, 2, "EGPB", "EAGB")
+            .ConstructWaves(3, 2, "EPBG", "EABG")
             .GiveMiniBossesCharms([TrainerBiker.Name], "CardUpgradeHeart")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();
-            });
+            })
+            .WithAce(Gliscor.Name, "CardUpgradeAttackAndHealth");
     }
 }

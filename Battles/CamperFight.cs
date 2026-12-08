@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -24,11 +25,12 @@ public static class CamperFight
             .StartWavePoolData(1, "Wave 2: Rhyhorn")
             .ConstructWaves(3, 1, "RR", "BR")
             .StartWavePoolData(2, "Wave 3: Boss")
-            .ConstructWaves(3, 2, "OGRLC", "OGLC")
+            .ConstructWaves(3, 2, "ORLCG", "OLLCG")
             .GiveMiniBossesCharms([TrainerCamper.Name], "CardUpgradeHeart")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();
-            });
+            })
+            .WithAce(Geodude.Name, "CardUpgradeAttackIncreaseCounter");
     }
 }

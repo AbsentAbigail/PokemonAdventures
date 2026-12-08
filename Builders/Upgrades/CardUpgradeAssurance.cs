@@ -21,7 +21,7 @@ public class CardUpgradeAssurance : IUpgradeBuilder
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {
-                charm.attackEffects = [Mod.SStack(InstantDealDamageToDamagedTarget.Name)];
+                charm.attackEffects = [Mod.SStack(InstantDealDamageToDamagedTarget.Name, 3)];
                 charm.targetConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintDoesDamage>(),

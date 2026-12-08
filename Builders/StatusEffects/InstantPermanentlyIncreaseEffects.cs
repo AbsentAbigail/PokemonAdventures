@@ -20,6 +20,6 @@ public class InstantPermanentlyIncreaseEffects : IStatusBuilder
                 status.ongoingIncrease = Mod.GetStatus("Ongoing Increase Effects");
             });
     }
-    
+
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 }

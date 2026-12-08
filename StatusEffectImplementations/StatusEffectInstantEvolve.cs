@@ -11,7 +11,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 {
     public CardData evolveInto;
     public CardAnimation animation;
-    
+
     public static event UnityAction<Entity> OnEvolve;
 
     private static void InvokeSuperEffectiveEvent(Entity entity)

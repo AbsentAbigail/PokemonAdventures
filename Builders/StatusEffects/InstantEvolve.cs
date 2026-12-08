@@ -20,6 +20,6 @@ public class InstantEvolve : IStatusBuilder
                 status.animation = Mod.GetStatusOf<StatusEffectNextPhase>("FinalBossPhase2").animation;
             });
     }
-    
+
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 }

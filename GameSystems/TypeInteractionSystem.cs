@@ -92,7 +92,7 @@ public class TypeInteractionSystem : GameSystem
         }
 
         hit.damage = Math.Max(0, hit.damage + damageModifier);
-        
+
         if (isSupereffective)
         {
             InvokeSuperEffectiveEvent(hit);

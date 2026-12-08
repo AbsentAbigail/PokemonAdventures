@@ -54,7 +54,7 @@ public class ExtraRewardSystem : GameSystem
         {
             return;
         }
-        
+
         _objectGroup = new GameObject("SelectCardRoutine");
         _objectGroup.SetActive(false);
         _objectGroup.transform.SetParent(GameObject.Find("Canvas/Padding/HUD/DeckpackLayout").transform.parent.GetChild(0));
@@ -64,23 +64,23 @@ public class ExtraRewardSystem : GameSystem
         background.AddComponent<Image>();
         background.transform.SetParent(_objectGroup.transform, false);
 
-        background.GetComponent<RectTransform>().sizeDelta = new Vector2(30,15);
+        background.GetComponent<RectTransform>().sizeDelta = new Vector2(30, 15);
         background.GetComponent<Image>().color = new Color(0, 0, 0, 0.8f);
 
         _gameObject = new GameObject("SelectCard");
         _gameObject.transform.SetParent(_objectGroup.transform);
         _gameObject.transform.Translate(new Vector3(0, 1f, 0));
-        
+
         var rect = _gameObject.AddComponent<RectTransform>();
         rect.sizeDelta = new Vector2(7, 2);
-        
-        var cc =  _gameObject.AddComponent<CardControllerSelectCard>();
+
+        var cc = _gameObject.AddComponent<CardControllerSelectCard>();
         cc.owner = References.Player;
         cc.unHoverEvent = new UnityEventEntity();
         cc.hoverEvent = new UnityEventEntity();
         cc.pressEvent = new UnityEventEntity();
         cc.pressEvent.AddListener(Select);
-        
+
         var container = _gameObject.AddComponent<CardHand>();
         container.fanCircleAngleAddCurve = new AnimationCurve();
         container.staticAngleAdd = true;
@@ -107,13 +107,13 @@ public class ExtraRewardSystem : GameSystem
     private static IEnumerator AddRandomCards(Reward reward)
     {
         var hand = _gameObject.GetComponent<CardHand>();
-        
+
         hand.Clear();
         var cards = reward.Cards.Select(Mod.GetCard).ToList();
 
         var clump = new Routine.Clump();
         var amount = reward.Amount;
-        
+
         foreach (var card in cards.InRandomOrder())
         {
             var item = CardManager.Get(card.Clone(), _gameObject.GetComponent<CardController>(), References.Player, false, true);
@@ -124,20 +124,20 @@ public class ExtraRewardSystem : GameSystem
                 break;
             }
         }
-        
+
         yield return clump.WaitForEnd();
         _gameObject.GetComponent<CardContainer>().TweenChildPositions();
     }
 
     private IEnumerator RunMultiple()
     {
-        for(var i = _queue.Count - 1; i >= 0; i--)
+        for (var i = _queue.Count - 1; i >= 0; i--)
         {
             Create();
             yield return AddRandomCards(_queue[i]);
             yield return Run(_queue[i].Title);
         }
-        
+
         _gameObject.SetActive(false);
         _queue.Clear();
     }
@@ -147,7 +147,7 @@ public class ExtraRewardSystem : GameSystem
         _gameObject.SetActive(true);
         _sequence.cardController.Enable();
         _sequence.promptEnd = _gameObject.GetComponent<CardHand>().entities.Count == 0;
-        
+
         CinemaBarSystem.In();
         CinemaBarSystem.SetSortingLayer("UI2");
         CinemaBarSystem.Top.SetPrompt(title, "Select");
@@ -155,7 +155,7 @@ public class ExtraRewardSystem : GameSystem
         var hide = Campaign.instance.StartCoroutine(HideInDeckView());
         yield return _objectGroup.GetComponent<ChooseNewCardSequence>().Run();
         var hand = _gameObject.GetComponent<CardHand>();
-        
+
         CinemaBarSystem.Clear();
         CinemaBarSystem.Out();
         hand.Clear();

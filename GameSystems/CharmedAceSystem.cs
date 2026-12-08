@@ -12,7 +12,7 @@ namespace PokemonMod.GameSystems;
 public class CharmedAceSystem : GameSystem
 {
     public static Profile[] Profiles = [];
-    
+
     public void OnEnable()
     {
         Events.OnCampaignGenerated += RunStartScripts;
@@ -61,13 +61,13 @@ public class CharmedAceSystem : GameSystem
             {
                 continue;
             }
-            
+
             var upgrade = GetUpgrade(cardData);
             if (upgrade == null)
             {
                 continue;
             }
-            
+
             wave.AddUpgradeToCard(index, upgrade.Clone());
         }
     }

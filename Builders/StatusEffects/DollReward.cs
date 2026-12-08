@@ -25,7 +25,8 @@ public class DollReward : IStatusBuilder
                 {
                     Title = "Pick 1 of 3 Dolls",
                     Amount = 3,
-                    Cards = [
+                    Cards =
+                    [
                         PikachuDoll.Name,
                         BlastoiseDoll.Name,
                         VenusaurDoll.Name,

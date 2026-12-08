@@ -7,7 +7,7 @@ namespace PokemonMod.StatusEffectImplementations;
 public class StatusEffectSleep : StatusEffectData
 {
     private bool _primed;
-    
+
     public override void Init()
     {
         PreTrigger += ReplaceTrigger;

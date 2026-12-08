@@ -5,7 +5,7 @@ namespace PokemonMod.StatusEffectImplementations;
 internal class StatusEffectInstantPermanentlyIncreaseEffects : StatusEffectInstant
 {
     public StatusEffectData ongoingIncrease;
-    
+
     public override IEnumerator Process()
     {
         yield return StatusEffectSystem.Apply(target, applier, ongoingIncrease, count);

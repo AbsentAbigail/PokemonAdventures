@@ -22,7 +22,7 @@ public class WhenDrawnDealDamageToRandomBurnedEnemy : IStatusBuilder
                 status.doesDamage = true;
                 status.dealDamage = true;
                 status.countsAsHit = true;
-                
+
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.RandomEnemy;
                 status.applyConstraints =
                 [

@@ -84,15 +84,14 @@ public static class Extensions
                 .. CharmedAceSystem.Profiles,
                 new CharmedAceSystem.Profile
                 {
-                    CardDataName = Mod.GetCard(cardName),
-                    Upgrade = Mod.GetCardUpgrade(upgradeName),
+                    CardDataName = Mod.GetCard(cardName), Upgrade = Mod.GetCardUpgrade(upgradeName),
                 },
             ];
-            
+
             return battleEditor;
         }
     }
-    
+
     public static object GetCustomDataOrNull(this CardData cardData, string key)
     {
         return cardData.customData?.Get<object>(key, null);

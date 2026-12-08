@@ -22,7 +22,7 @@ public class Paralysis : IStatusBuilder
                 status.type = "paralysis";
                 status.offensive = true;
                 status.removeOnDiscard = true;
-                
+
                 status.targetConstraints =
                 [
                     TargetConstraintHelper.MaxCounterMoreThan(0),

@@ -15,7 +15,8 @@ public class PokeMerch : ITraitBuilder
             .Create(Name)
             .SubscribeToAfterAllBuildEvent(trait =>
             {
-                trait.effects = [
+                trait.effects =
+                [
                     Mod.GetStatus(WhenACardEvolvesIncreaseOwnEffects.Name),
                 ];
                 trait.keyword = Mod.GetKeyword(Keywords.PokeMerch.Name);

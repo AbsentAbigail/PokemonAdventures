@@ -23,7 +23,7 @@ public class Constricted : IStatusBuilder
                 status.offensive = true;
                 status.removeOnDiscard = true;
                 status.doesDamage = true;
-                
+
                 status.targetConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintCanBeHit>(),

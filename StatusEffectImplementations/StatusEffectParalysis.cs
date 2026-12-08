@@ -8,7 +8,7 @@ namespace PokemonMod.StatusEffectImplementations;
 public class StatusEffectParalysis : StatusEffectData
 {
     private bool _primed;
-    
+
     public override void Init()
     {
         Events.OnEntityCountDown += Paralysis;
@@ -36,7 +36,7 @@ public class StatusEffectParalysis : StatusEffectData
         ActionQueue.Add(new ActionSequence(CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Paralysed"), target.data.title)));
         countdownAmount = 0;
     }
-    
+
     public override bool RunTurnStartEvent(Entity entity)
     {
         if (!_primed && entity == target && Battle.IsOnBoard(entity))

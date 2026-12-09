@@ -104,7 +104,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
             return value;
         }
         return 0;
-    } 
+    }
 
     private class ActionChangeForm(Entity entity, CardData newForm, CardAnimation animation) : ActionChangePhase(entity, newForm, animation)
     {

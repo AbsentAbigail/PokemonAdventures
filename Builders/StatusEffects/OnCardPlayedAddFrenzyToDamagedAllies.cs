@@ -21,7 +21,7 @@ public class OnCardPlayedAddFrenzyToDamagedAllies : IStatusBuilder
             {
                 status.effectToApply = Mod.GetStatus("MultiHit");
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Allies;
-                
+
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintDamaged>(),

@@ -69,7 +69,7 @@ public class StatusEffectCastWeather : StatusEffectSummon
 
         target.curveAnimator.Ping();
         yield return TrySummon();
-        
+
         summonCard = originalCard;
     }
 

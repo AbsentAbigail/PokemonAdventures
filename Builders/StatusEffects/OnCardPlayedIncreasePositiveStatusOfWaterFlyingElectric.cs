@@ -15,14 +15,15 @@ public class OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric : IStatusBu
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText($"Increase positive statuses of <sprite name={Types.Water.Keyword()}>, <sprite name={Types.Electric.Keyword()}>, and <sprite name={Types.Flying.Keyword()}> Pokemon by <{{a}}>")
+            .WithText(
+                $"Increase positive statuses of <sprite name={Types.Water.Keyword()}>, <sprite name={Types.Electric.Keyword()}>, and <sprite name={Types.Flying.Keyword()}> Pokemon by <{{a}}>")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>
             {
                 status.effectToApply = Mod.GetStatus(InstantCountUpPositiveStatuses.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self | StatusEffectApplyX.ApplyToFlags.Allies | StatusEffectApplyX.ApplyToFlags.Enemies;
-                
+
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.HasStatus(Types.Water.Name),

@@ -21,7 +21,7 @@ public class OnCardPlayedApplySpiceToFire : IStatusBuilder
             {
                 status.effectToApply = Mod.GetStatus("Spice");
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self | StatusEffectApplyX.ApplyToFlags.Allies | StatusEffectApplyX.ApplyToFlags.Enemies;
-                
+
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.HasStatus(Types.Fire.Name),

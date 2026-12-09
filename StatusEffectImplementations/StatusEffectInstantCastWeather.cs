@@ -71,7 +71,7 @@ public class StatusEffectInstantCastWeather : StatusEffectInstantSummon
 
         targetSummon.summonCard = originalData;
     }
-    
+
     private new IEnumerator TrySummon()
     {
         if (CanSummon(out var container, out var shoveData))

@@ -24,7 +24,7 @@ public static class Battles
 
         // Fight 5
         BlackBeltFight.AddBattle();
-        
+
         // Fight 6
 
         // Fight 7

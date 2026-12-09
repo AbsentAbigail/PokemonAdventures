@@ -13,14 +13,13 @@ public class InstantApplyShroomEqualToDebuffs : IStatusBuilder
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
-            .Create<StatusEffectApplyXInstant>(Name)
+            .Create<StatusEffectInstantApplyEffect>(Name)
             .WithText("Apply <keyword=shroom> equal target's debuffs")
             .WithStackable(false)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectApplyXInstant>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectInstantApplyEffect>(status =>
             {
                 status.effectToApply = Mod.GetStatus("Shroom");
-                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
                 status.scriptableAmount = new Script<ScriptableDebuffs>();
             });
     }

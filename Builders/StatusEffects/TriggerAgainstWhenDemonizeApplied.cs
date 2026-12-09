@@ -21,6 +21,7 @@ public class TriggerAgainstWhenDemonizeApplied : IStatusBuilder
             {
                 status.targetStatus = Mod.GetStatus("Demonize");
                 status.triggerType = StatusEffectTriggerWhenStatusApplied.TriggerType.Target;
+                status.selfFire = false;
             });
     }
 

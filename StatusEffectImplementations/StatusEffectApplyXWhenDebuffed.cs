@@ -16,6 +16,6 @@ internal class StatusEffectApplyXWhenDebuffed : StatusEffectApplyX
 
     private IEnumerator Check(StatusEffectApply apply)
     {
-        yield return Run(GetTargets(new Hit(apply.applier, target)));
+        yield return Run(GetTargets(new Hit(apply.applier, target)), apply.count);
     }
 }

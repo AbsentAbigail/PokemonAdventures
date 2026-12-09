@@ -23,7 +23,8 @@ public static class Battles
         PunkCoupleFight.AddBattle();
 
         // Fight 5
-
+        BlackBeltFight.AddBattle();
+        
         // Fight 6
 
         // Fight 7

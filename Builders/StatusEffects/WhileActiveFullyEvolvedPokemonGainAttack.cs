@@ -24,6 +24,7 @@ public class WhileActiveFullyEvolvedPokemonGainAttack : IStatusBuilder
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintCanEvolve>(not: true),
+                    TargetConstraintHelper.IsPokemon(),
                 ];
             });
     }

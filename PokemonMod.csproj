@@ -728,6 +728,7 @@
         <Compile Include="Builders\StatusEffects\InstantCountDown.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCountDownWaveBell.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCountUpNegativeStatuses.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantCountUpPositiveStatuses.cs" />
         <Compile Include="Builders\StatusEffects\InstantCountUpStatuses.cs"/>
         <Compile Include="Builders\StatusEffects\InstantDealDamage.cs"/>
         <Compile Include="Builders\StatusEffects\InstantDealDamageEqualToSleep.cs"/>
@@ -767,6 +768,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplyShellToRockAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToConstrictedEnemies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToRandomNonIceAllyAndEnemy.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedApplySpiceToFire.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedCleanseElectricAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedConsumeBerriesInHand.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedCountDownElectricAndSteelPokemon.cs"/>
@@ -780,6 +782,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedHealWater.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreaseAttackOfAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreaseAttackOfPoisonAlliesAllies.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedKillClunkers.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedLoseHealth.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedRedraw.cs"/>
@@ -897,7 +900,6 @@
         <Compile Include="Builders\StatusEffects\WhileActivePsychicPokemonApplyDemonize.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveReduceOwnAttackPerCardInHand.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveShroomRetainsAtLeast.cs"/>
-        <Compile Include="Builders\StatusEffects\WhileActiveWaterIncreaseAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhileLastInHandGainAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhileShroomedImmuneToDebuffs.cs"/>
         <Compile Include="Builders\StatusEffects\ShroomHeal.cs"/>
@@ -949,14 +951,12 @@
         <Compile Include="Builders\StatusEffects\WhenDeployedGainShell.cs"/>
         <Compile Include="Builders\StatusEffects\WhenWaterAllyHitApplyShell.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFireElectricAlliesApplyOverburn.cs"/>
-        <Compile Include="Builders\StatusEffects\WhileActiveFireIncreaseAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFireAlliesRetainSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAlliesAndEnemiesInRow.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAlliesInRow.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveGrassAlliesHaveFlourish.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActivePokeballDealMoreDamage.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveSunnySelfAndAlliesImmuneToDebuffs.cs"/>
-        <Compile Include="Builders\StatusEffects\WhileActiveWaterDecreaseAttack.cs"/>
         <Compile Include="Builders\Traits\Berry.cs"/>
         <Compile Include="Builders\Traits\BombardSingleTarget.cs"/>
         <Compile Include="Builders\Traits\Download.cs"/>

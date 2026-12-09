@@ -3,7 +3,6 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
-using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.FieldEffects;
@@ -20,7 +19,6 @@ public class Snowfall : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Snowfall"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Winter))
-            .DropsBling(4)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

@@ -3,7 +3,6 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
-using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.FieldEffects;
@@ -20,7 +19,6 @@ public class Sandstorm : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Sandstorm"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Sandstorm))
-            .DropsBling(4)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

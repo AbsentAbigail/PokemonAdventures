@@ -20,12 +20,11 @@ public class Rain : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Rain"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Rain))
-            .DropsBling(4)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =
                 [
-                    Mod.SStack(WhileActiveWaterIncreaseAttack.Name),
+                    Mod.SStack(OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric.Name),
                     Mod.SStack(OnCardPlayedHealWater.Name),
                     Mod.SStack(Intensity.Name),
                 ];

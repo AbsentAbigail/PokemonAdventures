@@ -15,18 +15,16 @@ public class HarshSunlight : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Harsh Sunlight")
-            .SetStats(4, null, 2)
+            .SetStats(5, null, 2)
             .WithCardType("Summoned")
             .SetSprites(
                 Mod.GetSprite("HarshSunlight"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Sunny))
-            .DropsBling(4)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =
                 [
-                    Mod.SStack(WhileActiveFireIncreaseAttack.Name),
-                    Mod.SStack(WhileActiveWaterDecreaseAttack.Name),
+                    Mod.SStack(OnCardPlayedApplySpiceToFire.Name),
                     Mod.SStack(OnCardPlayedHealGrass.Name),
                     Mod.SStack(Intensity.Name),
                 ];

@@ -14,7 +14,7 @@ public class OnCardPlayedHealWater : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText($"Restore <{{a}}><keyword=health> to all <sprite name={Types.Water.Keyword()}> allies and enemies")
+            .WithText($"Restore <{{a}}><keyword=health> to all <sprite name={Types.Water.Keyword()}> Pokemon")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>

@@ -55,7 +55,14 @@ public class LinkCableScript : CardScript
         yield return _sequence.Run();
 
         var cardData = _selected.data.Clone();
-        References.PlayerData.inventory.deck.Add(cardData);
+        if (References.PlayerData.inventory.deck.Contains(target))
+        {
+            References.PlayerData.inventory.deck.Add(cardData);
+        }
+        else
+        {
+            References.PlayerData.inventory.reserve.Add(cardData);
+        }
 
         var card = CardManager.Get(cardData, _cardController, References.Player,
             false,

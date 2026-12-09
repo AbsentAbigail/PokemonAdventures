@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Linq;
 using PokemonMod.GameSystems;
+using PokemonMod.Helpers;
 using PokemonMod.Patches;
 using UnityEngine.Events;
 
@@ -72,10 +73,9 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
     {
         var originalCard = Mod.GetCard(deckCopy.name);
 
-        foreach (var upgrade in deckCopy.upgrades.ToArray().Reverse())
-        {
-            upgrade.UnAssign(deckCopy);
-        }
+        deckCopy.hp -= GetCharmChange(deckCopy, CardUpgradeDataPatches.ChangeHpKey);
+        deckCopy.damage -= GetCharmChange(deckCopy, CardUpgradeDataPatches.ChangeDamageKey);
+        deckCopy.counter -= GetCharmChange(deckCopy, CardUpgradeDataPatches.ChangeCounterKey);
 
         var healthDiff = deckCopy.hp - originalCard.hp;
         var damageDiff = deckCopy.damage - originalCard.damage;
@@ -96,6 +96,15 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
             evolvedCard.counter = Math.Max(1, evolvedCard.counter + counterDiff);
         }
     }
+
+    private static int GetCharmChange(CardData card, string key)
+    {
+        if (card.GetCustomDataOrNull(key) is int value)
+        {
+            return value;
+        }
+        return 0;
+    } 
 
     private class ActionChangeForm(Entity entity, CardData newForm, CardAnimation animation) : ActionChangePhase(entity, newForm, animation)
     {

@@ -1011,6 +1011,7 @@
         <Compile Include="Mod.cs"/>
         <Compile Include="Patches\CampaignNodeTypeBattlePatches.cs"/>
         <Compile Include="Patches\CardPatches.cs"/>
+        <Compile Include="Patches\CardUpgradeDataPatches.cs" />
         <Compile Include="Patches\CustomStats.cs"/>
         <Compile Include="Patches\HitPatches.cs"/>
         <Compile Include="Patches\JournalPatches.cs"/>
@@ -1018,7 +1019,6 @@
         <Compile Include="Pokemon.cs"/>
         <Compile Include="Properties\AssemblyInfo.cs"/>
         <Compile Include="Scriptables\CardScripts\LinkCableScript.cs"/>
-        <Compile Include="Scriptables\CardScripts\LinkCableScript2.cs"/>
         <Compile Include="Scriptables\CardScripts\WonderTradeScript.cs"/>
         <Compile Include="Scriptables\ScriptableAmounts\ScriptableCardsWithTraitInHand.cs"/>
         <Compile Include="Scriptables\ScriptableAmounts\ScriptableCardTypeInHand.cs"/>

@@ -18,12 +18,20 @@ public class WonderTradeScript : CardScript
     {
         _cardController = FindObjectOfType<CardControllerDeck>();
 
+        var cardData = Mod.GetCard(WonderTradeOptions.RandomItem());
+
+        if (References.PlayerData.inventory.deck.Contains(target))
+        {
+            References.PlayerData.inventory.deck.Add(cardData);
+        }
+        else
+        {
+            References.PlayerData.inventory.reserve.Add(cardData);
+        }
+
         CardScriptDestroyCard.RemoveFromDeck(target);
         CardScriptDestroyCard.DestroyEntities(target);
 
-        var cardData = Mod.GetCard(WonderTradeOptions.RandomItem());
-
-        References.PlayerData.inventory.deck.Add(cardData);
         var card = CardManager.Get(cardData, _cardController, References.Player,
             false,
             true);

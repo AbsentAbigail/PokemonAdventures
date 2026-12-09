@@ -28,7 +28,7 @@ public class StatusEffectInstantCountUpStatus : StatusEffectInstant
 
     private IEnumerator CountUp(StatusEffectData status)
     {
-        yield return StatusEffectSystem.Apply(target, applier, status, count);
+        yield return StatusEffectSystem.Apply(target, status.applier, status, count);
         yield return new WaitForSeconds(0.1f);
     }
 }

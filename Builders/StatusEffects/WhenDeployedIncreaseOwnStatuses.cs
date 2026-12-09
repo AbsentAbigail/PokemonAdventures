@@ -12,8 +12,8 @@ public class WhenDeployedIncreaseOwnStatuses : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenDeployed>(Name)
-            .WithStackable(false)
-            .WithCanBeBoosted(false)
+            .WithStackable(true)
+            .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenDeployed>(status =>
             {
                 status.effectToApply = Mod.GetStatus(InstantCountUpStatuses.Name);

@@ -20,6 +20,7 @@ public class LeechSeed : IStatusBuilder
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
                 status.effectToApply = Mod.GetStatus("Increase Max Health");
                 status.postHit = true;
+                status.applyEqualAmount = true;
             });
     }
 

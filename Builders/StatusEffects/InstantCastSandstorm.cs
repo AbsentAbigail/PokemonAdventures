@@ -20,6 +20,8 @@ public class InstantCastSandstorm : IStatusBuilder
                 status.targetSummon = Mod.GetStatusOf<StatusEffectSummon>(CastSandstorm.Name);
                 status.intensityEffect = Mod.GetStatus(Intensity.Name);
                 status.increaseHealthEffect = Mod.GetStatus("Increase Max Health");
+
+                status.summonPosition = StatusEffectInstantSummon.Position.InFrontOf;
             });
     }
 

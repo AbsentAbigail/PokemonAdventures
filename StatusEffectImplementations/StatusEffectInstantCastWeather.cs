@@ -66,38 +66,27 @@ public class StatusEffectInstantCastWeather : StatusEffectInstantSummon
             ];
         }
 
-        var controller = target.display.hover.controller;
         target.curveAnimator.Ping();
-        var cardSlotArray = targetSummon.toSummon;
-
-        for (var index = 0; index < (cardSlotArray?.Length ?? 0); ++index)
-        {
-            yield return TrySummon(cardSlotArray![index], controller, target);
-        }
+        yield return TrySummon();
 
         targetSummon.summonCard = originalData;
     }
-
-    private IEnumerator TrySummon(
-        CardContainer container,
-        CardController controller,
-        Entity summonedBy)
+    
+    private new IEnumerator TrySummon()
     {
-        if (container.Count < container.max)
+        if (CanSummon(out var container, out var shoveData))
         {
-            yield return targetSummon.Summon(container, controller, summonedBy);
-        }
-        else
-        {
-            if (ShoveSystem.CanShove(container.GetTop(), target, out var shoveData))
+            if (shoveData != null)
             {
                 yield return ShoveSystem.DoShove(shoveData, true);
-                yield return targetSummon.Summon(container, controller, summonedBy);
             }
-            else if (NoTargetTextSystem.Exists())
-            {
-                yield return NoTargetTextSystem.Run(target, NoTargetType.NoSpaceToSummon);
-            }
+            var amount = GetAmount();
+            yield return targetSummon.Summon(container, applier.display.hover.controller, applier, withEffects, amount);
         }
+        else if (NoTargetTextSystem.Exists())
+        {
+            yield return NoTargetTextSystem.Run(target, NoTargetType.NoSpaceToSummon);
+        }
+        yield return null;
     }
 }

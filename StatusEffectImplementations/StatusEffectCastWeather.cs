@@ -40,7 +40,7 @@ public class StatusEffectCastWeather : StatusEffectSummon
 
         var intensity = weather.statusEffects.FirstOrDefault(status => status.name == intensityEffect.name)?.count ?? 0;
 
-        var hit = new Hit(applier, weather, 0);
+        var hit = new Hit(target, weather, 0);
         hit.AddStatusEffect(intensityEffect, GetAmount());
         hit.AddStatusEffect(increaseHealthEffect, healthIncreaseBase - intensity);
         yield return hit.Process();
@@ -67,14 +67,26 @@ public class StatusEffectCastWeather : StatusEffectSummon
             ];
         }
 
-        var controller = target.display.hover.controller;
         target.curveAnimator.Ping();
-        var cardSlotArray = toSummon;
-
-        for (var index = 0; index < (cardSlotArray?.Length ?? 0); ++index)
-        {
-            yield return TrySummon(cardSlotArray![index], controller, target);
-        }
+        yield return TrySummon();
+        
         summonCard = originalCard;
+    }
+
+    private IEnumerator TrySummon()
+    {
+        if (StatusEffectInstantSummon.CanSummonInFrontOf(target, out var container, out var shoveData))
+        {
+            if (shoveData != null)
+            {
+                yield return ShoveSystem.DoShove(shoveData, true);
+            }
+            yield return Summon(container, target.display.hover.controller, target);
+        }
+        else if (NoTargetTextSystem.Exists())
+        {
+            yield return NoTargetTextSystem.Run(target, NoTargetType.NoSpaceToSummon);
+        }
+        yield return null;
     }
 }

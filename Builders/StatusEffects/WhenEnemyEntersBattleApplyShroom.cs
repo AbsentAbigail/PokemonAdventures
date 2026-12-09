@@ -13,7 +13,7 @@ public class WhenEnemyEntersBattleApplyShroom : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenEnemyEntersBattle>(Name)
-            .WithText("When an enemy enters battle apply <{a}><keyword=shroom> to them")
+            .WithText("When an enemy enters battle, apply <{a}><keyword=shroom> to them")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenEnemyEntersBattle>(status =>

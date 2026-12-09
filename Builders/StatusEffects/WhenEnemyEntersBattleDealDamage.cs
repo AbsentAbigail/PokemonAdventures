@@ -13,7 +13,7 @@ public class WhenEnemyEntersBattleDealDamage : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenEnemyEntersBattle>(Name)
-            .WithText("When an enemy enters battle they take <{a}> damage")
+            .WithText("When an enemy enters battle, they take <{a}> damage")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenEnemyEntersBattle>(status =>

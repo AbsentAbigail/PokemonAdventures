@@ -14,7 +14,7 @@ public class InstantApplyOnCardPlayedHealSelf : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantApplyEffectAndUpdate>(Name)
-            .WithText("The target gains <{a}> restore own health")
+            .WithText("The target gains restore <{a}><keyword=health>")
             .WithStackable(true)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantApplyEffectAndUpdate>(status =>

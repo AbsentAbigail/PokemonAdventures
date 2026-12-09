@@ -14,6 +14,7 @@ public class InstantDealDamageToDamagedTarget : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantDealDamage>(Name)
+            .WithText("Deal <{a}> additional damage to damaged targets")
             .WithStackable(true)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantDealDamage>(status =>

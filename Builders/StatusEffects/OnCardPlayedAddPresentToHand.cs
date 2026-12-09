@@ -12,7 +12,7 @@ public class OnCardPlayedAddPresentToHand : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText("Add <{a}> <Presents> to hand")
+            .WithText("Add <{a}> <Present> to hand")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>

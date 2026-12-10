@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.StatusEffectImplementations;
 
 namespace PokemonMod.Builders.StatusEffects;
@@ -13,11 +14,17 @@ public class InstantPermanentlyIncreaseEffects : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantPermanentlyIncreaseEffects>(Name)
+            .WithText("Permanently increase a Pokemon's effects by <{a}>")
             .WithStackable(true)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantPermanentlyIncreaseEffects>(status =>
             {
                 status.ongoingIncrease = Mod.GetStatus("Ongoing Increase Effects");
+                status.targetConstraints =
+                [
+                    TargetConstraintHelper.General<TargetConstraintCanBeBoosted>(),
+                    TargetConstraintHelper.IsPokemon(),
+                ];
             });
     }
 

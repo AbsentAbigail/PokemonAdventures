@@ -77,6 +77,15 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
         deckCopy.damage -= GetCharmChange(deckCopy, CardUpgradeDataPatches.ChangeDamageKey);
         deckCopy.counter -= GetCharmChange(deckCopy, CardUpgradeDataPatches.ChangeCounterKey);
 
+        var permanentEffectBoost = deckCopy.startWithEffects.FirstOrDefault(status => status.data is StatusEffectOngoingEffects);
+        if (permanentEffectBoost != null)
+        {
+            evolvedCard.startWithEffects = CardData.StatusEffectStacks.Stack(
+                evolvedCard.startWithEffects,
+                [permanentEffectBoost.Clone()]
+                );
+        }
+
         var healthDiff = deckCopy.hp - originalCard.hp;
         var damageDiff = deckCopy.damage - originalCard.damage;
         var counterDiff = deckCopy.counter - originalCard.counter;

@@ -555,6 +555,7 @@
         <Compile Include="Builders\Cards\Items\BlastoiseDoll.cs"/>
         <Compile Include="Builders\Cards\Items\BluePresent.cs"/>
         <Compile Include="Builders\Cards\Items\BulletPunch.cs"/>
+        <Compile Include="Builders\Cards\Items\Calcium.cs" />
         <Compile Include="Builders\Cards\Items\CharizardDoll.cs"/>
         <Compile Include="Builders\Cards\Items\ChikoritaDoll.cs"/>
         <Compile Include="Builders\Cards\Items\CyndaquilDoll.cs"/>
@@ -564,6 +565,7 @@
         <Compile Include="Builders\Cards\Items\GanlonBerry.cs"/>
         <Compile Include="Builders\Cards\Items\GoldenPresent.cs"/>
         <Compile Include="Builders\Cards\Items\Honey.cs"/>
+        <Compile Include="Builders\Cards\Items\HPUp.cs" />
         <Compile Include="Builders\Cards\Items\Item.cs"/>
         <Compile Include="Builders\Cards\Items\JabocaBerry.cs"/>
         <Compile Include="Builders\Cards\Items\JiglypuffDoll.cs"/>
@@ -580,6 +582,7 @@
         <Compile Include="Builders\Cards\Items\PinkPresent.cs"/>
         <Compile Include="Builders\Cards\Items\Pokeball.cs"/>
         <Compile Include="Builders\Cards\Items\Potion.cs"/>
+        <Compile Include="Builders\Cards\Items\Protein.cs" />
         <Compile Include="Builders\Cards\Items\RareCandy.cs"/>
         <Compile Include="Builders\Cards\Items\Recycle.cs"/>
         <Compile Include="Builders\Cards\Items\Repel.cs"/>
@@ -747,7 +750,9 @@
         <Compile Include="Builders\StatusEffects\InstantMultipleParalysisToEnemiesAndIncreaseOwnEffects.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysis.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysisSleep.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseAttack.cs" />
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseEffects.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseHealth.cs" />
         <Compile Include="Builders\StatusEffects\InstantRedraw.cs"/>
         <Compile Include="Builders\StatusEffects\InstantSummonDummyToHand.cs"/>
         <Compile Include="Builders\StatusEffects\InstantSummonSubstitute.cs"/>
@@ -1065,6 +1070,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountUpStatus.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantDownload.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantMoveToHand.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyIncreaseStat.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantSummonSubstitute.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantTransferStatus.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectLoseHealthWhenPlayed.cs"/>

@@ -22,9 +22,14 @@ public class StatusEffectSleep : StatusEffectData
     private IEnumerator ReplaceTrigger(Trigger trigger)
     {
         trigger.nullified = true;
+        trigger.countsAsTrigger = false;
         trigger.type = "sleep";
         this.PlayApplyAnimation();
         yield return CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Sleep"), target.data.title);
+        if (target.FindStatus("frenzy") is StatusEffectMultiHit frenzy)
+        {
+            frenzy.Cancel();
+        }
     }
 
     public override bool RunTurnStartEvent(Entity entity)

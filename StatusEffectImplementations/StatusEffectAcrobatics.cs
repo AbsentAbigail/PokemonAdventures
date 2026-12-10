@@ -13,7 +13,7 @@ internal class StatusEffectAcrobatics : StatusEffectWhileActiveX
 
     private IEnumerator Refresh(Entity entity)
     {
-        if (!active || GetAmount(target) == currentAmount)
+        if (GetAmount(target) == currentAmount)
         {
             yield break;
         }

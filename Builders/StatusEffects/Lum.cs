@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.StatusEffectImplementations;
 using WildfrostHopeMod.VFX;
 
@@ -21,6 +22,11 @@ public class Lum : IStatusBuilder
                 status.doNothing = Mod.GetStatus(InstantDoNothing.Name);
                 status.type = "lum";
                 status.eventPriority = -1000; // act after other when debuffed effects
+
+                status.targetConstraints =
+                [
+                    TargetConstraintHelper.General<TargetConstraintIsUnit>(),
+                ];
             })
             .Subscribe_WithStatusIcon("lum");
     }

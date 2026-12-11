@@ -16,7 +16,7 @@ public class Slugma : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Slugma")
-            .SetStats(8, 0, 6)
+            .SetStats(8, 0, 5)
             .SetSprites(
                 Mod.GetSprite("Slugma"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Volcanic))

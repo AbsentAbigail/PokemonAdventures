@@ -16,7 +16,7 @@ public class Magcargo : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Magcargo")
-            .SetStats(14, 0, 6)
+            .SetStats(14, 0, 5)
             .SetSprites(
                 Mod.GetSprite("Magcargo"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Volcanic))

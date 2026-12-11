@@ -552,6 +552,7 @@
         <Compile Include="Builders\Cards\FieldEffects\Snowfall.cs"/>
         <Compile Include="Builders\Cards\Items\ApicotBerry.cs"/>
         <Compile Include="Builders\Cards\Items\AssaultVest.cs"/>
+        <Compile Include="Builders\Cards\Items\RocketBazooka.cs" />
         <Compile Include="Builders\Cards\Items\BlastoiseDoll.cs"/>
         <Compile Include="Builders\Cards\Items\BluePresent.cs"/>
         <Compile Include="Builders\Cards\Items\BulletPunch.cs"/>

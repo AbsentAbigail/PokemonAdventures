@@ -15,7 +15,7 @@ public class Snubbull : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Snubbull")
-            .SetStats(6, 4, 5)
+            .SetStats(6, 4, 4)
             .SetSprites(
                 Mod.GetSprite("Snubbull"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))

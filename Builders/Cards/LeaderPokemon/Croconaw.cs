@@ -15,7 +15,7 @@ public class Croconaw : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Croconaw")
-            .SetStats(7, 0, 4)
+            .SetStats(7, 3, 4)
             .SetSprites(
                 Mod.GetSprite("Croconaw"),
                 Mod.GetBackgroundSprite(BackgroundSprites.River))
@@ -28,7 +28,6 @@ public class Croconaw : ICardBuilder
                     Mod.SStack(Types.Water.Name),
                     Mod.SStack("Teeth", 3),
                     Mod.SStack("On Kill Apply Teeth To Self", 2),
-                    Mod.SStack(AttackWithTeeth.Name),
                 ];
             });
     }

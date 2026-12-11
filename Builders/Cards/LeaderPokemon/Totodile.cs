@@ -15,7 +15,7 @@ public class Totodile : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Totodile")
-            .SetStats(4, 0, 4)
+            .SetStats(4, 2, 4)
             .SetSprites(
                 Mod.GetSprite("Totodile"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Suburban))
@@ -29,7 +29,6 @@ public class Totodile : ICardBuilder
                     Mod.SStack(Types.Water.Name),
                     Mod.SStack("Teeth", 2),
                     Mod.SStack("On Kill Apply Teeth To Self"),
-                    Mod.SStack(AttackWithTeeth.Name),
                 ];
             });
     }

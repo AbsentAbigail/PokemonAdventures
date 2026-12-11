@@ -19,7 +19,7 @@ internal class StatusEffectIncreaseUses : StatusEffectData
         {
             yield break;
         }
-        
+
         target.display.promptUpdateDescription = true;
         target.PromptUpdate();
         target.Update();
@@ -95,7 +95,7 @@ internal class StatusEffectIncreaseUses : StatusEffectData
         }
         ActionQueue.Add(new ActionUpdateText(target));
     }
-    
+
     public override object GetMidBattleData()
     {
         return _baseUses;
@@ -107,7 +107,7 @@ internal class StatusEffectIncreaseUses : StatusEffectData
         {
             return;
         }
-        
+
         _baseUses = baseUses;
         ActionQueue.Add(new ActionUpdateText(target));
     }

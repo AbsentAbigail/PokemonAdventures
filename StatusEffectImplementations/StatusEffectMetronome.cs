@@ -5,7 +5,7 @@ namespace PokemonMod.StatusEffectImplementations;
 internal class StatusEffectMetronome : StatusEffectData
 {
     private int _currentBuff;
-    
+
     public override void Init()
     {
         OnCardPlayed += CardPlayed;
@@ -36,7 +36,7 @@ internal class StatusEffectMetronome : StatusEffectData
         target.PromptUpdate();
         yield break;
     }
-    
+
     public override object GetMidBattleData()
     {
         return _currentBuff;
@@ -48,7 +48,7 @@ internal class StatusEffectMetronome : StatusEffectData
         {
             return;
         }
-        
+
         _currentBuff = currentBuff;
         target.tempDamage += currentBuff;
     }

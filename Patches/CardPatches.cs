@@ -98,7 +98,7 @@ public class CardPatches
 
         return true;
     }
-    
+
     private static void UsesDisplay(Card card)
     {
         var usesEffect = card.entity.statusEffects.FirstOrDefault(status => status is StatusEffectIncreaseUses);

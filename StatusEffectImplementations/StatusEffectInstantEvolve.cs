@@ -83,7 +83,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
             evolvedCard.startWithEffects = CardData.StatusEffectStacks.Stack(
                 evolvedCard.startWithEffects,
                 [permanentEffectBoost.Clone()]
-                );
+            );
         }
 
         var healthDiff = deckCopy.hp - originalCard.hp;

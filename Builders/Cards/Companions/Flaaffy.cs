@@ -14,7 +14,7 @@ public class Flaaffy : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Flaaffy")
-            .SetStats(5, 0, 6)
+            .SetStats(5, 0, 5)
             .SetSprites(
                 Mod.GetSprite("Flaaffy"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))

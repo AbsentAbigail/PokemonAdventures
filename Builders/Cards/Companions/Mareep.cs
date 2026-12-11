@@ -14,7 +14,7 @@ public class Mareep : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Mareep")
-            .SetStats(3, 0, 6)
+            .SetStats(3, 0, 5)
             .SetSprites(
                 Mod.GetSprite("Mareep"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))

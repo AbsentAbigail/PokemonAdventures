@@ -15,7 +15,7 @@ public class Ampharos : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Ampharos")
-            .SetStats(7, 0, 6)
+            .SetStats(7, 0, 5)
             .SetSprites(
                 Mod.GetSprite("Ampharos"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))

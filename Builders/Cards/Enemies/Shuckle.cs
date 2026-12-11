@@ -16,7 +16,7 @@ public class Shuckle : ICardBuilder
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Shuckle")
             .WithCardType("Enemy")
-            .SetStats(1, 0, 6)
+            .SetStats(1, 0, 4)
             .SetSprites(
                 Mod.GetSprite("Shuckle"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))

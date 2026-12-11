@@ -15,7 +15,7 @@ public class Igglybuff : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Igglybuff")
-            .SetStats(5, 1, 6)
+            .SetStats(4, 1, 5)
             .SetSprites(
                 Mod.GetSprite("Igglybuff"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))

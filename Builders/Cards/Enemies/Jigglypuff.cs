@@ -16,7 +16,7 @@ public class Jigglypuff : ICardBuilder
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Jigglypuff")
             .WithCardType("Enemy")
-            .SetStats(10, 1, 6)
+            .SetStats(7, 2, 5)
             .SetSprites(
                 Mod.GetSprite("Jigglypuff"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))
@@ -28,7 +28,8 @@ public class Jigglypuff : ICardBuilder
                 [
                     Mod.SStack(Types.Normal.Name),
                     Mod.SStack(Types.Fairy.Name),
-                    Mod.SStack(WhenHitApplySleepToAttacker.Name, 4),
+                    Mod.SStack(WhenHitApplySleepToAttacker.Name, 2),
+                    Mod.SStack("When Hit Heal Self"),
                 ];
             });
     }

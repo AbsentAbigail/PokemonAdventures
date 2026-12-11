@@ -16,7 +16,7 @@ public class Wigglytuff : ICardBuilder
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Wigglytuff")
             .WithCardType("Enemy")
-            .SetStats(15, 2, 6)
+            .SetStats(10, 3, 5)
             .SetSprites(
                 Mod.GetSprite("Wigglytuff"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))
@@ -27,7 +27,7 @@ public class Wigglytuff : ICardBuilder
                 [
                     Mod.SStack(Types.Normal.Name),
                     Mod.SStack(Types.Fairy.Name),
-                    Mod.SStack(WhenHitApplySleepToAttacker.Name, 5),
+                    Mod.SStack(WhenHitApplySleepToAttacker.Name, 2),
                     Mod.SStack(WhenEnemyIsSleepedRestoreHealth.Name, 2),
                 ];
             });

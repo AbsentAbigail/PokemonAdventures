@@ -15,6 +15,7 @@ public class CardPatches
     {
         ShowLeaderCompanions(__instance);
         StanceChange(__instance);
+        UsesDisplay(__instance);
     }
 
     private static void ShowLeaderCompanions(Card card)
@@ -96,5 +97,16 @@ public class CardPatches
         card.mentionedCards.Add(stance2);
 
         return true;
+    }
+    
+    private static void UsesDisplay(Card card)
+    {
+        var usesEffect = card.entity.statusEffects.FirstOrDefault(status => status is StatusEffectIncreaseUses);
+        if (!usesEffect)
+        {
+            return;
+        }
+        var uses = card.entity.uses;
+        usesEffect.textInsert = $"{uses.max - uses.current}/{uses.max}";
     }
 }

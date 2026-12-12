@@ -25,7 +25,7 @@ public class FlameOrb : ICardBuilder
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(Burn.Name, 2),
+                    Mod.SStack(Burn.Name, 3),
                     Mod.SStack("Overload"),
                 ];
             });

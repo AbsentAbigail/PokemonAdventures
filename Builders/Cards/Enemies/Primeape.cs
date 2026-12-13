@@ -18,7 +18,7 @@ public class Primeape : ICardBuilder
             .SetStats(8, 2, 4)
             .SetSprites(
                 Mod.GetSprite("Primeape"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Suburban))
+                Mod.GetBackgroundSprite(BackgroundSprites.Battlefield))
             .DropsBling(4)
             .SubscribeToAfterAllBuildEvent(card =>
             {

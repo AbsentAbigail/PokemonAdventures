@@ -18,7 +18,7 @@ public class Mankey : ICardBuilder
             .SetStats(5, 1, 4)
             .SetSprites(
                 Mod.GetSprite("Mankey"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Sky))
+                Mod.GetBackgroundSprite(BackgroundSprites.Battlefield))
             .DropsBling(4)
             .EvolvesInto(Primeape.Name)
             .SubscribeToAfterAllBuildEvent(card =>

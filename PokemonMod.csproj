@@ -912,7 +912,7 @@
         <Compile Include="Builders\StatusEffects\WhileActiveDecreaseAttackOfEnemies.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAllies.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAlliesAndEnemies.cs"/>
-        <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToShell.cs"/>
+        <Compile Include="Builders\StatusEffects\WhileShelledGainFrenzy.cs" />
         <Compile Include="Builders\StatusEffects\WhileActiveFullyEvolvedPokemonGainAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActivePsychicPokemonApplyDemonize.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveReduceOwnAttackPerCardInHand.cs"/>
@@ -1131,6 +1131,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectPokeball.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectSleep.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectType.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectGainXWhileY.cs" />
         <Compile Include="Variables\BackgroundSprites.cs"/>
         <Compile Include="Variables\Evolutions.cs"/>
         <Compile Include="Variables\Localization.cs"/>

@@ -19,7 +19,7 @@ public class CardUpgradeRockBlast : IUpgradeBuilder
             .WithTitle("TM54 - Rock Blast")
             .WithText("""
                       <+2><keyword=counter>
-                      Has bonus <keyword=frenzy> equal to <keyword=shell>
+                      While <keyword=shell>'d, gain <x2><keyword=frenzy>
                       """)
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
@@ -27,7 +27,7 @@ public class CardUpgradeRockBlast : IUpgradeBuilder
                 charm.counter = 2;
                 charm.effects =
                 [
-                    Mod.SStack(WhileActiveFrenzyEqualToShell.Name),
+                    Mod.SStack(WhileShelledGainFrenzy.Name, 2),
                 ];
                 charm.targetConstraints =
                 [

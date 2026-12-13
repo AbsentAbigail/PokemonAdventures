@@ -2,6 +2,7 @@
 using PokemonMod.Builders.Cards.Clunkers;
 using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Cards.FieldEffects;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -30,7 +31,7 @@ public static class BlackBeltFight
             .ConstructWaves(3, 1, "PPG", "RPG")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "QSZBK", "PSBK")
-            .GiveMiniBossesCharms([TrainerBlackBelt.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerBlackBelt.Name], "CardUpgradeSun", "CardUpgradeFrosthand", CardUpgradeDizzyPunch.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

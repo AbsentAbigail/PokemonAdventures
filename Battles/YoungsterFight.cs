@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -25,7 +26,7 @@ public static class YoungsterFight
             .ConstructWaves(3, 1, "GR", "WW")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "SPYR", "GSYR", "WPYR")
-            .GiveMiniBossesCharms([TrainerYoungster.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerYoungster.Name], "CardUpgradeHeart", "CardUpgradeSpiky", CardUpgradeGrowl.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

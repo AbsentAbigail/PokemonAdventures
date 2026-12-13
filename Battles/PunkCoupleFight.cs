@@ -27,7 +27,7 @@ public static class PunkCoupleFight
             .ConstructWaves(3, 1, "NV", "OP")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "HVMCM", "AVVCM", "HVVCM")
-            .GiveMiniBossesCharms([TrainerPunkCouple.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerPunkCouple.Name], "CardUpgradeHeart", "CardUpgradeTeethWhenHit", "CardUpgradeBlock")
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

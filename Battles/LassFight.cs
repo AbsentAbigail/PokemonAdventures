@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -25,7 +26,7 @@ public static class LassFight
             .ConstructWaves(3, 1, "RRN")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "HDLH", "JDLH", "DDLH", "RDLH")
-            .GiveMiniBossesCharms([TrainerLass.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerLass.Name], "CardUpgradeHeartmist", "CardUpgradeBoost", CardUpgradeSing.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

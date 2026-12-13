@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -25,7 +26,7 @@ public static class BugCatcherFight
             .ConstructWaves(3, 1, "NN")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "WCCLBW", "WCSBW")
-            .GiveMiniBossesCharms([TrainerBugCatcher.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerBugCatcher.Name], "CardUpgradeAcorn", "CardUpgradeSun", CardUpgradeStunSpore.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

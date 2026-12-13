@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -25,7 +26,7 @@ public static class BikerFight
             .ConstructWaves(3, 1, "ZE", "ZZ")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "EPBG", "EABG")
-            .GiveMiniBossesCharms([TrainerBiker.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerBiker.Name], "CardUpgradeShroom", "CardUpgradePunchfist", CardUpgradeSludge.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

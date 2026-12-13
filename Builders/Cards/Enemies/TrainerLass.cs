@@ -17,7 +17,7 @@ public class TrainerLass : ICardBuilder
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Lass")
             .WithCardType("Miniboss")
-            .SetStats(13, null, 5)
+            .SetStats(13, null, 4)
             .DropsBling(14)
             .SetSprites(
                 Mod.GetSprite("Lass"),

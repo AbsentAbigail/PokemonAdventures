@@ -17,7 +17,7 @@ public class TrainerBugCatcher : ICardBuilder
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Bug Catcher")
             .WithCardType("Miniboss")
-            .SetStats(10, null, 5)
+            .SetStats(10, null, 4)
             .DropsBling(13)
             .SetSprites(
                 Mod.GetSprite("BugCatcher"),

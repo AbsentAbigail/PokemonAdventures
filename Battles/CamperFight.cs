@@ -1,5 +1,6 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
+using PokemonMod.Builders.Upgrades;
 using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
@@ -26,7 +27,7 @@ public static class CamperFight
             .ConstructWaves(3, 1, "RR", "BR")
             .StartWavePoolData(2, "Wave 3: Boss")
             .ConstructWaves(3, 2, "ORLCG", "OLLCG")
-            .GiveMiniBossesCharms([TrainerCamper.Name], "CardUpgradeHeart")
+            .GiveMiniBossesCharms([TrainerCamper.Name], "CardUpgradeBom", "CardUpgradeTrashBad", CardUpgradeMudShot.Name)
             .FreeModify<BattleData>(battle =>
             {
                 battle.goldGiverPool = Battles.GoldGivers();

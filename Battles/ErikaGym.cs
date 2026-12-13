@@ -26,6 +26,6 @@ public static class ErikaGym
             .ConstructWaves(3, 1, "BSK", "BSW")
             .StartWavePoolData(2, "Wave 3: Oddish")
             .ConstructWaves(3, 2, "OOX")
-            .GiveMiniBossesCharms([ErikaAndVileplume.Name], "CardUpgradeHeart");
+            .GiveMiniBossesCharms([ErikaAndVileplume.Name], "CardUpgradeCloudberry", "CardUpgradeShroomReduceHealth", "CardUpgradeBarrage");
     }
 }

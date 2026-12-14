@@ -19,6 +19,7 @@ public class WhenCardDestroyedApplyBurnToRandomEnemyInRow : IStatusBuilder
             {
                 status.effectToApply = Mod.GetStatus(Burn.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.RandomEnemyInRow;
+                status.mustBeOnBoard = false;
             });
     }
 

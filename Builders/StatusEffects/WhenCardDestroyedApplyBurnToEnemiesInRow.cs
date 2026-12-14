@@ -19,6 +19,7 @@ public class WhenCardDestroyedApplyBurnToEnemiesInRow : IStatusBuilder
             {
                 status.effectToApply = Mod.GetStatus(Burn.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.EnemiesInRow;
+                status.mustBeOnBoard = false;
             });
     }
 

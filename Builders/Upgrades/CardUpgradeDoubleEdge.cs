@@ -32,7 +32,7 @@ public class CardUpgradeDoubleEdge : IUpgradeBuilder
                 charm.targetConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintDoesDamage>(),
-                    TargetConstraintHelper.AttackMoreThan(0),
+                    TargetConstraintHelper.General<TargetConstraintDoesKill>(),
                     TargetConstraintHelper.General<TargetConstraintCanBeHit>(),
                 ];
             });

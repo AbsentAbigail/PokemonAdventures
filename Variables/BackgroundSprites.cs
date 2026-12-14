@@ -25,4 +25,5 @@ public static class BackgroundSprites
     public const string Winter = "Winter";
     public const string FlowerPark = "FlowerPark";
     public const string Lorelei = "Lorelei";
+    public const string Tablecloth = "Tablecloth";
 }

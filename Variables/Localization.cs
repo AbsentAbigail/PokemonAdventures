@@ -16,6 +16,7 @@ public static class Localization
 
         uiText.SetString(InstantChooseEvolution.Name, "Do you want to evolve {0}?");
         uiText.SetString(OnCardPlayedRestoreConsumedCard.Name, "Which card do you want to recycle?");
+        uiText.SetString("Revive", "Which card do you want to revive?");
 
         uiText.SetString("LinkCable", "Which Pokemon do you want to trade for?");
 

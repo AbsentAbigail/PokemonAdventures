@@ -552,6 +552,8 @@
         <Compile Include="Builders\Cards\FieldEffects\Snowfall.cs"/>
         <Compile Include="Builders\Cards\Items\ApicotBerry.cs"/>
         <Compile Include="Builders\Cards\Items\AssaultVest.cs"/>
+        <Compile Include="Builders\Cards\Items\MaxRevive.cs" />
+        <Compile Include="Builders\Cards\Items\Revive.cs" />
         <Compile Include="Builders\Cards\Items\RocketBazooka.cs"/>
         <Compile Include="Builders\Cards\Items\BlastoiseDoll.cs"/>
         <Compile Include="Builders\Cards\Items\BluePresent.cs"/>
@@ -763,6 +765,7 @@
         <Compile Include="Builders\StatusEffects\InstantSwapAttackAndCounterPlus.cs"/>
         <Compile Include="Builders\StatusEffects\InstantTransferScrap.cs"/>
         <Compile Include="Builders\StatusEffects\Intensity.cs"/>
+        <Compile Include="Builders\StatusEffects\MaxRevive.cs" />
         <Compile Include="Builders\StatusEffects\Metronome.cs"/>
         <Compile Include="Builders\StatusEffects\MistyAndStarmiePhase2.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedAddBulletPunchToHand.cs"/>
@@ -819,6 +822,7 @@
         <Compile Include="Builders\StatusEffects\Lum.cs"/>
         <Compile Include="Builders\StatusEffects\RetainAtLeastShroom.cs"/>
         <Compile Include="Builders\StatusEffects\RetaliateSoulbound.cs"/>
+        <Compile Include="Builders\StatusEffects\Revive.cs" />
         <Compile Include="Builders\StatusEffects\ShroomResist.cs"/>
         <Compile Include="Builders\StatusEffects\Substitute.cs"/>
         <Compile Include="Builders\StatusEffects\SummonPokeball.cs"/>
@@ -1016,6 +1020,7 @@
         <Compile Include="GameSystems\CharmedAceSystem.cs"/>
         <Compile Include="GameSystems\CustomRewardSystem.cs"/>
         <Compile Include="GameSystems\ExtraRewardSystem.cs"/>
+        <Compile Include="GameSystems\ReviveSystem.cs" />
         <Compile Include="GameSystems\SaveDeckMidBattleSystem.cs"/>
         <Compile Include="GameSystems\ConsumedItemTrackerSystem.cs"/>
         <Compile Include="GameSystems\CustomTextPopupSystem.cs"/>
@@ -1115,6 +1120,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectReduceSuperEffectiveDamage.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectRetainAtLeast.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectRetaliateSoulbound.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectRevive.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectStanceChange.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectSubstitute.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectTriggerWhenCardIsPlayed.cs"/>

@@ -18,7 +18,7 @@ public class Curry : ICardBuilder
             .SetDamage(null)
             .SetSprites(
                 Mod.GetSprite("Curry"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
+                Mod.GetBackgroundSprite(BackgroundSprites.Tablecloth))
             .WithValue(50)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>

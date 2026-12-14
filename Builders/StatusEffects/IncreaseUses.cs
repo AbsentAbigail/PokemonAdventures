@@ -14,7 +14,7 @@ public class IncreaseUses : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectIncreaseUses>(Name)
-            .WithText($"Can be played <{{a}}> additional times before being discarded  (<color=#{Color.gray.ToHexRGB()}>{{0}}</color>)")
+            .WithText($"Can be played <{{a}}> additional times before being discarded\n<color=#{Color.gray.ToHexRGB()}>({{0}})</color>")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .WithTextInsert("-/-");

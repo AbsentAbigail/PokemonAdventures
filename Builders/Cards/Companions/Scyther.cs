@@ -27,8 +27,7 @@ public class Scyther : ICardBuilder
                 [
                     Mod.SStack(Types.Bug.Name),
                     Mod.SStack(Types.Flying.Name),
-                    Mod.SStack("MultiHit"),
-                    Mod.SStack("When Hit Add Frenzy To Self"),
+                    Mod.SStack("MultiHit", 3),
                 ];
             });
     }

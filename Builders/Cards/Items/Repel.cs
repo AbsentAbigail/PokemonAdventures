@@ -20,8 +20,9 @@ public class Repel : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Repel"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(25)
             .InItemPool()
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

@@ -16,6 +16,24 @@ internal static class Mod
     public static readonly bool BetaArt = Pokemon.Instance.BetaArt;
     public static readonly Dictionary<string, Action> ActionsOnUnload = new();
 
+    public static Sprite GetMapSprite(string spriteName, int pixelsPerUnit = 100)
+    {
+        var sprite = Pokemon.MapSpriteAtlas?.GetSprite(spriteName);
+        if (sprite != null)
+        {
+            return sprite;
+        }
+
+        var tex = Instance.ImagePath($"Map/{spriteName}.png").ToTex();
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 20f * pixelsPerUnit / (tex.height * 100f)), pixelsPerUnit);
+    }
+
+    public static Sprite GetEventSprite(string spriteName)
+    {
+        var sprite = Pokemon.EventSpriteAtlas?.GetSprite(spriteName);
+        return sprite != null ? sprite : Instance.ImagePath($"Event/{spriteName}.png").ToSprite();
+    }
+
     public static Sprite GetIconSprite(string spriteName)
     {
         var sprite = Pokemon.IconSpriteAtlas?.GetSprite(spriteName);

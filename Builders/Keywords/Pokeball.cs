@@ -12,7 +12,7 @@ public class Pokeball : IKeywordBuilder
     {
         return new KeywordDataBuilder(Mod.Instance)
             .Create(Name)
-            .WithTitle("Pokeball")
+            .WithTitle("Poke Ball")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
             .WithDescription("""

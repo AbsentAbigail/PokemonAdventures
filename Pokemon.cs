@@ -75,11 +75,15 @@ public class Pokemon : WildfrostMod
     public static SpriteAtlas BackgroundSpriteAtlas;
     public static SpriteAtlas CharmSpriteAtlas;
     public static SpriteAtlas IconSpriteAtlas;
+    public static SpriteAtlas MapSpriteAtlas;
+    public static SpriteAtlas EventSpriteAtlas;
+
+    private static int _loadTime;
 
     public override void Load()
     {
         StopWatch.Start();
-        var loadTime = 0;
+        _loadTime = 0;
 
         if (!Addressables.ResourceLocators.Any(r => r is ResourceLocationMap map && map.LocatorId == CatalogPath))
         {
@@ -91,6 +95,8 @@ public class Pokemon : WildfrostMod
         BackgroundSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/backgrounds.spriteatlas");
         IconSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/icon.spriteatlas");
         CharmSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/charm.spriteatlas");
+        MapSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/map.spriteatlas");
+        EventSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/event.spriteatlas");
 
         VFXHelper.VFX = new GIFLoader(this, ImagePath("Anim"));
         VFXHelper.VFX.RegisterAllAsApplyEffect();
@@ -101,58 +107,50 @@ public class Pokemon : WildfrostMod
         //Needed to get sprites in text boxes
         _assetSprites = HopeUtils.CreateSpriteAsset("PokemonAssets", ImagePath("Icons"));
         SpriteAsset.RegisterSpriteAsset();
+        StopwatchLap("Loaded assets in {0} milliseconds");
 
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Loaded assets in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        PrefabHolder.Init();
+        StopwatchLap("Created prefab holder in {0} milliseconds");
 
         if (!_loaded)
         {
             CreateModAssets();
         }
         base.Load();
-
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Loaded data in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        StopwatchLap("Loaded data in {0} milliseconds");
 
         LoadPokedex();
-
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Arranged Pokedex in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        StopwatchLap("Arranged Pokedex in {0} milliseconds");
 
         Battles.Battles.AddBattles();
-
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Created battles in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        StopwatchLap("Created battles in {0} milliseconds");
 
         Evolutions.Setup();
-
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Loaded evolutions in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        StopwatchLap("Loaded evolutions in {0} milliseconds");
 
         PetManager.AddPets();
-
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Added pets in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        StopwatchLap("Added pets in {0} milliseconds");
 
         LoadEvents();
+        StopwatchLap("Added events in {0} milliseconds");
 
-        loadTime += StopWatch.Stop();
-        LogHelper.Log($"Added events in {StopWatch.GetMilliseconds()} milliseconds");
-        StopWatch.Start();
+        References.instance.StartCoroutine(UICollector.CollectPrefabs());
+        StopwatchLap("Collected UI in {0} milliseconds");
 
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal"); //GameModeNormal is the standard game mode. 
         gameMode.classes = gameMode.classes.Append(Mod.TryGet<ClassData>(PokemonTribe.Name)).ToArray();
 
-        loadTime += StopWatch.Stop();
+        _loadTime += StopWatch.Stop();
         LogHelper.Log($"Added tribe in {StopWatch.GetMilliseconds()} milliseconds");
 
-        LogHelper.Log($"Finished loading in {loadTime} milliseconds");
+        LogHelper.Log($"Finished loading in {_loadTime} milliseconds");
+    }
+
+    private static void StopwatchLap(string text)
+    {
+        _loadTime += StopWatch.Stop();
+        LogHelper.Log(text.Format(StopWatch.GetMilliseconds()));
+        StopWatch.Start();
     }
 
     private void LoadPokedex()
@@ -189,6 +187,8 @@ public class Pokemon : WildfrostMod
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal");
         gameMode.classes = RemoveNulls(gameMode.classes);
         UnloadFromClasses();
+
+        PrefabHolder.Destroy();
     }
 
     private static void LoadEvents()
@@ -197,6 +197,9 @@ public class Pokemon : WildfrostMod
         Events.OnEntityCreated += FixLeaderImage;
         Events.OnCampaignGenerated += ChangeCompanionLimit.CampaignGenerated;
         Events.OnPreCampaignPopulate += ReplaceLeaders.PreCampaignPopulate;
+        Events.OnCampaignLoadPreset += InsertIntoCampaign.CampaignLoadPreset;
+        Events.OnSceneLoaded += InsertIntoCampaign.SceneLoaded;
+        Events.OnCampaignStart += CardPools.ClearPools;
     }
 
     private static void UnloadEvents()
@@ -205,6 +208,9 @@ public class Pokemon : WildfrostMod
         Events.OnEntityCreated -= FixLeaderImage;
         Events.OnCampaignGenerated -= ChangeCompanionLimit.CampaignGenerated;
         Events.OnPreCampaignPopulate -= ReplaceLeaders.PreCampaignPopulate;
+        Events.OnCampaignLoadPreset -= InsertIntoCampaign.CampaignLoadPreset;
+        Events.OnSceneLoaded -= InsertIntoCampaign.SceneLoaded;
+        Events.OnCampaignStart -= CardPools.ClearPools;
     }
 
     private static void FixLeaderImage(Entity entity)
@@ -380,6 +386,14 @@ public class Pokemon : WildfrostMod
                     StringComparison.Ordinal)
                 && typeof(IClassBuilder).IsAssignableFrom(t))
             .Select(type => ((IClassBuilder)Activator.CreateInstance(type)).Builder()).ToList()
+        );
+
+        _assets.AddRange(Assembly.GetExecutingAssembly().GetTypes()
+            .Where(t =>
+                string.Equals(t.Namespace, builderNamespace + ".CampaignNodeTypes",
+                    StringComparison.Ordinal)
+                && typeof(ICampaignNodeTypeBuilder).IsAssignableFrom(t))
+            .Select(type => ((ICampaignNodeTypeBuilder)Activator.CreateInstance(type)).Builder()).ToList()
         );
 
         Localization.CreateLocalizedStrings();

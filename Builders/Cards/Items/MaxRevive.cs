@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -18,7 +19,8 @@ public class MaxRevive : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("MaxRevive"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(90)
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

@@ -21,8 +21,6 @@ public class PokemonTribe : IClassBuilder
     private static readonly List<string> UnitPoolCards = [];
     public const string ItemPoolName = "PokemonItemPool";
     private static readonly List<string> ItemPoolCards = [];
-    public const string BerryPoolName = "PokemonBerryPool";
-    private static readonly List<string> BerryPoolCards = [];
     public const string CharmPoolName = "PokemonCharmPool";
     private static readonly List<string> CharmPoolCharms = [];
 
@@ -58,7 +56,6 @@ public class PokemonTribe : IClassBuilder
                 [
                     UnitPool(),
                     ItemPool(),
-                    BerryPool(),
                     CharmPool(),
                     Extensions.GetRewardPool("GeneralModifierPool"),
                     Extensions.GetRewardPool("GeneralCharmPool"),
@@ -74,11 +71,6 @@ public class PokemonTribe : IClassBuilder
     public static void AddToItemPool(string name)
     {
         ItemPoolCards.Add(name);
-    }
-
-    public static void AddToBerryPool(string name)
-    {
-        BerryPoolCards.Add(name);
     }
 
     public static void AddToCharmPool(string name)
@@ -128,18 +120,6 @@ public class PokemonTribe : IClassBuilder
                     "ShellShield",
                     "Shellbo",
                     "SpiceStones",
-                ]
-            ),
-        ]);
-    }
-
-    private static RewardPool BerryPool()
-    {
-        return CreateRewardPool(BerryPoolName, nameof(RewardPool.Type.Items),
-        [
-            .. DataList<CardData>(
-                [
-                    .. BerryPoolCards,
                 ]
             ),
         ]);

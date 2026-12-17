@@ -22,6 +22,7 @@ public class Calcium : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
             .WithValue(50)
             .InItemPool()
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

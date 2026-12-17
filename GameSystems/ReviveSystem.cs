@@ -33,7 +33,7 @@ public class ReviveSystem : GameSystem
 
     private static readonly string TrackerKey = Mod.PrefixGuid("ReviveTracker");
     private static readonly string BattleIdKey = Mod.PrefixGuid("ReviveTrackerBattleId");
-    
+
     public void BattleStart()
     {
         DestroyedCards = [];

@@ -21,6 +21,7 @@ public class GanlonBerry : ICardBuilder
                 Mod.GetSprite("GanlonBerry"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Berry))
             .WithValue(50)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

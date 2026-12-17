@@ -21,6 +21,7 @@ public class ApicotBerry : ICardBuilder
                 Mod.GetSprite("ApicotBerry"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Berry))
             .WithValue(50)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

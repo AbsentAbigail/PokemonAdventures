@@ -22,6 +22,7 @@ public class HPUp : ICardBuilder
                 Mod.GetSprite("HPUp"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
             .WithValue(50)
+            .IsPokeMartItem()
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {

@@ -33,6 +33,8 @@ public static class Localization
         uiText.SetString("TagTeamEevee2", "Eevee");
 
         uiText.SetString("CorsolaDies", ":(");
+
+        uiText.SetString("PokeMartRibbon", "PokeMart");
     }
 
     private static void AddStatusText(StringTable uiText)

@@ -22,11 +22,12 @@ public class Protein : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
             .WithValue(50)
             .InItemPool()
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(InstantPermanentlyIncreaseAttack.Name),
+                    Mod.SStack(InstantPermanentlyIncreasePokemonAttack.Name),
                 ];
                 card.traits =
                 [

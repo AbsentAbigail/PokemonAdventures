@@ -49,12 +49,12 @@ public static class Extensions
         public CardDataBuilder InItemPool()
         {
             PokemonTribe.AddToItemPool(builder._data.name);
-            return builder;
+            return builder.WithPools("GeneralUnitPool");
         }
 
         public CardDataBuilder IsBerry()
         {
-            PokemonTribe.AddToBerryPool(builder._data.name);
+            CardPools.AddToPool(CardPools.BerryKey, builder._data.name);
             return builder
                 .SubscribeToAfterAllBuildEvent(card =>
                 {
@@ -65,6 +65,18 @@ public static class Extensions
                         Mod.TStack(Berry.Name),
                     ];
                 });
+        }
+
+        public CardDataBuilder IsPokeMartItem()
+        {
+            CardPools.AddToPool(CardPools.PokeMartItemKey, builder._data.name);
+            return builder;
+        }
+
+        public CardDataBuilder IsPokeMartUnit()
+        {
+            CardPools.AddToPool(CardPools.PokeMartUnitKey, builder._data.name);
+            return builder;
         }
 
         public CardDataBuilder WithBossRewards(string[] rewards)

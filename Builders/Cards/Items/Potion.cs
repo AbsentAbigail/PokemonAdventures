@@ -2,6 +2,7 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -17,7 +18,8 @@ public class Potion : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Potion"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(10)
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

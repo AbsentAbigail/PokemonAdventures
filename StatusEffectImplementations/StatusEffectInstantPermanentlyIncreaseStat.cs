@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Linq;
 
 namespace PokemonMod.StatusEffectImplementations;
 
@@ -11,20 +12,21 @@ internal class StatusEffectInstantPermanentlyIncreaseStat : StatusEffectInstant
 
     public override IEnumerator Process()
     {
+        var deckCopy = References.PlayerData.inventory.deck.FirstOrDefault(card => card.id == target.data.id);
         if (health)
         {
-            target.data.hp += count;
+            deckCopy?.hp += count;
             target.hp.current += count;
             target.hp.max += count;
         }
         if (damage)
         {
-            target.data.damage += count;
+            deckCopy?.damage += count;
             target.damage.current += count;
         }
         if (counter)
         {
-            target.data.counter = Math.Max(1, target.data.counter - count);
+            deckCopy?.counter = Math.Max(1, deckCopy.counter - count);
             yield return new Hit(applier, target, 0)
             {
                 countsAsHit = false, counterReduction = count,

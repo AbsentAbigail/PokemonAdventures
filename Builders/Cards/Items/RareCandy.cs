@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -20,7 +21,8 @@ public class RareCandy : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("RareCandy"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Evolution))
-            .WithValue(50)
+            .WithValue(30)
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

@@ -19,8 +19,9 @@ public class Revive : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Revive"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(60)
             .InItemPool()
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

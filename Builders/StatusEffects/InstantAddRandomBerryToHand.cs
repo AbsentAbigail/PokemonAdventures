@@ -1,9 +1,10 @@
-﻿using Deadpan.Enums.Engine.Components.Modding;
+﻿using System.Linq;
+using Deadpan.Enums.Engine.Components.Modding;
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
-using PokemonMod.Builders.Tribes;
 using PokemonMod.StatusEffectImplementations;
+using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.StatusEffects;
 
@@ -18,7 +19,7 @@ public class InstantAddRandomBerryToHand : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantSummonRandomFromPool>(status =>
             {
-                status.rewardPoolName = PokemonTribe.BerryPoolName;
+                status.pool = CardPools.GetFullPool(CardPools.BerryKey).Select(Mod.GetCard).ToArray();
                 status.targetSummon = Mod.GetStatusOf<StatusEffectSummon>(SummonDummy.Name);
                 status.canSummonMultiple = true;
                 status.summonPosition = StatusEffectInstantSummon.Position.Hand;

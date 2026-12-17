@@ -21,6 +21,7 @@ public class LumBerry : ICardBuilder
                 Mod.GetSprite("LumBerry"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Berry))
             .WithValue(50)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

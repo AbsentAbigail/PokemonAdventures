@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -19,6 +20,7 @@ public class AuxPowerguard : ICardBuilder
                 Mod.GetSprite("AuxPowerguard"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
             .WithValue(50)
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

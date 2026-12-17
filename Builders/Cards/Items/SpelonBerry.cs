@@ -21,6 +21,7 @@ public class SpelonBerry : ICardBuilder
                 Mod.GetSprite("SpelonBerry"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Berry))
             .WithValue(50)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

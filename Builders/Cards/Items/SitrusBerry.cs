@@ -21,6 +21,7 @@ public class SitrusBerry : ICardBuilder
                 Mod.GetSprite("SitrusBerry"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Berry))
             .WithValue(50)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

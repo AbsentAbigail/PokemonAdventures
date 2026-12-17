@@ -13,14 +13,15 @@ public class Pokeball : ICardBuilder
     public DataFileBuilder<CardData, CardDataBuilder> Builder()
     {
         return new CardDataBuilder(Mod.Instance)
-            .CreateItem(Name, "Pokeball")
+            .CreateItem(Name, "Poke Ball")
             .SetDamage(1)
             .CanPlayOnEnemy()
             .CanPlayOnFriendly(false)
             .SetSprites(
                 Mod.GetSprite("Pokeball"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(10)
+            .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.traits =
@@ -28,11 +29,16 @@ public class Pokeball : ICardBuilder
                     Mod.TStack(Traits.Pokeball.Name),
                     Mod.TStack("Consume"),
                 ];
-                card.targetConstraints =
-                [
-                    TargetConstraintHelper.IsCardType(["Enemy"]),
-                ];
+                card.targetConstraints = Constraints();
             });
+    }
+
+    public static TargetConstraint[] Constraints()
+    {
+        return
+        [
+            TargetConstraintHelper.IsCardType(["Enemy"]),
+        ];
     }
 
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;

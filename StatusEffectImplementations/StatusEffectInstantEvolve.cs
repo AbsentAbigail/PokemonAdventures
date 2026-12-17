@@ -15,9 +15,19 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 
     public static event UnityAction<Entity> OnEvolve;
 
-    private static void InvokeSuperEffectiveEvent(Entity entity)
+    private static void InvokeEvolveEvent(Entity entity)
     {
         OnEvolve?.Invoke(entity);
+    }
+
+    public static event EffectEntityEventHandler OnPreEvolve;
+
+    private static IEnumerator PreEvolveRoutine(Entity entity)
+    {
+        if (OnPreEvolve != null)
+        {
+            yield return OnPreEvolve(entity);
+        }
     }
 
     public override IEnumerator Process()
@@ -29,6 +39,8 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 
     private IEnumerator Evolve()
     {
+        yield return PreEvolveRoutine(target);
+
         var evolvedForm = evolveInto.Clone();
 
         var inventory = References.PlayerData.inventory;
@@ -65,8 +77,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
         CustomStats.AddPokemonEvolved();
         CardDiscoverSystem.instance.DiscoverCard(evolvedForm);
         SaveDeckMidBattleSystem.PromptSave();
-        InvokeSuperEffectiveEvent(target);
-        yield break;
+        InvokeEvolveEvent(target);
     }
 
     private static void AdjustStats(CardData deckCopy, CardData evolvedCard)

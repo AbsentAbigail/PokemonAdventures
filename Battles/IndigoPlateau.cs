@@ -1,6 +1,5 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
-using PokemonMod.Builders.Cards.FieldEffects;
 
 namespace PokemonMod.Battles;
 

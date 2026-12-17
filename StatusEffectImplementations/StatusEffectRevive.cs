@@ -53,7 +53,7 @@ public class StatusEffectRevive : StatusEffectData
             {
                 continue;
             }
-            
+
             containerEntity.damage.current = Mathf.CeilToInt(containerEntity.damage.current * 0.5f);
             containerEntity.hp.current = Mathf.CeilToInt(containerEntity.hp.current * 0.5f);
         }

@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
 using PokemonMod.Helpers;
+using Sleep = PokemonMod.Builders.Keywords.Sleep;
 
 namespace PokemonMod.Builders.Upgrades;
 
@@ -17,7 +18,7 @@ public class CardUpgradeYawn : IUpgradeBuilder
             .WithType(CardUpgradeData.Type.Charm)
             .WithImage(Mod.GetCharmSprite("Yawn"))
             .WithTitle("TM - Yawn")
-            .WithText($"When debuffed, apply equal {Mod.KeywordTag(Keywords.Sleep.Name)} to the attacker")
+            .WithText($"When debuffed, apply equal {Mod.KeywordTag(Sleep.Name)} to the attacker")
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {

@@ -3,7 +3,6 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Helpers;
-using PokemonMod.Scriptables.ScriptableAmounts;
 using PokemonMod.Scriptables.TargetConstraints;
 
 namespace PokemonMod.Builders.StatusEffects;

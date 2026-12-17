@@ -6,7 +6,7 @@ namespace PokemonMod.StatusEffectImplementations;
 public class StatusEffectGainXWhileY : StatusEffectApplyX
 {
     private int _currentBonus;
-    
+
     public override void Init()
     {
         OnStack += Start;
@@ -40,21 +40,21 @@ public class StatusEffectGainXWhileY : StatusEffectApplyX
         }
         yield break;
     }
-    
+
     private IEnumerator Apply()
     {
         var amount = GetAmount();
-        
+
         if (_currentBonus == amount)
         {
             yield break;
         }
-        
+
         if (_currentBonus != 0)
         {
             yield return RemoveBonus();
         }
-        
+
         yield return Run([target], amount);
         _currentBonus = amount;
     }
@@ -65,17 +65,17 @@ public class StatusEffectGainXWhileY : StatusEffectApplyX
         {
             yield break;
         }
-        
+
         var status = target.FindStatus(effectToApply);
         if (status == null)
         {
             yield break;
         }
-        
+
         yield return status.RemoveStacks(_currentBonus, false);
         _currentBonus = 0;
     }
-    
+
     public override object GetMidBattleData()
     {
         return _currentBonus;

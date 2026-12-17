@@ -16,8 +16,8 @@ public class Cast : IKeywordBuilder
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
             .WithDescription("""
-                             Summon specified weather with Intensity
-                             If it already exists, increase its <sprite name=health> by <5> minus its Intensity, then increase its Intensity
+                             Summon specified weather with <Intensity>
+                             If it already exists, increase its <sprite name=health> by <5> minus its <Intensity>, then increase its <Intensity>
                              """)
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);

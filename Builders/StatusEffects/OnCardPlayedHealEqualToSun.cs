@@ -15,7 +15,7 @@ public class OnCardPlayedHealEqualToSun : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText($"Restore <keyword=health> equal to {Mod.CardTag(HarshSunlight.Name)}'s Intensity")
+            .WithText($"Restore <keyword=health> equal to {Mod.CardTag(HarshSunlight.Name)}'s {Mod.KeywordTag(Keywords.Intensity.Name)}")
             .WithStackable(false)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>

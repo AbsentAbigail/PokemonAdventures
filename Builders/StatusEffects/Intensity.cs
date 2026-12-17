@@ -13,7 +13,7 @@ public class Intensity : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectDoNothing>(Name)
-            .WithText("Intensity {a}")
+            .WithText($"{Mod.KeywordTag(Keywords.Intensity.Name)} {{a}}")
             .WithStackable(true)
             .WithCanBeBoosted(false);
     }

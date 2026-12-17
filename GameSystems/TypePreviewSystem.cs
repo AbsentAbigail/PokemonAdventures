@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using PokemonMod.Helpers;
 using TMPro;
@@ -62,41 +63,52 @@ public class TypePreviewSystem : GameSystem
             return;
         }
 
-        foreach (var enemy in entity.GetAllEnemies())
+        foreach (var enemy in entity.GetAllEnemies().Where(enemy => !_isNotPokemon.Check(enemy)))
         {
-            if (_isNotPokemon.Check(enemy))
-            {
-                continue;
-            }
-
-            var fromPos = enemy.transform.position;
-
-            var textElement = Instantiate(NoTargetTextSystem.instance.textElement);
-
-            var damageModifier = TypeInteractionSystem.GetDamagePreview(entity, enemy);
-            textElement.text = (damageModifier > 0 ? "Super effective!\n+"
-                                   : damageModifier == 0 ? "+"
-                                   : "Not very effective!\n")
-                               + $"{damageModifier}";
-
-            var textObject = textElement.gameObject;
-
-            textObject.SetActive(true);
-            LeanTween.cancel(textObject);
-            textObject.transform.position = fromPos;
-            textObject.transform.localScale *= 0.75f;
-            LeanTween.move(textObject, fromPos + _textPopOffset, 1.5f).setEaseOutElastic();
-            textElement.color = textElement.color.WithAlpha(1f);
-            LeanTween.value(textObject, 1f, 0.0f, 1f)
-                .setDelay(1.3f)
-                .setOnUpdate(a => textElement.color = textElement.color.WithAlpha(a))
-                .setOnComplete((Action)(() =>
-                {
-                    textObject.SetActive(false);
-                    textObject.Destroy();
-                }));
-
-            textElements.Add(textElement);
+            MakeText(entity, enemy);
         }
+
+        var player = References.Player;
+        if (player == entity.owner)
+        {
+            return;
+        }
+
+        foreach (var pokemonInHand in player.handContainer.Where(handCard => !_isNotPokemon.Check(handCard)))
+        {
+            MakeText(entity, pokemonInHand);
+        }
+    }
+
+    private void MakeText(Entity entity, Entity enemy)
+    {
+        var fromPos = enemy.transform.position;
+
+        var textElement = Instantiate(NoTargetTextSystem.instance.textElement);
+
+        var damageModifier = TypeInteractionSystem.GetDamagePreview(entity, enemy);
+        textElement.text = (damageModifier > 0 ? "Super effective!\n+"
+                               : damageModifier == 0 ? "+"
+                               : "Not very effective!\n")
+                           + $"{damageModifier}";
+
+        var textObject = textElement.gameObject;
+
+        textObject.SetActive(true);
+        LeanTween.cancel(textObject);
+        textObject.transform.position = fromPos;
+        textObject.transform.localScale *= 0.75f;
+        LeanTween.move(textObject, fromPos + _textPopOffset, 1.5f).setEaseOutElastic();
+        textElement.color = textElement.color.WithAlpha(1f);
+        LeanTween.value(textObject, 1f, 0.0f, 1f)
+            .setDelay(1.3f)
+            .setOnUpdate(a => textElement.color = textElement.color.WithAlpha(a))
+            .setOnComplete((Action)(() =>
+            {
+                textObject.SetActive(false);
+                textObject.Destroy();
+            }));
+
+        textElements.Add(textElement);
     }
 }

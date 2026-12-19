@@ -17,7 +17,7 @@ public class ParalysisResist : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectImmuneToX>(status =>
             {
-                status.immunityType = "pararlysis";
+                status.immunityType = "paralysis";
             })
             .Subscribe_WithStatusIcon("paralysisresist");
     }

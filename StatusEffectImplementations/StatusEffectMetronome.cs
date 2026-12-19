@@ -18,18 +18,23 @@ internal class StatusEffectMetronome : StatusEffectData
 
     private IEnumerator CardPlayed(Entity entity, Entity[] targets)
     {
+        var ping = true;
         if (entity == target)
         {
             var amount = GetAmount();
             _currentBuff += amount;
             target.tempDamage += amount;
         }
-        else
+        else if (_currentBuff > 0)
         {
             target.tempDamage -= _currentBuff;
             _currentBuff = 0;
         }
-        if (References.Player.handContainer.Contains(target))
+        else
+        {
+            ping = false;
+        }
+        if (ping && References.Player.handContainer.Contains(target))
         {
             target.curveAnimator.Ping();
         }

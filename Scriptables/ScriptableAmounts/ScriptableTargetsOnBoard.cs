@@ -19,7 +19,7 @@ internal class ScriptableTargetsOnBoard : ScriptableAmount
         if (all)
         {
             return Battle.GetCardsOnBoard().Count(e =>
-                cardType is null || e.data.cardType == cardType && (!statusEffect || e.statusEffects.Any(s => s.name == statusEffect.name)));
+                (cardType is null || e.data.cardType == cardType) && (!statusEffect || e.statusEffects.Any(s => s.name == statusEffect.name)));
         }
 
         if (inRow)

@@ -117,6 +117,7 @@
         <Compile Include="Builders\Cards\Companions\Corsola.cs"/>
         <Compile Include="Builders\Cards\Companions\CorsolaGalar.cs"/>
         <Compile Include="Builders\Cards\Companions\Cursola.cs"/>
+        <Compile Include="Builders\Cards\Companions\DomeFossil.cs" />
         <Compile Include="Builders\Cards\Companions\Flaaffy.cs"/>
         <Compile Include="Builders\Cards\Companions\Gastly.cs"/>
         <Compile Include="Builders\Cards\Companions\Gengar.cs"/>
@@ -124,8 +125,11 @@
         <Compile Include="Builders\Cards\Companions\Growlithe.cs"/>
         <Compile Include="Builders\Cards\Companions\Gyarados.cs"/>
         <Compile Include="Builders\Cards\Companions\Haunter.cs"/>
+        <Compile Include="Builders\Cards\Companions\HelixFossil.cs" />
         <Compile Include="Builders\Cards\Companions\Hoppip.cs"/>
         <Compile Include="Builders\Cards\Companions\Jumpluff.cs"/>
+        <Compile Include="Builders\Cards\Companions\Kabuto.cs" />
+        <Compile Include="Builders\Cards\Companions\Kabutops.cs" />
         <Compile Include="Builders\Cards\Companions\Machamp.cs"/>
         <Compile Include="Builders\Cards\Companions\Machoke.cs"/>
         <Compile Include="Builders\Cards\Companions\Machop.cs"/>
@@ -136,6 +140,8 @@
         <Compile Include="Builders\Cards\Companions\Magnezone.cs"/>
         <Compile Include="Builders\Cards\Companions\Mareep.cs"/>
         <Compile Include="Builders\Cards\Companions\Ninetales.cs"/>
+        <Compile Include="Builders\Cards\Companions\Omanyte.cs" />
+        <Compile Include="Builders\Cards\Companions\Omastar.cs" />
         <Compile Include="Builders\Cards\Companions\Porygon.cs"/>
         <Compile Include="Builders\Cards\Companions\Porygon2.cs"/>
         <Compile Include="Builders\Cards\Companions\PorygonZ.cs"/>
@@ -420,6 +426,7 @@
         <Compile Include="Builders\StatusEffects\ImmuneToDebuffsNoText.cs"/>
         <Compile Include="Builders\StatusEffects\IncreaseUses.cs"/>
         <Compile Include="Builders\StatusEffects\InstantActivateSacrifice.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantAddApplyConstrict.cs" />
         <Compile Include="Builders\StatusEffects\InstantAddGanlonBerryToHand.cs"/>
         <Compile Include="Builders\StatusEffects\InstantAddLumBerryToHand.cs"/>
         <Compile Include="Builders\StatusEffects\InstantAddOranBerryToHand.cs"/>
@@ -501,6 +508,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplyOverloadToEnemiesInRow.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplyParalysisToEnemies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplyParalysisToEnemiesInRow.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedApplyScrapToSelf.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplyShellToRockAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToConstrictedEnemies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToRandomNonIceAllyAndEnemy.cs"/>
@@ -532,6 +540,7 @@
         <Compile Include="Builders\StatusEffects\OngoingApplyDemonize.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitDealDamageToShroomedTarget.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitRestoreEqualHealth.cs"/>
+        <Compile Include="Builders\StatusEffects\OnKillGainApplyConstrict.cs" />
         <Compile Include="Builders\StatusEffects\OnKillIncreaseAttack.cs"/>
         <Compile Include="Builders\StatusEffects\OnKillIncreaseEffects.cs"/>
         <Compile Include="Builders\StatusEffects\OnKillTakeDamage.cs"/>
@@ -803,6 +812,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectCursola.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectExtraCardReward.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectIncreaseUses.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantAddAttackEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddEnemyWave.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCastWeather.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantConsumeRightmost.cs"/>

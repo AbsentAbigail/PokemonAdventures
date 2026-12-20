@@ -21,6 +21,7 @@ public class HelixFossil : ICardBuilder
             .WithValue(100)
             .IsPokeMartUnit()
             .EvolvesInto(Omanyte.Name)
+            .WithAncientFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

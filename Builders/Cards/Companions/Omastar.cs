@@ -20,6 +20,7 @@ public class Omastar : ICardBuilder
                 Mod.GetSprite("Omastar"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Ocean))
             .DropsBling(5)
+            .WithAncientFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

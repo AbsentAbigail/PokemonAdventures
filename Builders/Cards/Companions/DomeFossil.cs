@@ -21,6 +21,7 @@ public class DomeFossil : ICardBuilder
             .WithValue(100)
             .IsPokeMartUnit()
             .EvolvesInto(Kabuto.Name)
+            .WithAncientFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

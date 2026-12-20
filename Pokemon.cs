@@ -11,9 +11,11 @@ using PokemonMod.Builders.Keywords;
 using PokemonMod.Builders.Tribes;
 using PokemonMod.EventHooks;
 using PokemonMod.Helpers;
+using PokemonMod.Patches;
 using PokemonMod.StatusEffectImplementations;
 using PokemonMod.Variables;
 using TMPro;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
 using UnityEngine.U2D;
@@ -77,6 +79,7 @@ public class Pokemon : WildfrostMod
     public static SpriteAtlas IconSpriteAtlas;
     public static SpriteAtlas MapSpriteAtlas;
     public static SpriteAtlas EventSpriteAtlas;
+    public static SpriteAtlas FrameSpriteAtlas;
 
     private static int _loadTime;
 
@@ -97,6 +100,7 @@ public class Pokemon : WildfrostMod
         CharmSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/charm.spriteatlas");
         MapSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/map.spriteatlas");
         EventSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/event.spriteatlas");
+        FrameSpriteAtlas = GetAsset<SpriteAtlas>($"Assets/{GUID}/frame.spriteatlas");
 
         VFXHelper.VFX = new GIFLoader(this, ImagePath("Anim"));
         VFXHelper.VFX.RegisterAllAsApplyEffect();
@@ -115,6 +119,7 @@ public class Pokemon : WildfrostMod
         if (!_loaded)
         {
             CreateModAssets();
+            CreateCustomCardFrames();
         }
         base.Load();
         StopwatchLap("Loaded data in {0} milliseconds");
@@ -153,6 +158,24 @@ public class Pokemon : WildfrostMod
         StopWatch.Start();
     }
 
+    private static readonly string[] SpriteStrings = ["NameTag", "Mask", "DescriptionBox", "FrameOutline"];
+
+    private static void CreateCustomCardFrames()
+    { 
+        CardManagerPatches.AddCustomFrame(CardManagerPatches.AncientKey, "Friendly", CustomFrames(CardManagerPatches.AncientKey));
+    }
+
+    private static Dictionary<string, Sprite> CustomFrames(string key)
+    {
+        var dictionary = new Dictionary<string, Sprite>();
+        foreach (var name in SpriteStrings)
+        {
+            dictionary[name] = Mod.GetFrameSprite($"{key} {name}");
+        }
+
+        return dictionary;
+    }
+    
     private void LoadPokedex()
     {
         var cards = AddressableLoader.groups["CardData"].list.Cast<CardData>();

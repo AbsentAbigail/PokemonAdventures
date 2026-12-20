@@ -5,6 +5,7 @@ using Deadpan.Enums.Engine.Components.Modding;
 using PokemonMod.Builders.Traits;
 using PokemonMod.Builders.Tribes;
 using PokemonMod.GameSystems;
+using PokemonMod.Patches;
 using PokemonMod.Variables;
 using Object = UnityEngine.Object;
 
@@ -84,6 +85,16 @@ public static class Extensions
             return builder._data.cardType.miniboss
                 ? builder.SubscribeToAfterAllBuildEvent(card => card.SetCustomData("pokemon.rewards", new SaveCollection<string>(rewards)))
                 : throw new NotSupportedException("Only Boss cards can have rewards");
+        }
+
+        public CardDataBuilder WithAncientFrame()
+        {
+            CardManagerPatches.AncientCards =
+            [
+                .. CardManagerPatches.AncientCards,
+                builder._data.name,
+            ];
+            return builder;
         }
     }
 

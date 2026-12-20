@@ -20,6 +20,7 @@ public class Kabutops : ICardBuilder
                 Mod.GetSprite("Kabutops"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Cave))
             .DropsBling(5)
+            .WithAncientFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

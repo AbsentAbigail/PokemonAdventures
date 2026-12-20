@@ -21,6 +21,7 @@ public class Omanyte : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Ocean))
             .DropsBling(4)
             .EvolvesInto(Omastar.Name)
+            .WithAncientFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

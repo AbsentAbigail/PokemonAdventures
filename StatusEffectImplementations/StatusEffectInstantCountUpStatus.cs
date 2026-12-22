@@ -10,7 +10,26 @@ public class StatusEffectInstantCountUpStatus : StatusEffectInstant
     public bool negative;
     public bool positive;
 
+    public bool queue;
+
     public override IEnumerator Process()
+    {
+        if (queue)
+        {
+            ActionQueue.Add(new ActionSequence(Run())
+            {
+                priority = eventPriority, note = "Count up status",
+            });
+        }
+        else
+        {
+            yield return Run();
+        }
+
+        yield return Remove();
+    }
+
+    private IEnumerator Run()
     {
         var matchingStatus = target.statusEffects.Where(status =>
             status.isStatus && status.stackable &&
@@ -22,10 +41,8 @@ public class StatusEffectInstantCountUpStatus : StatusEffectInstant
         {
             yield return CountUp(status);
         }
-
-        yield return Remove();
     }
-
+    
     private IEnumerator CountUp(StatusEffectData status)
     {
         yield return StatusEffectSystem.Apply(target, status.applier, status, count);

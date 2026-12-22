@@ -19,6 +19,9 @@ public class InstantCountUpNegativeStatuses : IStatusBuilder
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantCountUpStatus>(status =>
             {
                 status.negative = true;
+                // Activate before Overburn
+                status.queue = true;
+                status.eventPriority = 1000;
             });
     }
 

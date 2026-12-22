@@ -158,7 +158,7 @@ public class Pokemon : WildfrostMod
         StopWatch.Start();
     }
 
-    private static readonly string[] SpriteStrings = ["NameTag", "Mask", "DescriptionBox", "FrameOutline"];
+    private static readonly string[] SpriteStrings = ["NameTag", "DescriptionBox"];
 
     private static void CreateCustomCardFrames()
     { 

@@ -63,19 +63,23 @@ internal class CardManagerPatches
             var prefab = handle.Result.InstantiateKeepName();
             prefab.name = "(Card) " + frameName + level;
             var newSetter = prefab.AddComponent<T>();
+            
             dictionaryClone["Frame"] = Mod.GetFrameSprite($"{frameName} Frame {level}");
+            dictionaryClone["FrameOutline"] = Mod.GetFrameSprite($"{frameName} FrameOutline {level}");
+            dictionaryClone["Mask"] = Mod.GetFrameSprite($"{frameName} Mask {level}");
+            
             newSetter.Init(dictionaryClone, frameName);
 
 
             Object.DontDestroyOnLoad(prefab);
             var pool = new ObjectPool<Card>(
-                () => {
+                createFunc: () => {
                     var gameObject = Object.Instantiate(prefab, CardManager.startPos, Quaternion.identity, transform);
                     gameObject.GetComponent<T>().Init(dictionaryClone, frameName);
                     gameObject.GetComponent<T>().CreateCallback();
                     return gameObject.GetComponent<Card>();
                 },
-                actionOnGet: delegate (Card card)
+                actionOnGet: card =>
                 {
                     card.OnGetFromPool();
                     card.entity.OnGetFromPool();
@@ -85,7 +89,8 @@ internal class CardManagerPatches
                     card.GetComponent<T>().GetCallback();
                     card.gameObject.SetActive(value: true);
                 },
-                actionOnRelease: delegate (Card card) {
+                actionOnRelease: card =>
+                {
                     card.transform.SetParent(transform);
                     card.OnReturnToPool();
                     card.entity.OnReturnToPool();
@@ -93,7 +98,8 @@ internal class CardManagerPatches
                     card.gameObject.SetActive(value: false);
                     card.GetComponent<T>().PoolCallback();
                 },
-                actionOnDestroy: delegate (Card card) {
+                actionOnDestroy: card =>
+                {
                     card.GetComponent<T>().DestroyCallback();
                     Object.Destroy(card.gameObject);
                 },
@@ -102,7 +108,6 @@ internal class CardManagerPatches
                 
                 prefab.SetActive(false);
             }
-
 
         LogHelper.Log($"Custom Card Frame: {frameName}");
     }

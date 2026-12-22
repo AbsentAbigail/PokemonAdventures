@@ -32,7 +32,9 @@ public static class CardPools
         {
             pool.AddRange(OriginalPools[poolName]);
         }
-        return pool.RandomItem();
+        var item = pool.RandomItem();
+        pool.Remove(item);
+        return item;
     }
 
     public static string[] PullFromPool(string poolName, int count)

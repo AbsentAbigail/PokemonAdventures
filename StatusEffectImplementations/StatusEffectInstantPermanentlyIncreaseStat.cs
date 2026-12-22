@@ -9,6 +9,7 @@ internal class StatusEffectInstantPermanentlyIncreaseStat : StatusEffectInstant
     public bool health;
     public bool damage;
     public bool counter = false;
+    public string key;
 
     public override IEnumerator Process()
     {
@@ -31,6 +32,13 @@ internal class StatusEffectInstantPermanentlyIncreaseStat : StatusEffectInstant
             {
                 countsAsHit = false, counterReduction = count,
             }.Process();
+        }
+        if (!key.IsNullOrEmpty())
+        {
+            var customData = 0;
+            deckCopy?.TryGetCustomData(key, out customData, 0);
+            deckCopy?.SetCustomData(key, customData + count);
+            target.data.SetCustomData(key, customData + count);
         }
 
         yield return Remove();

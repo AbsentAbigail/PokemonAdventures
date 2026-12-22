@@ -792,6 +792,7 @@
         <Compile Include="Scriptables\ScriptableImages\TagTeamImage.cs" />
         <Compile Include="Scriptables\ScriptableImages\TagTeamImageBackground.cs" />
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintCanEvolve.cs" />
+        <Compile Include="Scriptables\TargetConstraints\TargetConstraintCustomData.cs" />
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintDebuffed.cs" />
         <Compile Include="Scriptables\TargetConstraints\TargetConstraintWeather.cs" />
         <Compile Include="Scriptables\TargetModes\TargetModeAlliesAndEnemies.cs" />
@@ -851,7 +852,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantSwapAttackAndCounter.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectDoNothing.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenCardRecalled.cs" />
-        <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyIncreaseEffects.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyAddEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectMetronome.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectRecycleConsumeCards.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectOngoingAttackEffect.cs" />

@@ -21,9 +21,8 @@ public class HPUp : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("HPUp"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
+            .WithValue(70)
             .IsPokeMartItem()
-            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

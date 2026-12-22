@@ -3,9 +3,10 @@ using System.Linq;
 
 namespace PokemonMod.StatusEffectImplementations;
 
-internal class StatusEffectInstantPermanentlyIncreaseEffects : StatusEffectInstant
+internal class StatusEffectInstantPermanentlyAddEffect : StatusEffectInstant
 {
     public StatusEffectData ongoingIncrease;
+    public string key;
 
     public override IEnumerator Process()
     {
@@ -18,6 +19,13 @@ internal class StatusEffectInstantPermanentlyIncreaseEffects : StatusEffectInsta
                 deckCopy.startWithEffects,
                 [new CardData.StatusEffectStacks(ongoingIncrease, count)]
             );
+        }
+        if (!key.IsNullOrEmpty())
+        {
+            var customData = 0;
+            deckCopy?.TryGetCustomData(key, out customData, 0);
+            deckCopy?.SetCustomData(key, customData + count);
+            target.data.SetCustomData(key, customData + count);
         }
 
         yield return Remove();

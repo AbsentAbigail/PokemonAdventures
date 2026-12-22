@@ -14,7 +14,7 @@ public class InstantPermanentlyIncreaseHealth : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantPermanentlyIncreaseStat>(Name)
-            .WithText("Permanently increase a Pokemon's <keyword=health> by <{a}>")
+            .WithText("Permanently increase a Pokemon's <keyword=health> by <{a}>\nCan be used once per Pokemon")
             .WithStackable(true)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantPermanentlyIncreaseStat>(status =>
@@ -24,7 +24,9 @@ public class InstantPermanentlyIncreaseHealth : IStatusBuilder
                 [
                     TargetConstraintHelper.HealthMoreThan(0),
                     TargetConstraintHelper.IsPokemon(),
+                    TargetConstraintHelper.CustomData(Name, data => data is > 0, true),
                 ];
+                status.key = Name;
             });
     }
 

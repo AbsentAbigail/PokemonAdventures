@@ -20,8 +20,7 @@ public class Protein : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Protein"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
-            .InItemPool()
+            .WithValue(70)
             .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {

@@ -20,8 +20,7 @@ public class Calcium : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Calcium"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
-            .WithValue(50)
-            .InItemPool()
+            .WithValue(90)
             .IsPokeMartItem()
             .SubscribeToAfterAllBuildEvent(card =>
             {

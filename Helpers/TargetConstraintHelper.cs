@@ -23,6 +23,16 @@ public class TargetConstraintHelper
         return Or((not ? "Is not" : "Is") + $" a Pokemon", not, constraints.ToArray<TargetConstraint>());
     }
 
+    public static TargetConstraintCustomData CustomData(string key, Func<object, bool> customDataFunc, bool not = false)
+    {
+        return General<TargetConstraintCustomData>("Constraint Custom Data", constraint =>
+        {
+            constraint.key = key;
+            constraint.CustomDataFunc = customDataFunc;
+        }, not);
+        
+    }
+
     public static TargetConstraintOr IsOfTypes(string[] types, bool not = false)
     {
         var constraints = types.Select(type => HasStatus(type));

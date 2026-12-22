@@ -45,6 +45,16 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 
         var inventory = References.PlayerData.inventory;
         var deckCopy = inventory.deck.FirstOrDefault(deckCard => deckCard.id == target.data.id);
+        if (deckCopy)
+        {
+            AdjustStats(deckCopy, evolvedForm);
+            evolvedForm.customData = deckCopy.customData;
+        }
+        else
+        {
+            evolvedForm.customData = target.data.customData;
+        }
+        
         foreach (var cardUpgradeData in target.data.upgrades)
         {
             if (cardUpgradeData.type == CardUpgradeData.Type.Crown || cardUpgradeData.CanAssign(evolvedForm))
@@ -56,24 +66,19 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
                 inventory.upgrades.Add(cardUpgradeData.Clone());
             }
         }
-
-        var action = new ActionChangeForm(target, evolvedForm, animation)
-        {
-            priority = 10,
-        };
-        ActionQueue.Stack(action, true);
-
-        if (deckCopy)
-        {
-            AdjustStats(deckCopy, evolvedForm);
-        }
-
+        
         var cardIndex = inventory.deck.IndexOf(deckCopy);
         if (inventory.deck.RemoveWhere(deckCard => deckCard.id == target.data.id))
         {
             inventory.deck.Insert(cardIndex, evolvedForm);
         }
 
+        var action = new ActionChangeForm(target, evolvedForm, animation)
+        {
+            priority = 10,
+        };
+        ActionQueue.Stack(action, true);
+        
         CustomStats.AddPokemonEvolved();
         CardDiscoverSystem.instance.DiscoverCard(evolvedForm);
         SaveDeckMidBattleSystem.PromptSave();
@@ -119,11 +124,13 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
 
     private static int GetCharmChange(CardData card, string key)
     {
-        if (card.GetCustomDataOrNull(key) is int value)
+        if (card.GetCustomDataOrNull(key) is not int value)
         {
-            return value;
+            return 0;
         }
-        return 0;
+        
+        card.SetCustomData(key, 0);
+        return value;
     }
 
     private class ActionChangeForm(Entity entity, CardData newForm, CardAnimation animation) : ActionChangePhase(entity, newForm, animation)

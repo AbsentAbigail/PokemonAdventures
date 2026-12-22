@@ -15,7 +15,7 @@ public class Charizard : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Charizard")
-            .SetStats(5, 7, 4)
+            .SetStats(7, 0, 4)
             .SetSprites(
                 Mod.GetSprite("Charizard"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Sky))
@@ -24,12 +24,13 @@ public class Charizard : ICardBuilder
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(Burn.Name, 3),
+                    Mod.SStack("Overload", 5),
                 ];
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Fire.Name),
                     Mod.SStack(Types.Flying.Name),
+                    Mod.SStack(OnKillApplyBurnToAllEnemies.Name),
                 ];
             });
     }

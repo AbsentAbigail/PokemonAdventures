@@ -15,21 +15,22 @@ public class Charmeleon : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Charmeleon")
-            .SetStats(4, 5, 4)
+            .SetStats(5, 0, 4)
             .SetSprites(
                 Mod.GetSprite("Charmeleon"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Volcanic))
-            .DropsBling(4)
+            .DropsBling(5)
             .EvolvesInto(Charizard.Name)
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(Burn.Name, 2),
+                    Mod.SStack("Overload", 4),
                 ];
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Fire.Name),
+                    Mod.SStack(OnKillApplyBurnToEnemiesInRow.Name),
                 ];
             });
     }

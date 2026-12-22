@@ -439,6 +439,7 @@
         <Compile Include="Builders\StatusEffects\InstantAddEnemyWave.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyApicotBerry.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyBadlyShroomed.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantApplyBurnToFrontEnemy.cs" />
         <Compile Include="Builders\StatusEffects\InstantApplyConstrict.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyDemonizeEqualToDebuffs.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyFrenzy.cs"/>
@@ -542,6 +543,9 @@
         <Compile Include="Builders\StatusEffects\OngoingApplyDemonize.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitDealDamageToShroomedTarget.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitRestoreEqualHealth.cs"/>
+        <Compile Include="Builders\StatusEffects\OnKillApplyBurnToAllEnemies.cs" />
+        <Compile Include="Builders\StatusEffects\OnKillApplyBurnToEnemiesInRow.cs" />
+        <Compile Include="Builders\StatusEffects\OnKillApplyBurnToFrontEnemy.cs" />
         <Compile Include="Builders\StatusEffects\OnKillGainApplyConstrict.cs" />
         <Compile Include="Builders\StatusEffects\OnKillIncreaseAttack.cs"/>
         <Compile Include="Builders\StatusEffects\OnKillIncreaseEffects.cs"/>
@@ -823,6 +827,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddAttackEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddEnemyWave.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantApplyEffectNoZero.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantApplyToFrontEnemy.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCastWeather.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantConsumeRightmost.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountDownWaveBell.cs" />

@@ -15,7 +15,7 @@ public class Charmander : ICardBuilder
     {
         return new CardDataBuilder(Mod.Instance)
             .CreateUnit(Name, "Charmander")
-            .SetStats(3, 3, 4)
+            .SetStats(3, 0, 4)
             .SetSprites(
                 Mod.GetSprite("Charmander"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Suburban))
@@ -26,11 +26,12 @@ public class Charmander : ICardBuilder
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(Burn.Name),
+                    Mod.SStack("Overload", 3),
                 ];
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Fire.Name),
+                    Mod.SStack(OnKillApplyBurnToFrontEnemy.Name),
                 ];
             });
     }

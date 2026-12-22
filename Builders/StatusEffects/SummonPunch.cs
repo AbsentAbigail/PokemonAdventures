@@ -7,14 +7,14 @@ using PokemonMod.Builders.Interfaces;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class SummonBulletPunch : IStatusBuilder
+public class SummonPunch : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return Mod.StatusCopy("Summon Junk", Name)
             .SubscribeToAfterAllBuildEvent<StatusEffectSummon>(status =>
             {
-                status.summonCard = Mod.GetCard(BulletPunch.Name);
+                status.summonCard = Mod.GetCard(Punch.Name);
             });
     }
 

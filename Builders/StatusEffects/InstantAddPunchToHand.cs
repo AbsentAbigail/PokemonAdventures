@@ -6,7 +6,7 @@ using PokemonMod.Builders.Interfaces;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class InstantAddBulletPunchToHand : IStatusBuilder
+public class InstantAddPunchToHand : IStatusBuilder
 {
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 
@@ -18,7 +18,7 @@ public class InstantAddBulletPunchToHand : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantSummon>(status =>
             {
-                status.targetSummon = Mod.GetStatusOf<StatusEffectSummon>(SummonBulletPunch.Name);
+                status.targetSummon = Mod.GetStatusOf<StatusEffectSummon>(SummonPunch.Name);
                 status.canSummonMultiple = true;
                 status.summonPosition = StatusEffectInstantSummon.Position.Hand;
             });

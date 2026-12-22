@@ -5,6 +5,7 @@ using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
 using PokemonMod.Helpers;
 using PokemonMod.Variables;
+using PowerUpPunch = PokemonMod.Builders.Traits.PowerUpPunch;
 
 namespace PokemonMod.Builders.Cards.Companions;
 
@@ -28,8 +29,11 @@ public class Machop : ICardBuilder
                 [
                     Mod.SStack(Types.Fighting.Name),
                     Mod.SStack(OnCardPlayedAddBulletPunchToHand.Name),
-                    Mod.SStack(WhenBulletPunchPlayedGainAttack.Name),
-                    Mod.SStack(WhileActiveBulletPunchHaveEqualDamage.Name),
+                    Mod.SStack(WhenPunchPlayedGainAttack.Name),
+                ];
+                card.traits =
+                [
+                    Mod.TStack(PowerUpPunch.Name),
                 ];
             });
     }

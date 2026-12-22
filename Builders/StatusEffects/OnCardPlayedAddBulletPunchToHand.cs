@@ -13,12 +13,12 @@ public class OnCardPlayedAddBulletPunchToHand : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText($"Add <{{a}}> {Mod.CardTag(BulletPunch.Name)} to hand")
+            .WithText($"Add <{{a}}> {Mod.CardTag(Punch.Name)} to hand")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>
             {
-                status.effectToApply = Mod.GetStatus(InstantAddBulletPunchToHand.Name);
+                status.effectToApply = Mod.GetStatus(InstantAddPunchToHand.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
             });
     }

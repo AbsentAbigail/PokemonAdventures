@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Builders.Traits;
 using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
@@ -27,12 +28,12 @@ public class Scizor : ICardBuilder
                     Mod.SStack(Types.Bug.Name),
                     Mod.SStack(Types.Steel.Name),
                     Mod.SStack("MultiHit"),
-                    Mod.SStack(WhenRedrawBellHitAddBulletPunchToHand.Name),
+                    Mod.SStack(WhenRedrawBellHitAddPunchToHand.Name),
                     Mod.SStack(WhenBulletPunchPlayedTriggerAgainstTarget.Name),
                 ];
                 card.traits =
                 [
-                    // Mod.TStack(LeafGuard.Name),
+                    Mod.TStack(BulletPunch.Name),
                 ];
             });
     }

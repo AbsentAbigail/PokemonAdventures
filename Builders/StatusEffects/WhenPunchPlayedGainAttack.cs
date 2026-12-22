@@ -9,13 +9,13 @@ using PokemonMod.StatusEffectImplementations;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class WhenBulletPunchPlayedGainAttack : IStatusBuilder
+public class WhenPunchPlayedGainAttack : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenCertainCardPlayed>(Name)
-            .WithText($"When {Mod.CardTag(BulletPunch.Name)} is played, gain <+{{a}}><keyword=attack>")
+            .WithText($"When {Mod.CardTag(Punch.Name)} is played, gain <+{{a}}><keyword=attack>")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenCertainCardPlayed>(status =>
@@ -24,8 +24,8 @@ public class WhenBulletPunchPlayedGainAttack : IStatusBuilder
                 status.effectToApply = Mod.GetStatus("Increase Attack");
                 status.cardConstraints =
                 [
-                    TargetConstraintHelper.General<TargetConstraintIsSpecificCard>("Is Bullet Punch",
-                        script => script.allowedCards = [Mod.GetCard(BulletPunch.Name)]),
+                    TargetConstraintHelper.General<TargetConstraintIsSpecificCard>("Is Punch",
+                        script => script.allowedCards = [Mod.GetCard(Punch.Name)]),
                 ];
             });
     }

@@ -8,25 +8,23 @@ using PokemonMod.Helpers;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class WhileActiveBulletPunchHaveEqualDamage : IStatusBuilder
+public class WhileActivePunchHaveZoomlin : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectWhileActiveX>(Name)
-            .WithText($"While active, add equal <keyword=attack> to all {Mod.CardTag(BulletPunch.Name)} in your hand")
             .WithStackable(false)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectWhileActiveX>(status =>
             {
-                status.effectToApply = Mod.GetStatus("Ongoing Increase Attack");
+                status.effectToApply = Mod.GetStatus("Temporary Zoomlin");
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Hand;
                 status.applyConstraints =
                 [
-                    TargetConstraintHelper.General<TargetConstraintIsSpecificCard>("Is Bullet Punch",
-                        script => script.allowedCards = [Mod.GetCard(BulletPunch.Name)]),
+                    TargetConstraintHelper.General<TargetConstraintIsSpecificCard>("Is Punch",
+                        script => script.allowedCards = [Mod.GetCard(Punch.Name)]),
                 ];
-                status.scriptableAmount = new Script<ScriptableCurrentAttack>();
             });
     }
 

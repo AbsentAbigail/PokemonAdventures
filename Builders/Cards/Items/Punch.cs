@@ -7,12 +7,12 @@ using PokemonMod.Variables;
 namespace PokemonMod.Builders.Cards.Items;
 
 [UsedImplicitly]
-public class BulletPunch : ICardBuilder
+public class Punch : ICardBuilder
 {
     public DataFileBuilder<CardData, CardDataBuilder> Builder()
     {
         return new CardDataBuilder(Mod.Instance)
-            .CreateItem(Name, "Bullet Punch")
+            .CreateItem(Name, "Punch")
             .SetDamage(0)
             .SetSprites(
                 Mod.GetSprite("BulletPunch"),

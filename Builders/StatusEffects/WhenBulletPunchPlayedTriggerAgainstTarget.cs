@@ -15,7 +15,7 @@ public class WhenBulletPunchPlayedTriggerAgainstTarget : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectTriggerWhenCardIsPlayed>(Name)
-            .WithText($"Trigger against target hit with {Mod.CardTag(BulletPunch.Name)}")
+            .WithText($"Trigger against target hit with {Mod.CardTag(Punch.Name)}")
             .WithStackable(false)
             .WithCanBeBoosted(false)
             .IsReaction()
@@ -24,7 +24,7 @@ public class WhenBulletPunchPlayedTriggerAgainstTarget : IStatusBuilder
                 status.againstTarget = true;
                 status.allowedCards =
                 [
-                    Mod.GetCard(BulletPunch.Name),
+                    Mod.GetCard(Punch.Name),
                 ];
             });
     }

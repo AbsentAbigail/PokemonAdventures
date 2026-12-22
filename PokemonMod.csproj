@@ -272,7 +272,7 @@
         <Compile Include="Builders\Cards\Items\RocketBazooka.cs"/>
         <Compile Include="Builders\Cards\Items\BlastoiseDoll.cs"/>
         <Compile Include="Builders\Cards\Items\BluePresent.cs"/>
-        <Compile Include="Builders\Cards\Items\BulletPunch.cs"/>
+        <Compile Include="Builders\Cards\Items\Punch.cs" />
         <Compile Include="Builders\Cards\Items\Calcium.cs"/>
         <Compile Include="Builders\Cards\Items\CharizardDoll.cs"/>
         <Compile Include="Builders\Cards\Items\ChikoritaDoll.cs"/>
@@ -374,6 +374,7 @@
         <Compile Include="Builders\Interfaces\IUpgradeBuilder.cs"/>
         <Compile Include="Builders\Keywords\BadlyShroomed.cs"/>
         <Compile Include="Builders\Keywords\Berry.cs"/>
+        <Compile Include="Builders\Keywords\BulletPunch.cs" />
         <Compile Include="Builders\Keywords\Burn.cs"/>
         <Compile Include="Builders\Keywords\Cast.cs"/>
         <Compile Include="Builders\Keywords\Download.cs"/>
@@ -389,6 +390,7 @@
         <Compile Include="Builders\Keywords\GreatBallUpgrade.cs"/>
         <Compile Include="Builders\Keywords\PokeMerch.cs"/>
         <Compile Include="Builders\Keywords\PokemonDoll.cs"/>
+        <Compile Include="Builders\Keywords\PowerUpPunch.cs" />
         <Compile Include="Builders\Keywords\ShroomResist.cs"/>
         <Compile Include="Builders\Keywords\SleepResist.cs"/>
         <Compile Include="Builders\Keywords\Splash.cs"/>
@@ -571,7 +573,7 @@
         <Compile Include="Builders\StatusEffects\WhenBerryPlayedCleanseAllies.cs"/>
         <Compile Include="Builders\StatusEffects\WhenBerryPlayedGainSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenBerryPlayedOnSelfApplyFrenzy.cs"/>
-        <Compile Include="Builders\StatusEffects\WhenBulletPunchPlayedGainAttack.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenPunchPlayedGainAttack.cs" />
         <Compile Include="Builders\StatusEffects\WhenCardDestroyedApplyBurnToEnemiesInRow.cs"/>
         <Compile Include="Builders\StatusEffects\WhenCardDestroyedApplyBurnToRandomEnemyInRow.cs"/>
         <Compile Include="Builders\StatusEffects\WhenConstrictedEnemyIsKilledGainBlock.cs"/>
@@ -642,10 +644,11 @@
         <Compile Include="Builders\StatusEffects\WhenShellLostGainEqualAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhenSleepEnemyTakesDamageGainEqualHeal.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveIceAlliesTakeLessDamage.cs"/>
-        <Compile Include="Builders\StatusEffects\WhileActiveBulletPunchHaveEqualDamage.cs"/>
+        <Compile Include="Builders\StatusEffects\WhileActivePunchHaveEqualDamage.cs" />
         <Compile Include="Builders\StatusEffects\WhileActiveDecreaseAttackOfEnemies.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAllies.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFrenzyEqualToAlliesAndEnemies.cs"/>
+        <Compile Include="Builders\StatusEffects\WhileActivePunchHaveZoomlin.cs" />
         <Compile Include="Builders\StatusEffects\WhileShelledGainFrenzy.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActiveFullyEvolvedPokemonGainAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhileActivePsychicPokemonApplyDemonize.cs"/>
@@ -655,7 +658,7 @@
         <Compile Include="Builders\StatusEffects\WhileShroomedImmuneToDebuffs.cs"/>
         <Compile Include="Builders\StatusEffects\ShroomHeal.cs"/>
         <Compile Include="Builders\StatusEffects\ShroomImmune.cs"/>
-        <Compile Include="Builders\StatusEffects\InstantAddBulletPunchToHand.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantAddPunchToHand.cs" />
         <Compile Include="Builders\StatusEffects\InstantAddRandomBerryToHand.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyRetainSpice.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCountUpWaveBell.cs"/>
@@ -686,7 +689,7 @@
         <Compile Include="Builders\StatusEffects\WhileActiveReduceDamageTaken.cs"/>
         <Compile Include="Builders\StatusEffects\Sleep.cs"/>
         <Compile Include="Builders\StatusEffects\SummonDummy.cs"/>
-        <Compile Include="Builders\StatusEffects\SummonBulletPunch.cs"/>
+        <Compile Include="Builders\StatusEffects\SummonPunch.cs" />
         <Compile Include="Builders\StatusEffects\CastHarshSunlight.cs"/>
         <Compile Include="Builders\StatusEffects\TagTeamEevee.cs"/>
         <Compile Include="Builders\StatusEffects\TagTeamUmbreonEspeon.cs"/>
@@ -697,7 +700,7 @@
         <Compile Include="Builders\StatusEffects\WhenItemUsedApplySpiceToAlliesInRow.cs"/>
         <Compile Include="Builders\StatusEffects\WhenItemUsedApplySpiceToAllyBehind.cs"/>
         <Compile Include="Builders\StatusEffects\WhenBulletPunchPlayedTriggerAgainstTarget.cs"/>
-        <Compile Include="Builders\StatusEffects\WhenRedrawBellHitAddBulletPunchToHand.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenRedrawBellHitAddPunchToHand.cs" />
         <Compile Include="Builders\StatusEffects\WhenWaterOrIceAllyDeployedApplyLumin.cs"/>
         <Compile Include="Builders\StatusEffects\WhenDeployedGainShell.cs"/>
         <Compile Include="Builders\StatusEffects\WhenWaterAllyHitApplyShell.cs"/>
@@ -710,6 +713,7 @@
         <Compile Include="Builders\StatusEffects\WhileActiveSunnySelfAndAlliesImmuneToDebuffs.cs"/>
         <Compile Include="Builders\Traits\Berry.cs"/>
         <Compile Include="Builders\Traits\BombardSingleTarget.cs"/>
+        <Compile Include="Builders\Traits\BulletPunch.cs" />
         <Compile Include="Builders\Traits\Download.cs"/>
         <Compile Include="Builders\Traits\Guts.cs"/>
         <Compile Include="Builders\Traits\Incinerate.cs"/>
@@ -717,6 +721,7 @@
         <Compile Include="Builders\Traits\LeechSeed.cs"/>
         <Compile Include="Builders\Traits\Pokeball.cs"/>
         <Compile Include="Builders\Traits\PokeMerch.cs"/>
+        <Compile Include="Builders\Traits\PowerUpPunch.cs" />
         <Compile Include="Builders\Traits\Splash.cs"/>
         <Compile Include="Builders\Traits\TagTeamEeveeAndEevee.cs"/>
         <Compile Include="Builders\Traits\TagTeamPunkCouple.cs"/>

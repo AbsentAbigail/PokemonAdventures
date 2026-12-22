@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Builders.Traits;
 using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
@@ -26,8 +27,11 @@ public class Machamp : ICardBuilder
                 [
                     Mod.SStack(Types.Fighting.Name),
                     Mod.SStack(OnCardPlayedAddBulletPunchToHand.Name, 2),
-                    Mod.SStack(WhenBulletPunchPlayedGainAttack.Name, 2),
-                    Mod.SStack(WhileActiveBulletPunchHaveEqualDamage.Name),
+                    Mod.SStack(WhenPunchPlayedGainAttack.Name, 2),
+                ];
+                card.traits =
+                [
+                    Mod.TStack(PowerUpPunch.Name),
                 ];
             });
     }

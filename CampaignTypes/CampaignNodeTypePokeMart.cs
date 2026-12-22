@@ -10,7 +10,7 @@ public class CampaignNodeTypePokeMart : CampaignNodeTypeEvent
 {
     public Vector2 priceFactorRange = new(0.8f, 1.2f);
     public const string Key = "PokeMart";
-    public static Dictionary<string, GameObject> Prefabs = [];
+    public static readonly Dictionary<string, GameObject> Prefabs = [];
 
     public override IEnumerator SetUp(CampaignNode node)
     {

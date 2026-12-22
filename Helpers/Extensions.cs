@@ -7,6 +7,7 @@ using PokemonMod.Builders.Tribes;
 using PokemonMod.GameSystems;
 using PokemonMod.Patches;
 using PokemonMod.Variables;
+using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace PokemonMod.Helpers;
@@ -151,5 +152,47 @@ public static class Extensions
     public static bool AllApply(this TargetConstraint[] constraints, Entity entity)
     {
         return constraints.All(constraint => constraint.Check(entity));
+    }
+    
+    extension(RectTransform source)
+    {
+        public Vector2 GetSize() => source.rect.size;
+        public float GetWidth() => source.rect.size.x;
+        public float GetHeight() => source.rect.size.y;
+
+        /// <summary>
+        /// Sets the sources RT size to the same as the toCopy's RT size.
+        /// </summary>
+        public void SetSize(RectTransform toCopy)
+        {
+            source.SetSize(toCopy.GetSize());
+        }
+
+        /// <summary>
+        /// Sets the sources RT size to the same as the newSize.
+        /// </summary>
+        public void SetSize(Vector2 newSize)
+        {
+            source.SetSize(newSize.x, newSize.y);
+        }
+
+        /// <summary>
+        /// Sets the sources RT size to the new width and height.
+        /// </summary>
+        public void SetSize(float width, float height)
+        {
+            source.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            source.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        }
+
+        public void SetWidth(float width)
+        {
+            source.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        }
+
+        public void SetHeight(float height)
+        {
+            source.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        }
     }
 }

@@ -104,14 +104,10 @@ public static class UICollector
         price.name = "Price";
         price.offset = new Vector3(0f, 2.7f, 0f);
         var priceLabel = PullPrefab("Text", "Price Text", priceObject);
-        var image = priceLabel.AddComponent<Image>();
-        image.sprite = Mod.GetEventSprite("PriceTag");
-        image.color = new Color(0.2f, 0.2f, 0.2f, 0.7f);
         priceLabel.transform.SetScaleX(0.5f);
         priceLabel.transform.SetScaleY(0.5f);
         priceLabel.transform.Translate(0f, 0.35f, 0f);
         price.textAsset = priceLabel.GetComponentInChildren<TextMeshProUGUI>();
-        image.rectTransform.SetSize(2.5f, 1.4f);
         priceManager.pricePrefab = price;
 
 

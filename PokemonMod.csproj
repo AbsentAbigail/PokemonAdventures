@@ -822,6 +822,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectIncreaseUses.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddAttackEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantAddEnemyWave.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantApplyEffectNoZero.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCastWeather.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantConsumeRightmost.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountDownWaveBell.cs" />

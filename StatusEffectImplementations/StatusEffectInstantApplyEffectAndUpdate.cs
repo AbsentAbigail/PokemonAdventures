@@ -2,7 +2,7 @@
 
 namespace PokemonMod.StatusEffectImplementations;
 
-public class StatusEffectInstantApplyEffectAndUpdate : StatusEffectInstantApplyEffect
+public class StatusEffectInstantApplyEffectAndUpdate : StatusEffectInstantApplyEffectNoZero
 {
     public override IEnumerator Process()
     {

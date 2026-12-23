@@ -23,5 +23,6 @@ public static class AddGameSystems
         GameObject.Find("Systems")?.AddComponent<CustomRewardSystem>();
         GameObject.Find("Systems")?.AddComponent<ExtraRewardSystem>();
         GameObject.Find("Systems")?.AddComponent<CharmedAceSystem>();
+        GameObject.Find("Systems")?.AddComponent<ChargeRedrawBellSystem>();
     }
 }

@@ -264,9 +264,13 @@
         <Compile Include="Builders\Cards\FieldEffects\Snowfall.cs"/>
         <Compile Include="Builders\Cards\Items\ApicotBerry.cs"/>
         <Compile Include="Builders\Cards\Items\AssaultVest.cs"/>
+        <Compile Include="Builders\Cards\Items\Elixir.cs" />
+        <Compile Include="Builders\Cards\Items\EscapeRope.cs" />
+        <Compile Include="Builders\Cards\Items\Eviolite.cs" />
         <Compile Include="Builders\Cards\Items\GreatBall.cs"/>
         <Compile Include="Builders\Cards\Items\HeatRock.cs" />
         <Compile Include="Builders\Cards\Items\IcyRock.cs" />
+        <Compile Include="Builders\Cards\Items\Nugget.cs" />
         <Compile Include="Builders\Cards\Items\SmoothRock.cs" />
         <Compile Include="Builders\Cards\Items\UltraBall.cs"/>
         <Compile Include="Builders\Cards\Items\HyperPotion.cs"/>
@@ -451,11 +455,13 @@
         <Compile Include="Builders\StatusEffects\InstantApplyBurnToFrontEnemy.cs" />
         <Compile Include="Builders\StatusEffects\InstantApplyConstrict.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyDemonizeEqualToDebuffs.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantApplyDropBling.cs" />
         <Compile Include="Builders\StatusEffects\InstantApplyFrenzy.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyGanlonBerry.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyHazeWhenNotDebuffed.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyKasibBerry.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyLiechiBerry.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantApplyNoomlinToPokemon.cs" />
         <Compile Include="Builders\StatusEffects\InstantApplyOnCardPlayedHealSelf.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyOnCardPlayedDamageSelf.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplyParalysis.cs"/>
@@ -470,6 +476,7 @@
         <Compile Include="Builders\StatusEffects\InstantApplySleep.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplySpice.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCastSandstorm.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantChargeRedrawBell.cs" />
         <Compile Include="Builders\StatusEffects\InstantCleanseApplier.cs"/>
         <Compile Include="Builders\StatusEffects\InstantConsume.cs"/>
         <Compile Include="Builders\StatusEffects\InstantConsumeBerriesInHand.cs"/>
@@ -540,6 +547,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedHealWater.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreaseAttackOfAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreaseAttackOfPoisonAlliesAllies.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedIncreaseEffectsOfAlliesAndEnemies.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedKillClunkers.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedLoseHealth.cs"/>
@@ -555,6 +563,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedSwapOwnAttackAndCounterPlus.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedTransferScrapFromAlliedAndEnemyClunkersToSelf.cs"/>
         <Compile Include="Builders\StatusEffects\OngoingApplyDemonize.cs"/>
+        <Compile Include="Builders\StatusEffects\OngoingDropBling.cs" />
         <Compile Include="Builders\StatusEffects\OnHitDealDamageToShroomedTarget.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitRestoreEqualHealth.cs"/>
         <Compile Include="Builders\StatusEffects\OnKillApplyBurnToAllEnemies.cs" />
@@ -583,6 +592,7 @@
         <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffects.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyHitGainEqualSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyIsKilledDoubleAttack.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenAllyRecalledCountDownRedrawBell.cs" />
         <Compile Include="Builders\StatusEffects\WhenAnyoneParalysedDoubleAmount.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAnythingSleepdCountDown.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAnythingSleepdDealDamageEqualToAttack.cs"/>
@@ -776,6 +786,7 @@
         <Compile Include="EventHooks\ChangeCompanionLimit.cs" />
         <Compile Include="EventHooks\InsertIntoCampaign.cs" />
         <Compile Include="EventHooks\ReplaceLeaders.cs" />
+        <Compile Include="GameSystems\ChargeRedrawBellSystem.cs" />
         <Compile Include="GameSystems\CharmedAceSystem.cs" />
         <Compile Include="GameSystems\CustomRewardSystem.cs" />
         <Compile Include="GameSystems\ExtraRewardSystem.cs" />
@@ -843,6 +854,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantApplyEffectNoZero.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantApplyToFrontEnemy.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCastWeather.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantChargeBell.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantConsumeRightmost.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountDownWaveBell.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountUpStatus.cs" />
@@ -879,6 +891,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenCardRecalled.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyAddEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectMetronome.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectOngoingBlingDrop.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectRecycleConsumeCards.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectOngoingAttackEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectPoisonHeal.cs" />

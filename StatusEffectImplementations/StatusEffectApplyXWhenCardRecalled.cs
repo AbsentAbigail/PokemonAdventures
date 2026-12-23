@@ -5,6 +5,7 @@ namespace PokemonMod.StatusEffectImplementations;
 internal class StatusEffectApplyXWhenCardRecalled : StatusEffectApplyX
 {
     public bool onBoard = true;
+    public bool inHand = false;
     public bool self = false;
     public bool allies;
     public bool enemies;
@@ -30,6 +31,11 @@ internal class StatusEffectApplyXWhenCardRecalled : StatusEffectApplyX
         }
 
         if (onBoard && !Battle.IsOnBoard(target))
+        {
+            return;
+        }
+
+        if (inHand && !References.Player.handContainer.Contains(target))
         {
             return;
         }

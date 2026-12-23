@@ -15,7 +15,7 @@ public class InstantSummonSubstitute : IStatusBuilder
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantSummonSubstitute>(Name)
             .WithText($"""
-                       Replace a Pokemon with a {Mod.CardTag(Cards.Clunkers.Substitute.Name)} that copies its <keyword=attack>, <keyword=counter>, and effects
+                       Replace a Pokemon with a {Mod.CardTag(Cards.Clunkers.Substitute.Name)} that copies its <keyword=attack>, <keyword=counter>, effects, and status effects
                        When it is destroyed, the Pokemon returns to the field
                        """)
             .WithStackable(false)

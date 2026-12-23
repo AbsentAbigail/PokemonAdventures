@@ -164,6 +164,7 @@ public class Pokemon : WildfrostMod
     private static void CreateCustomCardFrames()
     { 
         CardManagerPatches.AddCustomFrame(CardManagerPatches.AncientKey, "Friendly", CustomFrames(CardManagerPatches.AncientKey));
+        CardManagerPatches.AddCustomFrame(CardManagerPatches.LegendaryKey, "Friendly", CustomFrames(CardManagerPatches.LegendaryKey));
     }
 
     private static Dictionary<string, Sprite> CustomFrames(string key)

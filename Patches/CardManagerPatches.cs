@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using PokemonMod.CardFrames;
 using PokemonMod.Helpers;
@@ -13,15 +14,16 @@ namespace PokemonMod.Patches;
 [HarmonyPatch]
 internal class CardManagerPatches
 {
-    public static string[] AncientCards = [];
+    public static readonly Dictionary<string, string[]> FrameLists = new();
     public const string AncientKey = "Ancient";
+    public const string LegendaryKey = "Legendary";
 
     //This method is the criteria for which cards get custom frames.
     private static bool TryGetSpecialFrame(CardData data, out string frame)
     {
-        if (AncientCards.Contains(data.name))
+        foreach (var framedCards in FrameLists.Where(framedCards => framedCards.Value.Contains(data.name)))
         {
-            frame = AncientKey;
+            frame = framedCards.Key;
             return true;
         }
         

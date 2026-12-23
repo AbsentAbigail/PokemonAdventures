@@ -18,8 +18,9 @@ public class Celebi : ICardBuilder
             .SetStats(5, 1, 2)
             .SetSprites(
                 Mod.GetSprite("Celebi"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Garden))
+                Mod.GetBackgroundSprite(BackgroundSprites.IlexForest))
             .DropsBling(4)
+            .WithLegendaryFrame()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

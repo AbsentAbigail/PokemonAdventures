@@ -90,9 +90,26 @@ public static class Extensions
 
         public CardDataBuilder WithAncientFrame()
         {
-            CardManagerPatches.AncientCards =
+            return builder.WithCustomFrame(CardManagerPatches.AncientKey);
+        }
+        
+        public CardDataBuilder WithLegendaryFrame()
+        {
+            return builder.WithCustomFrame(CardManagerPatches.LegendaryKey);
+        }
+
+        private CardDataBuilder WithCustomFrame(string key)
+        {
+            var dictionary = CardManagerPatches.FrameLists;
+            if (!dictionary.TryGetValue(key, out var framedCards))
+            {
+                dictionary.Add(key, [builder._data.name]);
+                return builder;
+            }
+
+            dictionary[key] =
             [
-                .. CardManagerPatches.AncientCards,
+                .. framedCards,
                 builder._data.name,
             ];
             return builder;

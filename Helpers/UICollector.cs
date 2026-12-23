@@ -148,13 +148,10 @@ public static class UICollector
         var pokeballUpgradeSlot = pokeballUpgrade.AddComponent<UpgradeSlot>();
 
         pokeballUpgradeSlot.pop = pokeballUpgrade.AddComponent<CardPopUpTarget>();
-        pokeballUpgradeSlot.pop.keywords =
-        [
-            Mod.GetKeyword(Pokeball.Name),
-        ];
         pokeballUpgradeSlot.image = pokeballUpgrade.AddComponent<Image>();
         pokeballUpgradeSlot.image.sprite = Mod.GetEventSprite("PokeballUpgrade");
         pokeballUpgradeSlot.soldSprite = Mod.GetEventSprite("PokeballUpgradeSold");
+        pokeballUpgradeSlot.pop.keywords = [];
 
 
         var potionUpgrade = new GameObject("PotionUpgrade");
@@ -166,12 +163,10 @@ public static class UICollector
         var potionUpgradeSlot = potionUpgrade.AddComponent<UpgradeSlot>();
 
         potionUpgradeSlot.pop = potionUpgrade.AddComponent<CardPopUpTarget>();
-        potionUpgradeSlot.pop.keywords =
-        [
-        ];
         potionUpgradeSlot.image = potionUpgrade.AddComponent<Image>();
         potionUpgradeSlot.image.sprite = Mod.GetEventSprite("PotionUpgrade");
         potionUpgradeSlot.soldSprite = Mod.GetEventSprite("PotionUpgradeSold");
+        potionUpgradeSlot.pop.keywords = [];
 
 
         var pokeMart = controller.AddComponent<PokeMartRoutine>();

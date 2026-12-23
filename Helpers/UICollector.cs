@@ -75,7 +75,6 @@ public static class UICollector
         background.transform.SetParent(controller.transform, false);
         background.AddComponent<Image>().sprite = Mod.GetEventSprite("Shop inside");
         background.transform.localScale = new Vector3(0.3f, 0.3f, 0);
-        // background.GetComponent<Image>().color = new Color(0.3f, 0.3f, 0.3f, 1f);
 
 
         var backButton = PullPrefab("BackButton", "BackButton", controller);

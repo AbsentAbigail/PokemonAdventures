@@ -265,6 +265,9 @@
         <Compile Include="Builders\Cards\Items\ApicotBerry.cs"/>
         <Compile Include="Builders\Cards\Items\AssaultVest.cs"/>
         <Compile Include="Builders\Cards\Items\GreatBall.cs"/>
+        <Compile Include="Builders\Cards\Items\HeatRock.cs" />
+        <Compile Include="Builders\Cards\Items\IcyRock.cs" />
+        <Compile Include="Builders\Cards\Items\SmoothRock.cs" />
         <Compile Include="Builders\Cards\Items\UltraBall.cs"/>
         <Compile Include="Builders\Cards\Items\HyperPotion.cs"/>
         <Compile Include="Builders\Cards\Items\MaxRevive.cs"/>
@@ -316,6 +319,7 @@
         <Compile Include="Builders\Cards\Items\ToxicOrb.cs"/>
         <Compile Include="Builders\Cards\Items\AuxPowerguard.cs"/>
         <Compile Include="Builders\Cards\Items\VenusaurDoll.cs"/>
+        <Compile Include="Builders\Cards\Items\DampRock.cs" />
         <Compile Include="Builders\Cards\LeaderPokemon\Bayleaf.cs"/>
         <Compile Include="Builders\Cards\LeaderPokemon\Blastoise.cs"/>
         <Compile Include="Builders\Cards\LeaderPokemon\Bulbasaur.cs"/>
@@ -391,8 +395,11 @@
         <Compile Include="Builders\Keywords\PokeMerch.cs"/>
         <Compile Include="Builders\Keywords\PokemonDoll.cs"/>
         <Compile Include="Builders\Keywords\PowerUpPunch.cs" />
+        <Compile Include="Builders\Keywords\Rainy.cs" />
+        <Compile Include="Builders\Keywords\Sandy.cs" />
         <Compile Include="Builders\Keywords\ShroomResist.cs"/>
         <Compile Include="Builders\Keywords\SleepResist.cs"/>
+        <Compile Include="Builders\Keywords\Snowy.cs" />
         <Compile Include="Builders\Keywords\Splash.cs"/>
         <Compile Include="Builders\Keywords\Sunny.cs"/>
         <Compile Include="Builders\Keywords\Guts.cs"/>
@@ -413,7 +420,9 @@
         <Compile Include="Builders\StatusEffects\BerryWhenHitGainSpice.cs"/>
         <Compile Include="Builders\StatusEffects\BombardSingleTarget.cs"/>
         <Compile Include="Builders\StatusEffects\Burn.cs"/>
+        <Compile Include="Builders\StatusEffects\CastRain.cs" />
         <Compile Include="Builders\StatusEffects\CastSandstorm.cs"/>
+        <Compile Include="Builders\StatusEffects\CastSnowfall.cs" />
         <Compile Include="Builders\StatusEffects\ConstrictApplyInk.cs"/>
         <Compile Include="Builders\StatusEffects\Cursola.cs"/>
         <Compile Include="Builders\StatusEffects\DealAdditionalDamage.cs"/>
@@ -536,7 +545,11 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedRedraw.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedReduceCounter.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedRestoreConsumedCard.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedRainyIncreaseOwnEffects.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSandyIncreaseOwnEffects.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreaseOwnEffects.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSunnyAddGanlonBerryToHand.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSunnyIncreaseOwnEffects.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSwapOwnAttackAndCounter.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedSwapOwnAttackAndCounterPlus.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedTransferScrapFromAlliedAndEnemyClunkersToSelf.cs"/>

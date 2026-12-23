@@ -15,7 +15,7 @@ public class Sunny : IKeywordBuilder
             .WithTitle("Sunny")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
-            .WithDescription("Effect is only active while Harsh Sunlight is on the board")
+            .WithDescription("Effect only activates if Harsh Sunlight is on the board")
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);
     }

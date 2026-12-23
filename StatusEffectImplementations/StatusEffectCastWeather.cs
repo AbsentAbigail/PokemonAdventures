@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace PokemonMod.StatusEffectImplementations;
@@ -17,19 +16,6 @@ public class StatusEffectCastWeather : StatusEffectSummon
 
     private new IEnumerator CardPlayed(Entity entity, Entity[] targets)
     {
-        if (toSummon == null)
-        {
-            var list = new HashSet<CardContainer>();
-            list.AddRange(entity.actualContainers);
-            if (list.Count > 0 && list.ToArray().RandomItem() is CardSlot cardSlot)
-            {
-                toSummon =
-                [
-                    cardSlot,
-                ];
-            }
-        }
-
         var weather = Battle.GetCardsOnBoard().FirstOrDefault(ally => ally.data.name == summonCard.name);
 
         if (!weather)
@@ -75,6 +61,28 @@ public class StatusEffectCastWeather : StatusEffectSummon
 
     private IEnumerator TrySummon()
     {
+        if (Battle.IsOnBoard(target))
+        {
+            yield return TrySummonOnBoard();
+        }
+        else
+        {
+            var slots = Battle.instance.GetSlots(target.owner);
+            var emptySlot = slots.FirstOrDefault(slot => slot.Empty);
+            if (emptySlot)
+            {
+                yield return Summon(emptySlot, target.display.hover.controller, target);
+            }
+            else if (NoTargetTextSystem.Exists())
+            {
+                yield return NoTargetTextSystem.Run(target, NoTargetType.NoSpaceToSummon);
+            }
+        }
+        yield return null;
+    }
+
+    private IEnumerator TrySummonOnBoard()
+    {
         if (StatusEffectInstantSummon.CanSummonInFrontOf(target, out var container, out var shoveData))
         {
             if (shoveData != null)
@@ -87,6 +95,5 @@ public class StatusEffectCastWeather : StatusEffectSummon
         {
             yield return NoTargetTextSystem.Run(target, NoTargetType.NoSpaceToSummon);
         }
-        yield return null;
     }
 }

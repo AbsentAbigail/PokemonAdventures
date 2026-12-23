@@ -43,6 +43,7 @@ public class Pokemon : WildfrostMod
     [
         "mhcdc9.wildfrost.battle",
         "hope.wildfrost.vfx",
+        "hope.wildfrost.extendedui",
     ];
 
     public override string Title => "Pokemon Adventures";

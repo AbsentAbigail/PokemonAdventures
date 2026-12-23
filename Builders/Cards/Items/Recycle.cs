@@ -29,6 +29,9 @@ public class Recycle : ICardBuilder
                 [
                     Mod.TStack("Consume"),
                 ];
+                
+                // Cards that can be canceled cannot have charms
+                card.charmSlots = 0;
             });
     }
 

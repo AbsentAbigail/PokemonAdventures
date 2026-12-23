@@ -329,11 +329,11 @@ public class PokeMartRoutine : EventRoutine
 
         if (_nextPokeball.UpgradeFrom == null)
         {
-            yield return AddCard(_nextPokeball);
+            yield return AddCard(_nextPokeball, pokeballUpgradeObject);
         }
         else
         {
-            yield return Replace(_nextPokeball);
+            yield return Replace(_nextPokeball, pokeballUpgradeObject);
         }
         
         cardController.enabled = true;
@@ -387,11 +387,11 @@ public class PokeMartRoutine : EventRoutine
 
         if (_nextPotion.UpgradeFrom == null)
         {
-            yield return AddCard(_nextPotion);
+            yield return AddCard(_nextPotion, potionUpgradeObject);
         }
         else
         {
-            yield return Replace(_nextPotion);
+            yield return Replace(_nextPotion, potionUpgradeObject);
         }
         
         cardController.enabled = true;
@@ -402,21 +402,21 @@ public class PokeMartRoutine : EventRoutine
         }
     }
 
-    private IEnumerator AddCard(Upgrade upgrade)
+    private IEnumerator AddCard(Upgrade upgrade, GameObject locationParent)
     {
         var deck = References.PlayerData.inventory.deck;
         var upgradedCardData = Mod.GetCard(upgrade.UpgradeTo);
         var upgradedCard = upgradedCardData.Clone();
 
         deck.Add(upgradedCard);
-        yield return MoveCardToDeck(upgradedCard);
+        yield return MoveCardToDeck(upgradedCard, locationParent);
     }
 
-    private IEnumerator MoveCardToDeck(CardData cardData)
+    private IEnumerator MoveCardToDeck(CardData cardData, GameObject locationParent)
     {
         var entity = CreateEntity(cardData);
         yield return entity.display.UpdateData();
-        LeanTween.moveLocal(entity.gameObject, gameObject.transform.position, 0);
+        LeanTween.moveLocal(entity.gameObject, locationParent.transform.position, 0);
         entity.flipper.FlipDownInstant();
         entity.flipper.FlipUp();
         yield return new WaitForSeconds(0.3f);
@@ -426,7 +426,10 @@ public class PokeMartRoutine : EventRoutine
         yield return AssetLoader.Lookup<CardAnimation>("CardAnimations", "FlyToBackpack").Routine(entity);
     }
 
-    private IEnumerator Replace(Upgrade upgrade)
+    private const float RadiusLength = 4f;
+    private const float AngleIncrement = (float)(Math.PI * 2 / 6);
+
+    private IEnumerator Replace(Upgrade upgrade, GameObject locationParent)
     {
         var upgradedCardData = Mod.GetCard(upgrade.UpgradeTo);
         var deck = References.PlayerData.inventory.deck;
@@ -435,6 +438,8 @@ public class PokeMartRoutine : EventRoutine
 
         var toRemove = References.PlayerData.inventory.deck.Where(deckCard => deckCard.name == upgrade.UpgradeFrom).ToList();
 
+        var index = 0;
+        var position = locationParent.transform.position;
         foreach (var deckCard in toRemove)
         {
             var upgradedCard = upgradedCardData.Clone();
@@ -449,18 +454,18 @@ public class PokeMartRoutine : EventRoutine
             }
 
             deck.Insert(cardIndex, upgradedCard);
-            clump.Add(AnimateTransform(deckCard, upgradedCard));
+            clump.Add(AnimateTransform(deckCard, upgradedCard, position));
+            
+            position.x = (float)(RadiusLength * Math.Cos(AngleIncrement * index + Math.PI) + locationParent.transform.position.x);
+            position.y = (float)(RadiusLength * Math.Sin(AngleIncrement * index + Math.PI) + locationParent.transform.position.y);
+            index++;
         }
         
         yield return clump.WaitForEnd();
     }
 
-    private readonly Vector2 _verticalRange = new(-2.5f, 2.5f);
-    private readonly Vector2 _horizontalRange = new(-5, 5);
-
-    private IEnumerator AnimateTransform(CardData originalCard, CardData newCard)
+    private IEnumerator AnimateTransform(CardData originalCard, CardData newCard, Vector2 position)
     {
-        var position = gameObject.transform.position + new Vector3(_horizontalRange.Random(), _verticalRange.Random(), 0);
         var originalEntity = CreateEntity(originalCard);
         yield return originalEntity.display.UpdateData();
         originalEntity.display.hover?.Disable();

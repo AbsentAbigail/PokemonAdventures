@@ -26,7 +26,7 @@ public class Calcium : ICardBuilder
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(InstantPermanentlyIncreaseEffects.Name),
+                    Mod.SStack(InstantPermanentlyIncreasePokemonEffects.Name),
                 ];
                 card.traits =
                 [

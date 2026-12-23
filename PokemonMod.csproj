@@ -493,7 +493,8 @@
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysis.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysisSleep.cs"/>
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseAttack.cs"/>
-        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseEffects.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseEffects.cs" />
+        <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreasePokemonEffects.cs" />
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseHealth.cs"/>
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreasePokemonAttack.cs"/>
         <Compile Include="Builders\StatusEffects\InstantRedraw.cs"/>

@@ -14,7 +14,6 @@ public class InstantPermanentlyIncreaseEffects : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectInstantPermanentlyAddEffect>(Name)
-            .WithText("Permanently increase a Pokemon's effects by <{a}>\nCan be used once per Pokemon")
             .WithStackable(true)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantPermanentlyAddEffect>(status =>
@@ -23,10 +22,7 @@ public class InstantPermanentlyIncreaseEffects : IStatusBuilder
                 status.targetConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintCanBeBoosted>(),
-                    TargetConstraintHelper.IsPokemon(),
-                    TargetConstraintHelper.CustomData(Name, data => data is > 0, true),
                 ];
-                status.key = Name;
             });
     }
 

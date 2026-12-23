@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using PokemonMod.Builders.Keywords;
 using PokemonMod.CampaignTypes;
 using TMPro;
 using UnityEngine;
@@ -148,8 +147,7 @@ public static class UICollector
 
         pokeballUpgradeSlot.pop = pokeballUpgrade.AddComponent<CardPopUpTarget>();
         pokeballUpgradeSlot.image = pokeballUpgrade.AddComponent<Image>();
-        pokeballUpgradeSlot.image.sprite = Mod.GetEventSprite("PokeballUpgrade");
-        pokeballUpgradeSlot.soldSprite = Mod.GetEventSprite("PokeballUpgradeSold");
+        pokeballUpgradeSlot.image.preserveAspect = true;
         pokeballUpgradeSlot.pop.keywords = [];
 
 
@@ -163,8 +161,7 @@ public static class UICollector
 
         potionUpgradeSlot.pop = potionUpgrade.AddComponent<CardPopUpTarget>();
         potionUpgradeSlot.image = potionUpgrade.AddComponent<Image>();
-        potionUpgradeSlot.image.sprite = Mod.GetEventSprite("PotionUpgrade");
-        potionUpgradeSlot.soldSprite = Mod.GetEventSprite("PotionUpgradeSold");
+        potionUpgradeSlot.image.preserveAspect = true;
         potionUpgradeSlot.pop.keywords = [];
 
 

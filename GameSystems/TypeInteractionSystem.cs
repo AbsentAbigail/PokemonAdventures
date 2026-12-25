@@ -22,13 +22,6 @@ public class TypeInteractionSystem : GameSystem
         OnResistEvent?.Invoke(hit);
     }
 
-    public static event UnityAction<Hit> OnImmuneEvent;
-
-    public static void InvokeImmuneEvent(Hit hit)
-    {
-        OnImmuneEvent?.Invoke(hit);
-    }
-
     private static LocalizedString _superEffectiveText;
     private static LocalizedString _resistText;
     private static LocalizedString _immuneText;
@@ -60,9 +53,6 @@ public class TypeInteractionSystem : GameSystem
             return;
         }
 
-        var isSupereffective = false;
-        var isResisted = false;
-        var isImmune = false;
         var damageModifier = 0;
 
         foreach (var statusType in attacker.statusEffects.Where(status => status is StatusEffectType))
@@ -70,21 +60,18 @@ public class TypeInteractionSystem : GameSystem
             var attackingType = (StatusEffectType)statusType;
             foreach (var defendingType in enemy.statusEffects.Where(status => attackingType.weakTypes.Contains(status.type)))
             {
-                isSupereffective = true;
                 var modifier = attackingType.weaknessModifier;
                 FindObjectOfType<BattleLogSystem>()?.Log(_superEffectiveText, BattleLogType.Buff, attackingType.type, defendingType.type, modifier);
                 damageModifier += modifier;
             }
             foreach (var defendingType in enemy.statusEffects.Where(status => attackingType.resistingTypes.Contains(status.type)))
             {
-                isResisted = true;
                 var modifier = attackingType.resistanceModifier;
                 FindObjectOfType<BattleLogSystem>()?.Log(_resistText, BattleLogType.Buff, attackingType.type, defendingType.type, modifier);
                 damageModifier += modifier;
             }
             foreach (var defendingType in enemy.statusEffects.Where(status => attackingType.immuneTypes.Contains(status.type)))
             {
-                isImmune = true;
                 var modifier = attackingType.immunityModifier;
                 FindObjectOfType<BattleLogSystem>()?.Log(_immuneText, BattleLogType.Buff, attackingType.type, defendingType.type, modifier);
                 damageModifier += modifier;
@@ -93,17 +80,14 @@ public class TypeInteractionSystem : GameSystem
 
         hit.damage = Math.Max(0, hit.damage + damageModifier);
 
-        if (isSupereffective)
+        switch (damageModifier)
         {
-            InvokeSuperEffectiveEvent(hit);
-        }
-        if (isResisted)
-        {
-            InvokeResistEvent(hit);
-        }
-        if (isImmune)
-        {
-            InvokeImmuneEvent(hit);
+            case > 0:
+                InvokeSuperEffectiveEvent(hit);
+                break;
+            case < 0:
+                InvokeResistEvent(hit);
+                break;
         }
     }
 

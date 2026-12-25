@@ -24,8 +24,9 @@ public class CardUpgradeDizzyPunch : IUpgradeBuilder
                 charm.attackEffects = [Mod.SStack(InstantApplyHazeWhenNotDebuffed.Name)];
                 charm.targetConstraints =
                 [
-                    TargetConstraintHelper.General<TargetConstraintDoesAttack>(),
+                    TargetConstraintHelper.DoesTrigger(),
                 ];
+                charm.becomesTargetedCard = true;
             });
     }
 

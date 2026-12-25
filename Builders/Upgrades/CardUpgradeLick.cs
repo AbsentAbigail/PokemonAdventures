@@ -28,8 +28,9 @@ public class CardUpgradeLick : IUpgradeBuilder
                 ];
                 charm.targetConstraints =
                 [
-                    TargetConstraintHelper.General<TargetConstraintDoesDamage>(),
+                    TargetConstraintHelper.DoesTrigger(),
                 ];
+                charm.becomesTargetedCard = true;
             });
     }
 

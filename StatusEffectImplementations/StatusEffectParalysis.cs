@@ -32,9 +32,15 @@ public class StatusEffectParalysis : StatusEffectData
             return;
         }
 
-        this.PlayApplyAnimation();
-        ActionQueue.Add(new ActionSequence(CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Paralysed"), target.data.title)));
+        ActionQueue.Add(new ActionSequence(Animate()));
         countdownAmount = 0;
+    }
+
+    private IEnumerator Animate()
+    {
+        this.PlayApplyAnimation();
+        yield return CustomTextPopupSystem.RunWithShake(target, Mod.GetLocalizedString("Paralysed"), target.data.title);
+        yield return Sequences.WaitForAnimationEnd(target);
     }
 
     public override bool RunTurnStartEvent(Entity entity)

@@ -17,9 +17,9 @@ public class Sleep : IStatusBuilder
             .Create<StatusEffectSleep>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
+            .WithType("sleep")
             .SubscribeToAfterAllBuildEvent<StatusEffectSleep>(status =>
             {
-                status.type = "sleep";
                 status.offensive = true;
                 status.removeOnDiscard = true;
 

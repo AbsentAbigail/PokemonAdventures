@@ -17,9 +17,9 @@ public class Constricted : IStatusBuilder
             .Create<StatusEffectConstricted>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
+            .WithType("constricted")
             .SubscribeToAfterAllBuildEvent<StatusEffectConstricted>(status =>
             {
-                status.type = "constricted";
                 status.offensive = true;
                 status.removeOnDiscard = true;
                 status.doesDamage = true;

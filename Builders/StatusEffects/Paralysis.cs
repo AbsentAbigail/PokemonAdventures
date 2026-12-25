@@ -17,9 +17,9 @@ public class Paralysis : IStatusBuilder
             .Create<StatusEffectParalysis>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
+            .WithType("paralysis")
             .SubscribeToAfterAllBuildEvent<StatusEffectParalysis>(status =>
             {
-                status.type = "paralysis";
                 status.offensive = true;
                 status.removeOnDiscard = true;
 

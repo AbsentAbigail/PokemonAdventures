@@ -17,10 +17,10 @@ public class Lum : IStatusBuilder
             .Create<StatusEffectLumBerry>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
+            .WithType("lum")
             .SubscribeToAfterAllBuildEvent<StatusEffectLumBerry>(status =>
             {
                 status.doNothing = Mod.GetStatus(InstantDoNothing.Name);
-                status.type = "lum";
                 status.eventPriority = -1000; // act after other when debuffed effects
 
                 status.targetConstraints =

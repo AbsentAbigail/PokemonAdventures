@@ -16,9 +16,9 @@ public class Burn : IStatusBuilder
             .Create<StatusEffectBurn>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
+            .WithType("burn")
             .SubscribeToAfterAllBuildEvent<StatusEffectBurn>(status =>
             {
-                status.type = "burn";
                 status.offensive = true;
                 status.removeOnDiscard = true;
             })

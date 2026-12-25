@@ -21,6 +21,7 @@ public class Pichu : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Suburban))
             .DropsBling(4)
             .EvolvesInto(Pikachu.Name)
+            .IsBaby()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.attackEffects =

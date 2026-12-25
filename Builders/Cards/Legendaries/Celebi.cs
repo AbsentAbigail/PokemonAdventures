@@ -1,3 +1,4 @@
+using System;
 using Deadpan.Enums.Engine.Components.Modding;
 using HarmonyLib;
 using JetBrains.Annotations;
@@ -13,14 +14,15 @@ public class Celebi : ICardBuilder
 {
     public DataFileBuilder<CardData, CardDataBuilder> Builder()
     {
+        var random = new Random();
         return new CardDataBuilder(Mod.Instance)
-            .CreateUnit(Name, "Celebi")
-            .SetStats(5, 1, 2)
+            .CreateUnit(Name, random.Next(10) != 0 ? "Celebi" : "Spring Onion")
+            .SetStats(7, 2, 2)
             .SetSprites(
                 Mod.GetSprite("Celebi"),
                 Mod.GetBackgroundSprite(BackgroundSprites.IlexForest))
             .DropsBling(4)
-            .WithLegendaryFrame()
+            .IsLegendary()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

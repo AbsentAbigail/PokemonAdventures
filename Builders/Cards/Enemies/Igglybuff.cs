@@ -21,6 +21,7 @@ public class Igglybuff : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Moonflowers))
             .DropsBling(4)
             .EvolvesInto(Jigglypuff.Name)
+            .IsBaby()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

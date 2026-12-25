@@ -21,6 +21,7 @@ public class Munchlax : ICardBuilder
                 Mod.GetBackgroundSprite(BackgroundSprites.Garden))
             .DropsBling(4)
             .EvolvesInto(Snorlax.Name)
+            .IsBaby()
             .MakePet()
             .SubscribeToAfterAllBuildEvent(card =>
             {

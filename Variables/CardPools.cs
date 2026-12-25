@@ -10,6 +10,8 @@ public static class CardPools
     public const string PokeMartItemKey = "PokeMartItems";
     public const string PokeMartUnitKey = "PokeMartUnits";
     public const string BerryKey = "Berries";
+    public const string LegendaryKey = "Legendaries";
+    public const string BabyKey = "Babies";
 
     public static void AddToPool(string poolName, string cardName)
     {

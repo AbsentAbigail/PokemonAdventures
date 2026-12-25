@@ -81,6 +81,19 @@ public static class Extensions
             return builder;
         }
 
+        public CardDataBuilder IsBaby()
+        {
+            CardPools.AddToPool(CardPools.BabyKey, builder._data.name);
+            return builder;
+        }
+
+        public CardDataBuilder IsLegendary()
+        {
+            CardPools.AddToPool(CardPools.LegendaryKey, builder._data.name);
+            return builder
+                .WithLegendaryFrame();
+        }
+
         public CardDataBuilder WithBossRewards(string[] rewards)
         {
             return builder._data.cardType.miniboss

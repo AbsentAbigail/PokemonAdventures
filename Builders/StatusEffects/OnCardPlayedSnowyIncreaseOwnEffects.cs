@@ -26,6 +26,7 @@ public class OnCardPlayedSnowyIncreaseOwnEffects : IStatusBuilder
                 [
                     TargetConstraintHelper.WeatherActive(Snowfall.Name),
                 ];
+                status.eventPriority = -1;
             });
     }
 

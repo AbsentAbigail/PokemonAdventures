@@ -26,6 +26,7 @@ public class Delibird : ICardBuilder
                     Mod.SStack(Types.Ice.Name),
                     Mod.SStack(Types.Flying.Name),
                     Mod.SStack(OnCardPlayedAddPresentToHand.Name),
+                    Mod.SStack(OnCardPlayedSnowyIncreaseOwnEffects.Name),
                 ];
             });
     }

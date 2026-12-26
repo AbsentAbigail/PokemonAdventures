@@ -26,7 +26,7 @@ public class LumBerry : ICardBuilder
             {
                 card.attackEffects =
                 [
-                    Mod.SStack(Lum.Name),
+                    Mod.SStack(Safeguard.Name),
                 ];
             })
             .IsBerry();

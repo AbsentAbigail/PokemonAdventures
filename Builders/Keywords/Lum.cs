@@ -12,7 +12,7 @@ public class Lum : IKeywordBuilder
     {
         return new KeywordDataBuilder(Mod.Instance)
             .Create(Name)
-            .WithTitle("Lum")
+            .WithTitle("Safeguard")
             .WithTitleColour(KeywordColours.Orange)
             .WithDescription("""
                              When debuffed, <keyword=cleanse>

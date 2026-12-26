@@ -9,7 +9,7 @@ using WildfrostHopeMod.VFX;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class Lum : IStatusBuilder
+public class Safeguard : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {

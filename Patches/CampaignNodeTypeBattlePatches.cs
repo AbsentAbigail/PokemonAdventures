@@ -50,7 +50,6 @@ public class CampaignNodeTypeBattlePatches
 
     private static List<string> GetCharmNamesFromFight(BattleData battleData)
     {
-        List<string> rewardList = [];
         foreach (var wavePool in battleData.pools)
         {
             foreach (var wave in wavePool.waves)
@@ -62,12 +61,11 @@ public class CampaignNodeTypeBattlePatches
                         continue;
                     }
 
-                    rewardList.AddRange(bossRewards.collection);
-                    return rewardList;
+                    return bossRewards.collection.ToList();
                 }
             }
         }
 
-        return rewardList;
+        return [];
     }
 }

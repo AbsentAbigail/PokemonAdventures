@@ -48,6 +48,10 @@ public class StatusEffectStanceChange : StatusEffectData
         foreach (var stack in inactiveStance)
         {
             var effect = target.statusEffects.Find(status => status.name == stack.data.name);
+            if (effect is StatusEffectWhileActiveX whileActiveX)
+            {
+                yield return whileActiveX.Deactivate();
+            }
             clump.Add(effect.RemoveStacks(stack.count, false));
         }
         yield return clump.WaitForEnd();

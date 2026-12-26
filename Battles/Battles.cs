@@ -29,6 +29,7 @@ public static class Battles
         LtSurgeGym.AddBattle();
 
         // Fight 7
+        TeamRocketFight.AddBattle();
 
         // Eye of the Storm
         // GiovanniFight.AddBattle();

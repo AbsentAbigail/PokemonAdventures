@@ -2,24 +2,23 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
-using PokemonMod.StatusEffectImplementations;
 
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class ImmuneToDebuffsNoText : IStatusBuilder
+public class WhileActiveAlliesAndEnemiesImmuneToShellSpice : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
-            .Create<StatusEffectImmuneToStatus>(Name)
+            .Create<StatusEffectWhileActiveX>(Name)
+            .WithText("While active, allies and enemies are immune to <keyword=spice> and <keyword=shell>")
             .WithStackable(false)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectImmuneToStatus>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectWhileActiveX>(status =>
             {
-                status.replaceWith = Mod.GetStatus(InstantDoNothing.Name);
-                status.debuffs = true;
-                status.ignoreInk = true;
+                status.effectToApply = Mod.GetStatus(ImmuneToSpiceShellNoText.Name);
+                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Allies | StatusEffectApplyX.ApplyToFlags.Enemies;
             });
     }
 

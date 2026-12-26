@@ -14,7 +14,7 @@ public class RuinOfAlph : ICardBuilder
     public DataFileBuilder<CardData, CardDataBuilder> Builder()
     {
         return new CardDataBuilder(Mod.Instance)
-            .CreateUnit(Name, "Ruin of Alph")
+            .CreateUnit(Name, "Ruins of Alph")
             .WithCardType("Clunker")
             .SetStats()
             .SetSprites(

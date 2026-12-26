@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 using PokemonMod.Builders.Cards.FieldEffects;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Helpers;
+using PokemonMod.StatusEffectImplementations;
 
 namespace PokemonMod.Builders.StatusEffects;
 
@@ -16,7 +17,7 @@ public class WhileActiveSunnySelfAndAlliesImmuneToDebuffs : IStatusBuilder
             .Create<StatusEffectWhileActiveX>(Name)
             .WithStackable(false)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectWhileActiveX>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectGainXWhileY>(status =>
             {
                 status.effectToApply = Mod.GetStatus(WhileShroomedImmuneToDebuffs.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self | StatusEffectApplyX.ApplyToFlags.Allies;

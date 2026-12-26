@@ -10,7 +10,7 @@ public static class LassFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Lass Fight")
-            .SetSprite("FightLass.png")
+            .SetSprite(Mod.GetMapSprite("FightLass"))
             .SetNameRef("Lass")
             .AddBattleToLoader().LoadBattle(1, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

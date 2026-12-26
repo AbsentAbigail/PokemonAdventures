@@ -12,7 +12,7 @@ public static class TeamRocketFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Team Rocket Fight")
-            .SetSprite("FightTeamRocket.png")
+            .SetSprite(Mod.GetMapSprite("FightTeamRocket"))
             .SetNameRef("TeamRocket")
             .AddBattleToLoader().LoadBattle(6, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

@@ -11,7 +11,7 @@ public static class LtSurgeGym
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "LtSurgeGym", 0)
-            .SetSprite("FightSurge.png")
+            .SetSprite(Mod.GetMapSprite("FightSurge"))
             .SetNameRef("Vermilion City Gym")
             .AddBattleToLoader().LoadBattle(5, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

@@ -10,7 +10,7 @@ public static class CamperFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Camper Fight")
-            .SetSprite("FightCamper.png")
+            .SetSprite(Mod.GetMapSprite("FightCamper"))
             .SetNameRef("Camper")
             .AddBattleToLoader()
             .LoadBattle(1, exclusivity: BattleStack.Exclusivity.removeAll)

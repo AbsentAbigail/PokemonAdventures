@@ -10,7 +10,7 @@ public static class BikerFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Biker Fight")
-            .SetSprite("FightBiker.png")
+            .SetSprite(Mod.GetMapSprite("FightBiker"))
             .SetNameRef("Biker")
             .AddBattleToLoader().LoadBattle(3, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

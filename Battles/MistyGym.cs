@@ -9,7 +9,7 @@ public static class MistyGym
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "MistyGym", 0)
-            .SetSprite("FightMisty.png")
+            .SetSprite(Mod.GetMapSprite("FightMisty"))
             .SetNameRef("Cerulean City Gym")
             .AddBattleToLoader().LoadBattle(2, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

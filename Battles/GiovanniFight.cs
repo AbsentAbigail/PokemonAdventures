@@ -8,7 +8,7 @@ public static class GiovanniFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "GiovanniFight", 0)
-            .SetSprite("FightErika.png") // TODO :(
+            .SetSprite(Mod.GetMapSprite("FightErika")) // TODO :(
             .SetNameRef("Giovanni and Mewtwo")
             .AddBattleToLoader().LoadBattle(7, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

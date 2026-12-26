@@ -29,8 +29,8 @@ public class PokeMart : ICampaignNodeTypeBuilder
 
                 mapNode.label.GetComponentInChildren<LocalizeStringEvent>().StringReference = Mod.GetLocalizedString("PokeMartRibbon");
 
-                mapNode.spriteOptions = [Mod.GetMapSprite("PokeMart")];
-                mapNode.clearedSpriteOptions = [Mod.GetMapSprite("PokeMart")];
+                mapNode.spriteOptions = [Mod.GetMapSprite("PokeMart", pivotHeight: 0.1f)];
+                mapNode.clearedSpriteOptions = [Mod.GetMapSprite("PokeMart", pivotHeight: 0.1f)];
 
                 var nodeObject = mapNode.gameObject;
                 nodeObject.transform.SetParent(PrefabHolder.Get().transform);

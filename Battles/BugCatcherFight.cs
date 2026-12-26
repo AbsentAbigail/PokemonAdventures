@@ -10,7 +10,7 @@ public static class BugCatcherFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Bug Catcher Fight")
-            .SetSprite("FightBugCatcher.png")
+            .SetSprite(Mod.GetMapSprite("FightBugCatcher"))
             .SetNameRef("Bug Catcher")
             .AddBattleToLoader().LoadBattle(0, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

@@ -12,7 +12,7 @@ public static class BlackBeltFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Black Belt Fight")
-            .SetSprite("FightBlackBelt.png")
+            .SetSprite(Mod.GetMapSprite("FightBlackBelt"))
             .SetNameRef("Black Belt")
             .AddBattleToLoader().LoadBattle(4, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

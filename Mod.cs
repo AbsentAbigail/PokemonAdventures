@@ -24,7 +24,7 @@ internal static class Mod
         return sprite;
     }
 
-    public static Sprite GetMapSprite(string spriteName, int pixelsPerUnit = 100)
+    public static Sprite GetMapSprite(string spriteName, int pixelsPerUnit = 100, float pivotHeight = 0.25f)
     {
         var sprite = Pokemon.MapSpriteAtlas?.GetSprite(spriteName);
         if (sprite != null)
@@ -33,19 +33,19 @@ internal static class Mod
         }
 
         var tex = Instance.ImagePath($"Map/{spriteName}.png").ToTex();
-        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 20f * pixelsPerUnit / (tex.height * 100f)), pixelsPerUnit);
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, pivotHeight), pixelsPerUnit);
     }
 
     public static Sprite GetEventSprite(string spriteName)
     {
         var sprite = Pokemon.EventSpriteAtlas?.GetSprite(spriteName);
-        return sprite != null ? sprite : Instance.ImagePath($"Event/{spriteName}.png").ToSprite();
+        return sprite ? sprite : Instance.ImagePath($"Event/{spriteName}.png").ToSprite();
     }
 
     public static Sprite GetIconSprite(string spriteName)
     {
         var sprite = Pokemon.IconSpriteAtlas?.GetSprite(spriteName);
-        return sprite != null ? sprite : Instance.ImagePath($"Icons/{spriteName}.png").ToSprite();
+        return sprite ? sprite : Instance.ImagePath($"Icons/{spriteName}.png").ToSprite();
     }
 
     public static Sprite GetCharmSprite(string spriteName)
@@ -84,7 +84,7 @@ internal static class Mod
     private static Sprite GetSprite(string spriteName, SpriteAtlas spriteAtlas, string pathPrefix = "")
     {
         var sprite = spriteAtlas?.GetSprite(spriteName);
-        if (sprite != null)
+        if (sprite)
         {
             return sprite;
         }

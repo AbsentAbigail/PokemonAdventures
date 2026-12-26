@@ -9,7 +9,7 @@ public static class ErikaGym
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "ErikaGym", 0)
-            .SetSprite("FightErika.png")
+            .SetSprite(Mod.GetMapSprite("FightErika"))
             .SetNameRef("Celadon City Gym")
             .AddBattleToLoader().LoadBattle(2, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

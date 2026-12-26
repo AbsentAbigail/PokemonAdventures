@@ -10,7 +10,7 @@ public static class YoungsterFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Youngster Fight")
-            .SetSprite("FightYoungster.png")
+            .SetSprite(Mod.GetMapSprite("FightYoungster"))
             .SetNameRef("Youngster")
             .AddBattleToLoader().LoadBattle(0, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

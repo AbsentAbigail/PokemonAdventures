@@ -8,7 +8,7 @@ public static class IndigoPlateau
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "IndigoPlateau", 0)
-            .SetSprite("FightErika.png") // TODO :(
+            .SetSprite(Mod.GetMapSprite("FightErika")) // TODO :(
             .SetNameRef("Indigo Plateau")
             .AddBattleToLoader().LoadBattle(8, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

@@ -9,7 +9,7 @@ public static class PunkCoupleFight
     public static void AddBattle()
     {
         new BattleDataEditor(Mod.Instance, "Punk Couple Fight")
-            .SetSprite("FightPunkCouple.png")
+            .SetSprite(Mod.GetMapSprite("FightPunkCouple"))
             .SetNameRef("Punk Couple")
             .AddBattleToLoader().LoadBattle(3, exclusivity: BattleStack.Exclusivity.removeAll)
             .EnemyDictionary(

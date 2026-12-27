@@ -20,6 +20,7 @@ public class StatusEffectPokeball : StatusEffectData
     {
         var card = entity.data.Clone();
         card.cardType = Mod.GetCardType("Friendly");
+        card.SetCustomData("OverrideCardType", card.cardType.name);
         References.PlayerData.inventory.reserve.Add(card);
         yield return CustomTextPopupSystem.RunNoWait(entity, Mod.GetLocalizedString("CaughtPokemon"), card.title);
         CustomStats.AddPokemonCaught();

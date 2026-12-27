@@ -17,7 +17,7 @@ public class CardUpgradeSafeguard : IUpgradeBuilder
             .WithType(CardUpgradeData.Type.Charm)
             .WithImage(Mod.GetCharmSprite("Safeguard"))
             .WithTitle("TM20 - Safeguard")
-            .WithText($"Start with <5>{Mod.KeywordTag(Safeguard.Name)}")
+            .WithText($"Start with <5>{Mod.KeywordTag(Keywords.Safeguard.Name)}")
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {

@@ -416,7 +416,7 @@
         <Compile Include="Builders\Keywords\Incinerate.cs"/>
         <Compile Include="Builders\Keywords\Intensity.cs"/>
         <Compile Include="Builders\Keywords\LeechSeed.cs"/>
-        <Compile Include="Builders\Keywords\Lum.cs"/>
+        <Compile Include="Builders\Keywords\Safeguard.cs" />
         <Compile Include="Builders\Keywords\ParalysisResist.cs"/>
         <Compile Include="Builders\Keywords\Pokeball.cs"/>
         <Compile Include="Builders\Keywords\GreatBallUpgrade.cs"/>

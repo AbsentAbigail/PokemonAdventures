@@ -6,7 +6,7 @@ using PokemonMod.Builders.Interfaces;
 namespace PokemonMod.Builders.Keywords;
 
 [UsedImplicitly]
-public class Lum : IKeywordBuilder
+public class Safeguard : IKeywordBuilder
 {
     public DataFileBuilder<KeywordData, KeywordDataBuilder> Builder()
     {

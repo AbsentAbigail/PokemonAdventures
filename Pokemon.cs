@@ -168,18 +168,30 @@ public class Pokemon : WildfrostMod
         StopWatch.Start();
     }
 
-    private static readonly string[] SpriteStrings = ["NameTag", "DescriptionBox"];
-
     private static void CreateCustomCardFrames()
     { 
-        CardManagerPatches.AddCustomFrame(CardManagerPatches.AncientKey, "Friendly", CustomFrames(CardManagerPatches.AncientKey));
-        CardManagerPatches.AddCustomFrame(CardManagerPatches.LegendaryKey, "Friendly", CustomFrames(CardManagerPatches.LegendaryKey));
+        CardManagerPatches.AddCustomFrame(CardManagerPatches.AncientKey, "Friendly", CustomFrames(CardManagerPatches.AncientKey),
+        [
+            "Frame",
+            "FrameOutline",
+            "Mask",
+        ]);
+        CardManagerPatches.AddCustomFrame(CardManagerPatches.LegendaryKey, "Friendly", CustomFrames(CardManagerPatches.LegendaryKey, 
+            [
+                "Mask",
+            ]),
+            [
+                "Frame",
+                "FrameOutline",
+                "NameTag",
+                "DescriptionBox",
+            ]);
     }
 
-    private static Dictionary<string, Sprite> CustomFrames(string key)
+    private static Dictionary<string, Sprite> CustomFrames(string key, string[] staticSprites = null)
     {
         var dictionary = new Dictionary<string, Sprite>();
-        foreach (var name in SpriteStrings)
+        foreach (var name in staticSprites ?? ["NameTag", "DescriptionBox"])
         {
             dictionary[name] = Mod.GetFrameSprite($"{key} {name}");
         }

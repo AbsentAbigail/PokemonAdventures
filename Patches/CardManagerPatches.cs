@@ -40,18 +40,18 @@ internal class CardManagerPatches
     // maxLevel: If the base CardType has multiple frame types (e.g. base, chiseled, golden), this number should match the highest index among them.
     //  - Item, Clunker, Friendly: 2 (default)
     //  - Leader, Enemy, Miniboss: 0 
-    public static void AddCustomFrame(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, int maxLevel = 2)
+    public static void AddCustomFrame(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2)
     {
-        AddCustomFrame<CustomCardFrameSetter>(frameName, basePrefabName, dictionary, maxLevel);
+        AddCustomFrame<CustomCardFrameSetter>(frameName, basePrefabName, dictionary, leveledSprites, maxLevel);
     }
 
     //More general version
-    public static void AddCustomFrame<T>(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, int maxLevel = 2) where T: CustomCardFrameSetter
+    public static void AddCustomFrame<T>(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2) where T: CustomCardFrameSetter
     {
-        References.instance.StartCoroutine(AddFrameToPool<T>(frameName, basePrefabName, dictionary, maxLevel));
+        References.instance.StartCoroutine(AddFrameToPool<T>(frameName, basePrefabName, dictionary, leveledSprites, maxLevel));
     }
 
-    public static IEnumerator AddFrameToPool<T>(string frameName, string basePrefab, Dictionary<string, Sprite> dictionary, int maxLevel = 2) where T: CustomCardFrameSetter
+    public static IEnumerator AddFrameToPool<T>(string frameName, string basePrefab, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2) where T: CustomCardFrameSetter
     {
         var transform = CardManager.instance.transform;
         var friendly = Mod.GetCardType(basePrefab);
@@ -65,10 +65,11 @@ internal class CardManagerPatches
             var prefab = handle.Result.InstantiateKeepName();
             prefab.name = "(Card) " + frameName + level;
             var newSetter = prefab.AddComponent<T>();
-            
-            dictionaryClone["Frame"] = Mod.GetFrameSprite($"{frameName} Frame {level}");
-            dictionaryClone["FrameOutline"] = Mod.GetFrameSprite($"{frameName} FrameOutline {level}");
-            dictionaryClone["Mask"] = Mod.GetFrameSprite($"{frameName} Mask {level}");
+
+            foreach (var sprite in leveledSprites)
+            {
+                dictionaryClone[sprite] = Mod.GetFrameSprite($"{frameName} {sprite} {level}");
+            }
             
             newSetter.Init(dictionaryClone, frameName);
 

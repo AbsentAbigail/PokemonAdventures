@@ -24,6 +24,7 @@ public static class Battles
 
         // Fight 5
         BlackBeltFight.AddBattle();
+        BoarderFight.AddBattle();
 
         // Fight 6
         LtSurgeGym.AddBattle();

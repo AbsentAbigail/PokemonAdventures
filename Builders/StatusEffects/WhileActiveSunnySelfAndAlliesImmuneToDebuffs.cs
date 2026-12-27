@@ -17,14 +17,10 @@ public class WhileActiveSunnySelfAndAlliesImmuneToDebuffs : IStatusBuilder
             .Create<StatusEffectWhileActiveX>(Name)
             .WithStackable(false)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectGainXWhileY>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectWhileActiveX>(status =>
             {
-                status.effectToApply = Mod.GetStatus(WhileShroomedImmuneToDebuffs.Name);
+                status.effectToApply = Mod.GetStatus(WhileSunnyImmuneToDebuffs.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self | StatusEffectApplyX.ApplyToFlags.Allies;
-                status.applyConstraints =
-                [
-                    TargetConstraintHelper.WeatherActive(HarshSunlight.Name),
-                ];
             });
     }
 

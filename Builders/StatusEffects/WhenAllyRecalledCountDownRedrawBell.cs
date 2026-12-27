@@ -13,8 +13,7 @@ public class WhenAllyRecalledCountDownRedrawBell : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenCardRecalled>(Name)
-            .WithText(
-                "When an ally is recalled, count down <Redraw Bell> by <{a}>")
+            .WithText("While in hand, when an ally is recalled, count down <Redraw Bell> by <{a}>")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenCardRecalled>(status =>

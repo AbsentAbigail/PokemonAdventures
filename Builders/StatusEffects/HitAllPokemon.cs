@@ -17,7 +17,7 @@ public class HitAllPokemon : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectChangeTargetMode>(Name)
-            .WithText($"Hits all Pokemon, excluding <sprite name={Types.Rock.Keyword()}>, <sprite name={Types.Ground.Keyword()}>, and <sprite name={Types.Steel.Keyword()}>")
+            .WithText("Hits all Pokemon")
             .WithStackable(false)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectChangeTargetMode>(status =>

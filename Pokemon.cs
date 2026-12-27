@@ -8,6 +8,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.Keywords;
+using PokemonMod.Builders.StatusEffects;
 using PokemonMod.Builders.Tribes;
 using PokemonMod.EventHooks;
 using PokemonMod.Helpers;
@@ -145,10 +146,18 @@ public class Pokemon : WildfrostMod
 
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal"); //GameModeNormal is the standard game mode. 
         gameMode.classes = gameMode.classes.Append(Mod.TryGet<ClassData>(PokemonTribe.Name)).ToArray();
-
+        StopwatchLap("Added tribe in {0} milliseconds");
+        
+        var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
+        var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
+        removePassiveEffects?.excluding = removePassiveEffects.excluding
+            .AddItem(Mod.GetStatus(ErikaAndVileplumePhase2.Name))
+            .AddItem(Mod.GetStatus(MistyAndStarmiePhase2.Name))
+            .AddItem(Mod.GetStatus(SurgeAndRaichuPhase2.Name))
+            .ToArray();
+        StopwatchLap("Modified vanilla things in {0}");
+        
         _loadTime += StopWatch.Stop();
-        LogHelper.Log($"Added tribe in {StopWatch.GetMilliseconds()} milliseconds");
-
         LogHelper.Log($"Finished loading in {_loadTime} milliseconds");
     }
 
@@ -207,6 +216,14 @@ public class Pokemon : WildfrostMod
 
         UnloadEvents();
         UnloadFromClasses();
+        
+        var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
+        var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
+        removePassiveEffects?.excluding = removePassiveEffects.excluding
+            .RemoveFromArray(Mod.GetStatus(ErikaAndVileplumePhase2.Name))
+            .RemoveFromArray(Mod.GetStatus(MistyAndStarmiePhase2.Name))
+            .RemoveFromArray(Mod.GetStatus(SurgeAndRaichuPhase2.Name));
+        
         base.Unload();
 
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal");

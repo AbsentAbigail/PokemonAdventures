@@ -100,6 +100,7 @@
         <Compile Include="Battles\LassFight.cs"/>
         <Compile Include="Battles\LtSurgeGym.cs" />
         <Compile Include="Battles\MistyGym.cs"/>
+        <Compile Include="Battles\PsychicInver.cs" />
         <Compile Include="Battles\PunkCoupleFight.cs"/>
         <Compile Include="Battles\TeamRocketFight.cs" />
         <Compile Include="Battles\YoungsterFight.cs"/>
@@ -163,6 +164,8 @@
         <Compile Include="Builders\Cards\Companions\Vulpix.cs"/>
         <Compile Include="Builders\Cards\Companions\Yanma.cs"/>
         <Compile Include="Builders\Cards\Companions\Yanmega.cs"/>
+        <Compile Include="Builders\Cards\Enemies\Abra.cs" />
+        <Compile Include="Builders\Cards\Enemies\Alakazam.cs" />
         <Compile Include="Builders\Cards\Enemies\Arbok.cs"/>
         <Compile Include="Builders\Cards\Enemies\Ariados.cs"/>
         <Compile Include="Builders\Cards\Enemies\Beedrill.cs"/>
@@ -186,6 +189,7 @@
         <Compile Include="Builders\Cards\Enemies\ExeggutorAlola.cs"/>
         <Compile Include="Builders\Cards\Enemies\Fearow.cs"/>
         <Compile Include="Builders\Cards\Enemies\Geodude.cs"/>
+        <Compile Include="Builders\Cards\Enemies\Girafarig.cs" />
         <Compile Include="Builders\Cards\Enemies\Gligar.cs"/>
         <Compile Include="Builders\Cards\Enemies\Gliscor.cs"/>
         <Compile Include="Builders\Cards\Enemies\Gloom.cs"/>
@@ -201,6 +205,7 @@
         <Compile Include="Builders\Cards\Enemies\Igglybuff.cs"/>
         <Compile Include="Builders\Cards\Enemies\JessieAndJames.cs" />
         <Compile Include="Builders\Cards\Enemies\Jigglypuff.cs"/>
+        <Compile Include="Builders\Cards\Enemies\Kadabra.cs" />
         <Compile Include="Builders\Cards\Enemies\Kakuna.cs"/>
         <Compile Include="Builders\Cards\Enemies\Kangaskhan.cs"/>
         <Compile Include="Builders\Cards\Enemies\Kingdra.cs"/>
@@ -255,6 +260,7 @@
         <Compile Include="Builders\Cards\Enemies\TrainerBoarder.cs" />
         <Compile Include="Builders\Cards\Enemies\TrainerBugCatcher.cs"/>
         <Compile Include="Builders\Cards\Enemies\TrainerCamper.cs"/>
+        <Compile Include="Builders\Cards\Enemies\TrainerInver.cs" />
         <Compile Include="Builders\Cards\Enemies\TrainerLass.cs"/>
         <Compile Include="Builders\Cards\Enemies\TrainerPunkCouple.cs"/>
         <Compile Include="Builders\Cards\Enemies\TrainerYoungster.cs"/>
@@ -272,6 +278,8 @@
         <Compile Include="Builders\Cards\Enemies\Staryu.cs"/>
         <Compile Include="Builders\Cards\Enemies\Tyranitar.cs"/>
         <Compile Include="Builders\Cards\Enemies\Ursaring.cs" />
+        <Compile Include="Builders\Cards\Enemies\Venomoth.cs" />
+        <Compile Include="Builders\Cards\Enemies\Venonat.cs" />
         <Compile Include="Builders\Cards\Enemies\Victreebel.cs"/>
         <Compile Include="Builders\Cards\Enemies\Vileplume.cs"/>
         <Compile Include="Builders\Cards\Enemies\Weedle.cs"/>
@@ -602,6 +610,7 @@
         <Compile Include="Builders\StatusEffects\OngoingApplyInk.cs" />
         <Compile Include="Builders\StatusEffects\OngoingApplyShroom.cs" />
         <Compile Include="Builders\StatusEffects\OngoingDropBling.cs" />
+        <Compile Include="Builders\StatusEffects\OngoingInvertTypes.cs" />
         <Compile Include="Builders\StatusEffects\OnHitDealDamageEqualToTargetParalysis.cs" />
         <Compile Include="Builders\StatusEffects\OnHitDealDamageToShroomedTarget.cs"/>
         <Compile Include="Builders\StatusEffects\OnHitRestoreEqualHealth.cs"/>
@@ -650,6 +659,8 @@
         <Compile Include="Builders\StatusEffects\WhenBlingIncreasesCountDownAllies.cs" />
         <Compile Include="Builders\StatusEffects\WhenCardDestroyedApplyParalysisToPokemon.cs" />
         <Compile Include="Builders\StatusEffects\WhenCardDestroyedIncreaseAttackBy1AndHealthBy3.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDebuffedApplyDebuffsToAttackerAndCleanseSelf.cs" />
+        <Compile Include="Builders\StatusEffects\WhenDebuffedGainAttack.cs" />
         <Compile Include="Builders\StatusEffects\WhenDestroyedDealDamageToAttacker.cs" />
         <Compile Include="Builders\StatusEffects\WhenEnemyIsSnowedCastSnow.cs" />
         <Compile Include="Builders\StatusEffects\WhenHitApplyParalysisToAttacker.cs" />
@@ -733,6 +744,7 @@
         <Compile Include="Builders\StatusEffects\WhileActiveAlliesAndEnemiesImmuneToShellSpice.cs" />
         <Compile Include="Builders\StatusEffects\WhileActiveEveryoneRetainsParalysis.cs" />
         <Compile Include="Builders\StatusEffects\WhileActiveIceAlliesTakeLessDamage.cs"/>
+        <Compile Include="Builders\StatusEffects\WhileActiveInvertTypes.cs" />
         <Compile Include="Builders\StatusEffects\WhileActivePoisonAlliesApplyInk.cs" />
         <Compile Include="Builders\StatusEffects\WhileActivePoisonAlliesApplyShroom.cs" />
         <Compile Include="Builders\StatusEffects\WhileActivePunchHaveEqualDamage.cs" />
@@ -966,8 +978,10 @@
         <Compile Include="StatusEffectImplementations\StatusEffectDoNothing.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenCardRecalled.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyAddEffect.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectMagicBounce.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectMetronome.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectOngoingBlingDrop.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectOngoingReverseTypes.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectRecycleConsumeCards.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectOngoingAttackEffect.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectPoisonHeal.cs" />

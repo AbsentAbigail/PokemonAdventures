@@ -11,7 +11,7 @@ internal class StatusEffectApplyXWhenDebuffed : StatusEffectApplyX
 
     public override bool RunPostApplyStatusEvent(StatusEffectApply apply)
     {
-        return apply.target == target && apply.effectData.IsNegativeStatusEffect();
+        return apply.applier != target && apply.target == target && apply.effectData.IsNegativeStatusEffect();
     }
 
     private IEnumerator Check(StatusEffectApply apply)

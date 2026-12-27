@@ -43,6 +43,11 @@ public class StatusEffectGainXWhileY : StatusEffectApplyX
 
     private IEnumerator Apply()
     {
+        if (!Battle.instance)
+        {
+            yield break;
+        }
+        
         var amount = GetAmount();
 
         if (_currentBonus == amount)

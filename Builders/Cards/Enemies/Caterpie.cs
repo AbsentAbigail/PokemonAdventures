@@ -27,7 +27,7 @@ public class Caterpie : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Bug.Name),
-                    Mod.SStack(OnCardPlayedConsumeBerriesInHand.Name),
+                    Mod.SStack(OnCardPlayedNomBerriesInHand.Name),
                 ];
             });
     }

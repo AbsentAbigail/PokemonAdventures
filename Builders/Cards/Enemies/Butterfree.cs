@@ -26,7 +26,7 @@ public class Butterfree : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Bug.Name),
-                    Mod.SStack(OnCardPlayedConsumeBerriesInHand.Name, 2),
+                    Mod.SStack(OnCardPlayedNomBerriesInHand.Name, 2),
                     Mod.SStack(WhenBerryConsumedGainAttack.Name),
                 ];
             });

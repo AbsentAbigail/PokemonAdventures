@@ -27,7 +27,7 @@ public class Metapod : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Bug.Name),
-                    Mod.SStack(OnCardPlayedConsumeBerriesInHand.Name, 2),
+                    Mod.SStack(OnCardPlayedNomBerriesInHand.Name, 2),
                     Mod.SStack(WhenBerryConsumedGainShell.Name),
                 ];
             });

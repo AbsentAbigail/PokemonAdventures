@@ -2,23 +2,24 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
+using PokemonMod.Builders.Keywords;
 using Berry = PokemonMod.Builders.Keywords.Berry;
 
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class WhenHealthLostConsumeRightmostBerriesInHand : IStatusBuilder
+public class WhenHealthLostNomRightmostBerriesInHand : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXWhenHealthLost>(Name)
-            .WithText("When <keyword=health> lost, consume the <{a}> rightmost <Berries> in hand")
+            .WithText($"When <keyword=health> lost, {Mod.KeywordTag(Nom.Name)} the <{{a}}> rightmost <Berries> in hand")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenHealthLost>(status =>
             {
-                status.effectToApply = Mod.GetStatus(InstantConsumeRightmostBerries.Name);
+                status.effectToApply = Mod.GetStatus(InstantNomBerriesInHand.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
                 status.hiddenKeywords =
                 [

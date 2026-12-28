@@ -28,7 +28,7 @@ public class Weepinbell : ICardBuilder
                 [
                     Mod.SStack(Types.Grass.Name),
                     Mod.SStack(Types.Poison.Name),
-                    Mod.SStack(WhenHealthLostConsumeRightmostBerriesInHand.Name),
+                    Mod.SStack(WhenHealthLostNomRightmostBerriesInHand.Name),
                     Mod.SStack(WhenBerryConsumedSunnyCountDownCounter.Name, 2),
                 ];
             });

@@ -19,7 +19,7 @@ public class WhenHealthLostConsumeBerriesInHand : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenHealthLost>(status =>
             {
-                status.effectToApply = Mod.GetStatus(InstantConsume.Name);
+                status.effectToApply = Mod.GetStatus(InstantNom.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Hand;
                 status.applyConstraints =
                 [

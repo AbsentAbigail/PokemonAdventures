@@ -2,27 +2,28 @@
 using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
-using PokemonMod.Builders.Keywords;
+using PokemonMod.Builders.Traits;
+using PokemonMod.Helpers;
+using PokemonMod.StatusEffectImplementations;
 
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class OnCardPlayedConsumeBerriesInHand : IStatusBuilder
+public class InstantNomBerriesInHand : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
-            .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText("Consume the <{a}> rightmost <Berries> in hand")
+            .Create<StatusEffectApplyXInstantToCardsInHand>(Name)
             .WithStackable(true)
-            .WithCanBeBoosted(true)
-            .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>
+            .WithCanBeBoosted(false)
+            .SubscribeToAfterAllBuildEvent<StatusEffectApplyXInstantToCardsInHand>(status =>
             {
-                status.effectToApply = Mod.GetStatus(InstantConsumeBerriesInHand.Name);
+                status.effectToApply = Mod.GetStatus(InstantNom.Name);
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
-                status.hiddenKeywords =
+                status.applyConstraints =
                 [
-                    Mod.GetKeyword(Berry.Name),
+                    TargetConstraintHelper.HasTrait(Berry.Name),
                 ];
             });
     }

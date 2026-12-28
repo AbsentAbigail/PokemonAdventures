@@ -1,6 +1,7 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Cards.FieldEffects;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -26,6 +27,7 @@ public static class ErikaGym
             .ConstructWaves(3, 1, "BSK", "BSW")
             .StartWavePoolData(2, "Wave 3: Oddish")
             .ConstructWaves(3, 2, "OOX")
-            .GiveMiniBossesCharms([ErikaAndVileplume.Name], "CardUpgradeCloudberry", "CardUpgradeShroomReduceHealth", "CardUpgradeBarrage");
+            .GiveMiniBossesCharms([ErikaAndVileplume.Name], "CardUpgradeCloudberry", "CardUpgradeShroomReduceHealth", "CardUpgradeBarrage")
+            .WithLickitung();
     }
 }

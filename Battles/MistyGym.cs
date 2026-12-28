@@ -1,6 +1,7 @@
 ﻿using BattleEditor;
 using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Cards.FieldEffects;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -26,6 +27,7 @@ public static class MistyGym
             .ConstructWaves(3, 1, "HRR", "HRW")
             .StartWavePoolData(2, "Wave 3: Staryu")
             .ConstructWaves(3, 2, "YYH")
-            .GiveMiniBossesCharms([MistyAndStarmie.Name], "CardUpgradeAttackIncreaseCounter", "CardUpgradeFrosthand", "CardUpgradeAttackAndHealth");
+            .GiveMiniBossesCharms([MistyAndStarmie.Name], "CardUpgradeAttackIncreaseCounter", "CardUpgradeFrosthand", "CardUpgradeAttackAndHealth")
+            .WithLickitung();
     }
 }

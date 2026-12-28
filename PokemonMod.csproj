@@ -214,6 +214,7 @@
         <Compile Include="Builders\Cards\Enemies\Larvitar.cs"/>
         <Compile Include="Builders\Cards\Enemies\Ledian.cs"/>
         <Compile Include="Builders\Cards\Enemies\Ledyba.cs"/>
+        <Compile Include="Builders\Cards\Enemies\Lickitung.cs" />
         <Compile Include="Builders\Cards\Enemies\LtSurgeAndRaichu.cs" />
         <Compile Include="Builders\Cards\Enemies\LtSurgeAndRaichu2.cs" />
         <Compile Include="Builders\Cards\Enemies\Mamoswine.cs" />
@@ -303,6 +304,7 @@
         <Compile Include="Builders\Cards\Items\HeatRock.cs" />
         <Compile Include="Builders\Cards\Items\IcyRock.cs" />
         <Compile Include="Builders\Cards\Items\Nugget.cs" />
+        <Compile Include="Builders\Cards\Items\PokemonMerch.cs" />
         <Compile Include="Builders\Cards\Items\SmoothRock.cs" />
         <Compile Include="Builders\Cards\Items\UltraBall.cs"/>
         <Compile Include="Builders\Cards\Items\HyperPotion.cs"/>
@@ -392,6 +394,7 @@
         <Compile Include="Builders\Cards\Leaders\Wes.cs"/>
         <Compile Include="Builders\Cards\Leaders\Yellow.cs"/>
         <Compile Include="Builders\Cards\Legendaries\Celebi.cs"/>
+        <Compile Include="Builders\Cards\Legendaries\Mew.cs" />
         <Compile Include="Builders\Icons\BadlyShroomed.cs"/>
         <Compile Include="Builders\Icons\Burn.cs"/>
         <Compile Include="Builders\Icons\Constricted.cs"/>
@@ -424,6 +427,7 @@
         <Compile Include="Builders\Keywords\Incinerate.cs"/>
         <Compile Include="Builders\Keywords\Intensity.cs"/>
         <Compile Include="Builders\Keywords\LeechSeed.cs"/>
+        <Compile Include="Builders\Keywords\Nom.cs" />
         <Compile Include="Builders\Keywords\Safeguard.cs" />
         <Compile Include="Builders\Keywords\ParalysisResist.cs"/>
         <Compile Include="Builders\Keywords\Pokeball.cs"/>
@@ -512,9 +516,8 @@
         <Compile Include="Builders\StatusEffects\InstantCastSnowfall.cs" />
         <Compile Include="Builders\StatusEffects\InstantChargeRedrawBell.cs" />
         <Compile Include="Builders\StatusEffects\InstantCleanseApplier.cs"/>
-        <Compile Include="Builders\StatusEffects\InstantConsume.cs"/>
-        <Compile Include="Builders\StatusEffects\InstantConsumeBerriesInHand.cs"/>
-        <Compile Include="Builders\StatusEffects\InstantConsumeRightmostBerries.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantNom.cs" />
+        <Compile Include="Builders\StatusEffects\InstantNomBerriesInHand.cs" />
         <Compile Include="Builders\StatusEffects\InstantCountDown.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCountDownWaveBell.cs"/>
         <Compile Include="Builders\StatusEffects\InstantCountUpNegativeStatuses.cs"/>
@@ -537,6 +540,7 @@
         <Compile Include="Builders\StatusEffects\InstantMultipleParalysisToEnemiesAndIncreaseOwnEffects.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysis.cs"/>
         <Compile Include="Builders\StatusEffects\InstantMultipleShroomParalysisSleep.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantNomCardsInHand.cs" />
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseAttack.cs"/>
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreaseEffects.cs" />
         <Compile Include="Builders\StatusEffects\InstantPermanentlyIncreasePokemonEffects.cs" />
@@ -575,7 +579,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToRandomNonIceAllyAndEnemy.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySpiceToFire.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedCleanseElectricAllies.cs"/>
-        <Compile Include="Builders\StatusEffects\OnCardPlayedConsumeBerriesInHand.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedNomBerriesInHand.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedCountDownElectricAndSteelPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedCountDownGrassAndBugPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedCountDownWavebell.cs"/>
@@ -592,6 +596,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedKillClunkers.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedLoseHealth.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedNomCardInHand.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedRedraw.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedReduceCounter.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedRestoreConsumedCard.cs"/>
@@ -643,6 +648,7 @@
         <Compile Include="Builders\StatusEffects\TemporaryExplode.cs" />
         <Compile Include="Builders\StatusEffects\TriggerAgainstWhenDemonizeApplied.cs"/>
         <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffects.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffectsWithText.cs" />
         <Compile Include="Builders\StatusEffects\WhenAllyHitGainEqualSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyIsKilledDoubleAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyRecalledCountDownRedrawBell.cs" />
@@ -699,7 +705,7 @@
         <Compile Include="Builders\StatusEffects\WhenEnemyEntersBattleDealDamage.cs"/>
         <Compile Include="Builders\StatusEffects\WhenEnemyIsBomdDealDamage.cs"/>
         <Compile Include="Builders\StatusEffects\WhenEnemyIsSleepedRestoreHealth.cs"/>
-        <Compile Include="Builders\StatusEffects\WhenHealthLostConsumeRightmostBerriesInHand.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenHealthLostNomRightmostBerriesInHand.cs" />
         <Compile Include="Builders\StatusEffects\WhenHealthLostGainEqualAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhenHitApplyBurnToAttacker.cs"/>
         <Compile Include="Builders\StatusEffects\WhenHitApplyConstrictToAttacker.cs"/>
@@ -837,15 +843,19 @@
         <Compile Include="Builders\Tribes\PokemonTribe.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeAssurance.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeBugBite.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeBurnUp.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeDestinyBond.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeDizzyPunch.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeDoubleEdge.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeDoubleShock.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeFairyWind.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeForestCurse.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeGrowl.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeHarden.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeLeer.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeLick.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeLinkCable.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeMagicPowder.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeMegaDrain.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeMemento.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeMountainGale.cs" />
@@ -858,8 +868,10 @@
         <Compile Include="Builders\Upgrades\CardUpgradeShellSmash.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeSing.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeSludge.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeSoak.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeStunSpore.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeSupersonic.cs"/>
+        <Compile Include="Builders\Upgrades\CardUpgradeTrickOrTreat.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeWaterfall.cs" />
         <Compile Include="Builders\Upgrades\CardUpgradeWillOWisp.cs"/>
         <Compile Include="Builders\Upgrades\CardUpgradeWonderTrade.cs"/>
@@ -902,6 +914,7 @@
         <Compile Include="Patches\StatusEffectShroomPatches.cs" />
         <Compile Include="Pokemon.cs" />
         <Compile Include="Properties\AssemblyInfo.cs" />
+        <Compile Include="Scriptables\CardScripts\CardScriptRemoveType.cs" />
         <Compile Include="Scriptables\CardScripts\LinkCableScript.cs" />
         <Compile Include="Scriptables\CardScripts\WonderTradeScript.cs" />
         <Compile Include="Scriptables\ScriptableAmounts\ScriptableCardsWithTraitInHand.cs" />
@@ -965,7 +978,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXOnHitScriptableTarget.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectCastWeather.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectConstricted.cs" />
-        <Compile Include="StatusEffectImplementations\StatusEffectInstantConsume.cs" />
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantNom.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXInstantToCardsInHand.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantCountUpWaveBell.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantDealDamage.cs" />

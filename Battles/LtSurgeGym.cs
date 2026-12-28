@@ -3,6 +3,7 @@ using PokemonMod.Builders.Cards.Clunkers;
 using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Cards.FieldEffects;
 using PokemonMod.Builders.Upgrades;
+using PokemonMod.Helpers;
 
 namespace PokemonMod.Battles;
 
@@ -29,6 +30,7 @@ public static class LtSurgeGym
             .ConstructWaves(3, 1, "ECUR", "ETLR")
             .StartWavePoolData(2, "Wave 3: Lanturn PowerPlant")
             .ConstructWaves(3, 2, "LLP", "LUP")
-            .GiveMiniBossesCharms([LtSurgeAndRaichu.Name], "CardUpgradeAttackRemoveEffects", "CardUpgradeBoost", CardUpgradeAssurance.Name);
+            .GiveMiniBossesCharms([LtSurgeAndRaichu.Name], "CardUpgradeAttackRemoveEffects", "CardUpgradeBoost", CardUpgradeAssurance.Name)
+            .WithLickitung();
     }
 }

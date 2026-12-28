@@ -9,20 +9,19 @@ using PokemonMod.StatusEffectImplementations;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class InstantConsumeRightmostBerries : IStatusBuilder
+public class InstantNomCardsInHand : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
-            .Create<StatusEffectInstantConsumeRightmost>(Name)
+            .Create<StatusEffectApplyXInstantToCardsInHand>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectInstantConsumeRightmost>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectApplyXInstantToCardsInHand>(status =>
             {
-                status.constraints =
-                [
-                    TargetConstraintHelper.HasTrait(Berry.Name),
-                ];
+                status.effectToApply = Mod.GetStatus(InstantNom.Name);
+                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
+                status.applyConstraints = [];
             });
     }
 

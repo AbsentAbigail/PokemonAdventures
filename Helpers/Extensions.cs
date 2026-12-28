@@ -2,6 +2,7 @@
 using System.Linq;
 using BattleEditor;
 using Deadpan.Enums.Engine.Components.Modding;
+using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Traits;
 using PokemonMod.Builders.Tribes;
 using PokemonMod.GameSystems;
@@ -143,6 +144,11 @@ public static class Extensions
             ];
 
             return battleEditor;
+        }
+
+        public BattleDataEditor WithLickitung()
+        {
+            return battleEditor.GiveGobblers(pool: [Mod.GetCard(Lickitung.Name)]);
         }
     }
 

@@ -29,9 +29,15 @@ public class CustomCardFrameSetter : MonoBehaviour
         //There might be a spriterenderer or ImageSprite you want to use (unlikely). Then this for loop needs to be changed.
         foreach(var image in GetComponentsInChildren<Image>(true))
         {
-            if (sprites.ContainsKey(image.name))
+            if (!sprites.ContainsKey(image.name))
             {
-                image.sprite = GetSprite(image.name, num);
+                continue;
+            }
+            
+            image.sprite = GetSprite(image.name, num);
+            if (image.name == "FrameOutline")
+            {
+                image.color = Color.white;
             }
         }
     }

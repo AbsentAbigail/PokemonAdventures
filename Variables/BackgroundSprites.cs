@@ -27,4 +27,5 @@ public static class BackgroundSprites
     public const string Lorelei = "Lorelei";
     public const string Tablecloth = "Tablecloth";
     public const string IlexForest = "IlexForest";
+    public const string BubbleSky = "BubbleSky";
 }

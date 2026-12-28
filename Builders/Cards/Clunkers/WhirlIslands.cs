@@ -19,7 +19,7 @@ public class WhirlIslands : ICardBuilder
             .SetStats(null, null, 0)
             .SetSprites(
                 Mod.GetSprite("WhirlIslands"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Ocean))
+                Mod.GetBackgroundSprite(BackgroundSprites.Rain))
             .WithValue(50)
             .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>

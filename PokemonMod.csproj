@@ -225,6 +225,8 @@
         <Compile Include="Builders\Cards\Enemies\Mismagius.cs"/>
         <Compile Include="Builders\Cards\Enemies\MistyAndStarmie.cs"/>
         <Compile Include="Builders\Cards\Enemies\MistyAndStarmie2.cs"/>
+        <Compile Include="Builders\Cards\Enemies\MrMimeGalar.cs" />
+        <Compile Include="Builders\Cards\Enemies\MrRime.cs" />
         <Compile Include="Builders\Cards\Enemies\Murkrow.cs"/>
         <Compile Include="Builders\Cards\Enemies\Natu.cs"/>
         <Compile Include="Builders\Cards\Enemies\Nidoking.cs"/>
@@ -602,6 +604,8 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedRestoreConsumedCard.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedRainyIncreaseOwnEffects.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedSandyIncreaseOwnEffects.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyApplyBlockToAlliesInRow.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyApplyBlockToAllyInFront.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyGainAttack.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyGainHealth.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreaseOwnEffects.cs"/>

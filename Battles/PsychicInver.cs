@@ -31,11 +31,12 @@ public static class PsychicInver
                 ('b', Beedrill.Name),
                 ('f', Butterfree.Name),
                 ('S', Starmie.Name),
+                ('m', MrMimeGalar.Name),
                 ('B', TrainerInver.Name)
             ).StartWavePoolData(0, "Wave 1: Inver")
             .ConstructWaves(3, 0, "NKKMBR")
             .StartWavePoolData(1, "Wave 2: Support 1")
-            .ConstructWaves(3, 1, "VUGM", "XHUG", "GrVM", "WDUK")
+            .ConstructWaves(3, 1, "VUGM", "XHUG", "GrVM", "WDmK")
             .StartWavePoolData(2, "Wave 3: Support 2")
             .ConstructWaves(3, 2, "KMGV", "KwbG", "VfMS")
             .GiveMiniBossesCharms([TrainerInver.Name], "CardUpgradeAcorn", "CardUpgradeHeart", "CardUpgradeSpiky")

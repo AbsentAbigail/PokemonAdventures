@@ -15,7 +15,7 @@ public class Rainy : IKeywordBuilder
             .WithTitle("Rainy")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
-            .WithDescription("Effect only activates if Rain is on the board")
+            .WithDescription("Effect only activates if <Rain> is on the board")
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);
     }

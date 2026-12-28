@@ -15,7 +15,7 @@ public class Sandy : IKeywordBuilder
             .WithTitle("Sandy")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
-            .WithDescription("Effect only activates if Sandstorm is on the board")
+            .WithDescription("Effect only activates if <Sandstorm> is on the board")
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);
     }

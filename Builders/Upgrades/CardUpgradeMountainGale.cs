@@ -22,7 +22,8 @@ public class CardUpgradeMountainGale : IUpgradeBuilder
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {
-                charm.effects = [
+                charm.effects =
+                [
                     Mod.SStack(WhileActiveSnowfallAppliesMoreSnow.Name),
                 ];
                 charm.targetConstraints =

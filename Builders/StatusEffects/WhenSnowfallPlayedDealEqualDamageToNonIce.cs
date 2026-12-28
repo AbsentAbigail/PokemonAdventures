@@ -40,7 +40,7 @@ public class WhenSnowfallPlayedDealEqualDamageToNonIce : IStatusBuilder
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.IsPokemon(),
-                    TargetConstraintHelper.IsOfTypes([Types.Ice.Name], not: true),
+                    TargetConstraintHelper.IsOfTypes([Types.Ice.Name], true),
                 ];
                 status.onlyAllied = false;
             });

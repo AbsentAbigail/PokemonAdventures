@@ -20,7 +20,7 @@ internal class StatusEffectApplyXWhenBlingIncreases : StatusEffectApplyX
         {
             return;
         }
-         
+
         ActionQueue.Add(new ActionSequence(Run(GetTargets(), amount)));
     }
 }

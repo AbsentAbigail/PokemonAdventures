@@ -23,16 +23,16 @@ public class WhenHitByElectricOrWaterGainHealthInstead : IStatusBuilder
                 status.effectToApply = Mod.GetStatus("Increase Max Health");
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
                 status.applyEqualAmount = true;
-                
+
                 status.attackerConstraint =
                 [
                     TargetConstraintHelper.IsOfTypes([
-                            Types.Water.Name,
-                            Types.Electric.Name,
-                        ]),
+                        Types.Water.Name,
+                        Types.Electric.Name,
+                    ]),
                 ];
             });
     }
-    
+
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 }

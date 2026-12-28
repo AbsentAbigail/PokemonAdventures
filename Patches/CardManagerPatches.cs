@@ -26,7 +26,7 @@ internal class CardManagerPatches
             frame = framedCards.Key;
             return true;
         }
-        
+
         frame = null;
         return false;
     }
@@ -46,19 +46,21 @@ internal class CardManagerPatches
     }
 
     //More general version
-    public static void AddCustomFrame<T>(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2) where T: CustomCardFrameSetter
+    public static void AddCustomFrame<T>(string frameName, string basePrefabName, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2)
+        where T : CustomCardFrameSetter
     {
         References.instance.StartCoroutine(AddFrameToPool<T>(frameName, basePrefabName, dictionary, leveledSprites, maxLevel));
     }
 
-    public static IEnumerator AddFrameToPool<T>(string frameName, string basePrefab, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2) where T: CustomCardFrameSetter
+    public static IEnumerator AddFrameToPool<T>(string frameName, string basePrefab, Dictionary<string, Sprite> dictionary, string[] leveledSprites, int maxLevel = 2)
+        where T : CustomCardFrameSetter
     {
         var transform = CardManager.instance.transform;
         var friendly = Mod.GetCardType(basePrefab);
         var handle = Addressables.LoadAssetAsync<GameObject>(friendly.prefabRef);
-        
+
         yield return new WaitUntil(() => handle.IsDone);
-        
+
         for (var level = 0; level <= maxLevel; level++)
         {
             var dictionaryClone = new Dictionary<string, Sprite>(dictionary);
@@ -70,19 +72,20 @@ internal class CardManagerPatches
             {
                 dictionaryClone[sprite] = Mod.GetFrameSprite($"{frameName} {sprite} {level}");
             }
-            
+
             newSetter.Init(dictionaryClone, frameName);
 
 
             Object.DontDestroyOnLoad(prefab);
             var pool = new ObjectPool<Card>(
-                createFunc: () => {
+                () =>
+                {
                     var gameObject = Object.Instantiate(prefab, CardManager.startPos, Quaternion.identity, transform);
                     gameObject.GetComponent<T>().Init(dictionaryClone, frameName);
                     gameObject.GetComponent<T>().CreateCallback();
                     return gameObject.GetComponent<Card>();
                 },
-                actionOnGet: card =>
+                card =>
                 {
                     card.OnGetFromPool();
                     card.entity.OnGetFromPool();
@@ -90,33 +93,32 @@ internal class CardManagerPatches
                     card.transform.localRotation = Quaternion.identity;
                     card.transform.localScale = Vector3.one;
                     card.GetComponent<T>().GetCallback();
-                    card.gameObject.SetActive(value: true);
+                    card.gameObject.SetActive(true);
                 },
-                actionOnRelease: card =>
+                card =>
                 {
                     card.transform.SetParent(transform);
                     card.OnReturnToPool();
                     card.entity.OnReturnToPool();
                     Events.InvokeCardPooled(card);
-                    card.gameObject.SetActive(value: false);
+                    card.gameObject.SetActive(false);
                     card.GetComponent<T>().PoolCallback();
                 },
-                actionOnDestroy: card =>
+                card =>
                 {
                     card.GetComponent<T>().DestroyCallback();
                     Object.Destroy(card.gameObject);
                 },
-                collectionCheck: false, 10, 20);
-                CardManager.cardPools[frameName + level] = pool;
-                
-                prefab.SetActive(false);
-            }
+                false, 10, 20);
+            CardManager.cardPools[frameName + level] = pool;
+
+            prefab.SetActive(false);
+        }
 
         LogHelper.Log($"Custom Card Frame: {frameName}");
     }
 
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(CardManager), nameof(CardManager.Get))]
+    [HarmonyPrefix, HarmonyPatch(typeof(CardManager), nameof(CardManager.Get))]
     private static bool PatchGet(CardData data, CardController controller, Character owner, bool inPlay, bool isPlayerCard, ref Card __result)
     {
         var num = isPlayerCard ? CardFramesSystem.GetFrameLevel(data.name) : 0;
@@ -129,7 +131,7 @@ internal class CardManagerPatches
         {
             return true;
         }
-        
+
         var card = CardManager.cardPools[$"{frame}{num}"].Get();
         card.frameLevel = num;
         card.entity.data = data;
@@ -142,8 +144,7 @@ internal class CardManagerPatches
         return false;
     }
 
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(CardManager), nameof(CardManager.ReturnToPool), typeof(Entity), typeof(Card))]
+    [HarmonyPrefix, HarmonyPatch(typeof(CardManager), nameof(CardManager.ReturnToPool), typeof(Entity), typeof(Card))]
     private static bool PatchReturnToPool(Entity entity, Card card, ref bool __result)
     {
         if (GameManager.End || entity.inCardPool)

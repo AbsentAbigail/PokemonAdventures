@@ -22,7 +22,8 @@ public class CardUpgradeWaterfall : IUpgradeBuilder
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {
-                charm.effects = [
+                charm.effects =
+                [
                     Mod.SStack(WhileRainyBarrage.Name),
                 ];
                 charm.targetConstraints =

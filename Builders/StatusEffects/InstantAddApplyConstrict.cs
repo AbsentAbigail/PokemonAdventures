@@ -18,8 +18,8 @@ public class InstantAddApplyConstrict : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantAddAttackEffect>(status =>
             {
-                status.effectToApply = Mod.GetStatus(Constricted.Name); 
-                status.targetConstraints = 
+                status.effectToApply = Mod.GetStatus(Constricted.Name);
+                status.targetConstraints =
                 [
                     TargetConstraintHelper.General<TargetConstraintDoesAttack>(),
                 ];

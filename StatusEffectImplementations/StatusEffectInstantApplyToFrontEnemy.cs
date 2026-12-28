@@ -11,7 +11,7 @@ public class StatusEffectInstantApplyToFrontEnemy : StatusEffectInstantApplyEffe
         {
             yield return Apply(applyTo);
         }
-        
+
         yield return Remove();
     }
 
@@ -31,7 +31,7 @@ public class StatusEffectInstantApplyToFrontEnemy : StatusEffectInstantApplyEffe
                 i++;
             }
         }
-        
+
         return null;
     }
 

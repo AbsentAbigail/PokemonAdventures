@@ -332,9 +332,7 @@ public static class Types
     };
     public static readonly Type Typeless = new(TypelessId)
     {
-        WeakTypes = [],
-        ResistingTypes = [],
-        ImmuneTypes = [],
+        WeakTypes = [], ResistingTypes = [], ImmuneTypes = [],
     };
 
 

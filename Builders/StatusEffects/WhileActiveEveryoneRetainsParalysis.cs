@@ -18,7 +18,7 @@ public class WhileActiveEveryoneRetainsParalysis : IStatusBuilder
             .SubscribeToAfterAllBuildEvent<StatusEffectWhileActiveX>(status =>
             {
                 status.effectToApply = Mod.GetStatus(RetainParalysis.Name);
-                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self 
+                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self
                                       | StatusEffectApplyX.ApplyToFlags.Allies | StatusEffectApplyX.ApplyToFlags.Enemies;
             });
     }

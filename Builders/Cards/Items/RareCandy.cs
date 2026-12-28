@@ -33,7 +33,7 @@ public class RareCandy : ICardBuilder
                 [
                     Mod.TStack("Consume"),
                 ];
-                
+
                 // Cards that can be canceled cannot have charms
                 card.charmSlots = 0;
             });

@@ -19,7 +19,7 @@ public class WhenParalysedCountDown : IStatusBuilder
             {
                 status.effectToApply = Mod.GetStatus("Reduce Counter");
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
-                
+
                 status.whenAppliedTypes = [Mod.GetStatus(Paralysis.Name).type];
             });
     }

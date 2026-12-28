@@ -24,7 +24,7 @@ public class StatusEffectInstantChargeBell : StatusEffectInstant
 
         var localisedString = LocalizationHelper.GetCollection("UI Text", SystemLanguage.English).GetString(fully ? "ChargeBellFully" : "ChargeBell");
         FindObjectOfType<BattleLogSystem>()?.Log(localisedString, BattleLogType.Buff, BattleLogSystem.GetBattleEntity(applier), GetAmount());
-        
+
         yield return Remove();
     }
 }

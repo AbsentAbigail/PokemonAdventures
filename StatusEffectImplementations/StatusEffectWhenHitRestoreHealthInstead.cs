@@ -7,7 +7,7 @@ namespace PokemonMod.StatusEffectImplementations;
 internal class StatusEffectWhenHitRestoreHealthInstead : StatusEffectApplyX
 {
     public TargetConstraint[] attackerConstraint;
-    
+
     public override void Init()
     {
         OnHit += Check;
@@ -37,7 +37,7 @@ internal class StatusEffectWhenHitRestoreHealthInstead : StatusEffectApplyX
             hit.damage = -hit.damage;
             yield break;
         }
-        
+
         yield return Run(GetTargets(hit), hit.damage);
         hit.damage = 0;
     }

@@ -38,7 +38,7 @@ public class TrainerInver : ICardBuilder
                 Mod.PrefixGuid(CardUpgradeTrickOrTreat.Name),
                 Mod.PrefixGuid(CardUpgradeSoak.Name),
                 Mod.PrefixGuid(CardUpgradeMagicPowder.Name),
-                
+
                 Mod.PrefixGuid(CardUpgradeBurnUp.Name),
                 Mod.PrefixGuid(CardUpgradeDoubleShock.Name),
             ]);

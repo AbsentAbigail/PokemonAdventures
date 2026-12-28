@@ -21,6 +21,6 @@ public class InstantApplyDropBling : IStatusBuilder
                 status.effectToApply = Mod.GetStatus(OngoingDropBling.Name);
             });
     }
-    
+
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 }

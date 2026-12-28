@@ -5,7 +5,7 @@ namespace PokemonMod.StatusEffectImplementations;
 public class StatusEffectInstantAddAttackEffect : StatusEffectInstant
 {
     public StatusEffectData effectToApply;
-    
+
     public override IEnumerator Process()
     {
         AddAttackEffect(GetAmount());
@@ -13,13 +13,15 @@ public class StatusEffectInstantAddAttackEffect : StatusEffectInstant
         target.PromptUpdate();
         yield return Remove();
     }
-    
+
     private void AddAttackEffect(int amount)
     {
         target.attackEffects = CardData.StatusEffectStacks.Stack(
             target.attackEffects,
-            [new CardData.StatusEffectStacks(
-                effectToApply,
-                amount)]).ToList();
+            [
+                new CardData.StatusEffectStacks(
+                    effectToApply,
+                    amount),
+            ]).ToList();
     }
 }

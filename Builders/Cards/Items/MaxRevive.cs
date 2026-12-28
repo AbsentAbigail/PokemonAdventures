@@ -31,7 +31,7 @@ public class MaxRevive : ICardBuilder
                 [
                     Mod.TStack("Consume"),
                 ];
-                
+
                 // Cards that can be canceled cannot have charms
                 card.charmSlots = 0;
             });

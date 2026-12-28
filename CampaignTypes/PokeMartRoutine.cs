@@ -30,7 +30,7 @@ public class PokeMartRoutine : EventRoutine
     public bool promptEnd;
     public bool promptUpgradePokeball;
     public bool promptUpgradePotion;
-    
+
     private Upgrade _nextPokeball;
     private Upgrade _nextPotion;
 
@@ -155,11 +155,11 @@ public class PokeMartRoutine : EventRoutine
     public override IEnumerator Populate()
     {
         yield return UnPopulate();
-        
+
         var shopData = data.Get<Data>("shopData");
         var entities = new List<Entity>();
         var containerArray = containers;
-        
+
         foreach (var container in containerArray)
         {
             var categoryItems = shopData.Items.FindAll(item => item.category == container.category);
@@ -190,7 +190,7 @@ public class PokeMartRoutine : EventRoutine
                 entityTransform.localEulerAngles = cardContainer.GetChildRotation(entity);
             }
         }
-        
+
         foreach (var item in shopData.Items.Where(item => item.purchased))
         {
             var entity = entities.Find(a => a.data.name == item.cardDataName);
@@ -242,18 +242,18 @@ public class PokeMartRoutine : EventRoutine
     private IEnumerator UnPopulate()
     {
         var entityList = new List<Entity>();
-        
+
         foreach (var container in containers)
         {
             entityList.AddRange(container.container);
             container.container.Clear();
         }
-        
+
         foreach (var entity in entityList)
         {
             CardManager.ReturnToPool(entity);
         }
-        
+
         priceManager.Clear();
         yield return null;
     }
@@ -264,16 +264,16 @@ public class PokeMartRoutine : EventRoutine
         {
             return;
         }
-        
+
         var component = entity.GetComponent<ShopItem>();
         if (component == null)
         {
             return;
         }
-        
+
         var price = component.GetPrice();
         var goldDiff = player.data.inventory.gold.Value - price;
-        
+
         if (goldDiff < 0)
         {
             SfxSystem.OneShot("event:/sfx/ui/deny");
@@ -337,7 +337,7 @@ public class PokeMartRoutine : EventRoutine
         {
             yield return Replace(_nextPokeball, pokeballUpgradeObject);
         }
-        
+
         cardController.enabled = true;
         _nextPokeball.Consumed = true;
         if (!_nextPotion.Consumed)
@@ -395,7 +395,7 @@ public class PokeMartRoutine : EventRoutine
         {
             yield return Replace(_nextPotion, potionUpgradeObject);
         }
-        
+
         cardController.enabled = true;
         _nextPotion.Consumed = true;
         if (!_nextPokeball.Consumed)
@@ -457,12 +457,12 @@ public class PokeMartRoutine : EventRoutine
 
             deck.Insert(cardIndex, upgradedCard);
             clump.Add(AnimateTransform(deckCard, upgradedCard, position));
-            
+
             position.x = (float)(RadiusLength * Math.Cos(AngleIncrement * index + Math.PI) + locationParent.transform.position.x);
             position.y = (float)(RadiusLength * Math.Sin(AngleIncrement * index + Math.PI) + locationParent.transform.position.y);
             index++;
         }
-        
+
         yield return clump.WaitForEnd();
     }
 
@@ -523,7 +523,7 @@ public class PokeMartRoutine : EventRoutine
             }
         }
     }
-    
+
     private static void AdjustStats(CardData deckCard, CardData upgradedCard)
     {
         var originalCard = Mod.GetCard(deckCard.name);
@@ -692,8 +692,7 @@ public class PokeMartRoutine : EventRoutine
         {
             return new Data
             {
-                Items = Items.Select(a => (ShopRoutine.Item)a.Clone()).ToList(),
-                _openCount = _openCount,
+                Items = Items.Select(a => (ShopRoutine.Item)a.Clone()).ToList(), _openCount = _openCount,
             };
         }
     }

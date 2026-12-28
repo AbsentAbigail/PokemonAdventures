@@ -30,7 +30,6 @@ public class TargetConstraintHelper
             constraint.key = key;
             constraint.CustomDataFunc = customDataFunc;
         }, not);
-        
     }
 
     public static TargetConstraintOr IsOfTypes(string[] types, bool not = false)

@@ -20,7 +20,7 @@ public class Lum : IIconBuilder
             .WithTextColour(KeywordColours.DarkLabel)
             .WithTextShadow(KeywordColours.SleepDark)
             .WithTextboxSprite()
-            .WithKeywords(Keywords.Safeguard.Name);
+            .WithKeywords(Safeguard.Name);
     }
 
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();

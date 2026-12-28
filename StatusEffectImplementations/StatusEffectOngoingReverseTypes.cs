@@ -24,7 +24,7 @@ public class StatusEffectOngoingReverseTypes : StatusEffectOngoing
             {
                 continue;
             }
-            
+
             typeEffect.weaknessModifier *= -1;
             typeEffect.resistanceModifier *= -1;
             typeEffect.immunityModifier *= -1;

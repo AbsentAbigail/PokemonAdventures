@@ -147,7 +147,7 @@ public class Pokemon : WildfrostMod
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal"); //GameModeNormal is the standard game mode. 
         gameMode.classes = gameMode.classes.Append(Mod.TryGet<ClassData>(PokemonTribe.Name)).ToArray();
         StopwatchLap("Added tribe in {0} milliseconds");
-        
+
         var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
         var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
         removePassiveEffects?.excluding = removePassiveEffects.excluding
@@ -156,7 +156,7 @@ public class Pokemon : WildfrostMod
             .AddItem(Mod.GetStatus(SurgeAndRaichuPhase2.Name))
             .ToArray();
         StopwatchLap("Modified vanilla things in {0}");
-        
+
         _loadTime += StopWatch.Stop();
         LogHelper.Log($"Finished loading in {_loadTime} milliseconds");
     }
@@ -169,14 +169,14 @@ public class Pokemon : WildfrostMod
     }
 
     private static void CreateCustomCardFrames()
-    { 
+    {
         CardManagerPatches.AddCustomFrame(CardManagerPatches.AncientKey, "Friendly", CustomFrames(CardManagerPatches.AncientKey),
         [
             "Frame",
             "FrameOutline",
             "Mask",
         ]);
-        CardManagerPatches.AddCustomFrame(CardManagerPatches.LegendaryKey, "Friendly", CustomFrames(CardManagerPatches.LegendaryKey, 
+        CardManagerPatches.AddCustomFrame(CardManagerPatches.LegendaryKey, "Friendly", CustomFrames(CardManagerPatches.LegendaryKey,
             [
                 "Mask",
             ]),
@@ -198,7 +198,7 @@ public class Pokemon : WildfrostMod
 
         return dictionary;
     }
-    
+
     private void LoadPokedex()
     {
         var cards = AddressableLoader.groups["CardData"].list.Cast<CardData>();
@@ -228,14 +228,14 @@ public class Pokemon : WildfrostMod
 
         UnloadEvents();
         UnloadFromClasses();
-        
+
         var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
         var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
         removePassiveEffects?.excluding = removePassiveEffects.excluding
             .RemoveFromArray(Mod.GetStatus(ErikaAndVileplumePhase2.Name))
             .RemoveFromArray(Mod.GetStatus(MistyAndStarmiePhase2.Name))
             .RemoveFromArray(Mod.GetStatus(SurgeAndRaichuPhase2.Name));
-        
+
         base.Unload();
 
         var gameMode = Mod.TryGet<GameMode>("GameModeNormal");

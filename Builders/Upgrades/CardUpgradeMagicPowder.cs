@@ -13,7 +13,7 @@ public class CardUpgradeMagicPowder : IUpgradeBuilder
     public DataFileBuilder<CardUpgradeData, CardUpgradeDataBuilder> Builder()
     {
         var type = Types.Psychic;
-        
+
         return new CardUpgradeDataBuilder(Mod.Instance)
             .Create(Name)
             .WithType(CardUpgradeData.Type.Charm)
@@ -26,7 +26,7 @@ public class CardUpgradeMagicPowder : IUpgradeBuilder
                 charm.effects = [Mod.SStack(type.Name)];
                 charm.targetConstraints =
                 [
-                    TargetConstraintHelper.IsOfTypes([type.Name], not: true),
+                    TargetConstraintHelper.IsOfTypes([type.Name], true),
                     TargetConstraintHelper.IsPokemon(),
                 ];
             });

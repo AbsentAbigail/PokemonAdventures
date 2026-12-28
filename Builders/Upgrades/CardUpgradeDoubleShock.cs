@@ -14,7 +14,7 @@ public class CardUpgradeDoubleShock : IUpgradeBuilder
     public DataFileBuilder<CardUpgradeData, CardUpgradeDataBuilder> Builder()
     {
         var type = Types.Electric;
-        
+
         return new CardUpgradeDataBuilder(Mod.Instance)
             .Create(Name)
             .WithType(CardUpgradeData.Type.Charm)
@@ -35,7 +35,7 @@ public class CardUpgradeDoubleShock : IUpgradeBuilder
                 ];
                 charm.scripts =
                 [
-                    new Script<CardScriptRemoveType>($"Remove {type.ReadableName()} Type",script =>
+                    new Script<CardScriptRemoveType>($"Remove {type.ReadableName()} Type", script =>
                     {
                         script.typesToRemove = [type.Keyword()];
                     }),

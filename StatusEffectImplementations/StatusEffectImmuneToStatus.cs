@@ -29,12 +29,12 @@ public class StatusEffectImmuneToStatus : StatusEffectData
         {
             return false;
         }
-        
+
         apply.count -= reduce ? GetAmount() : 0;
 
         if (!reduce || apply.count <= 0)
         {
-            apply.effectData = replaceWith;   
+            apply.effectData = replaceWith;
         }
 
         return false;

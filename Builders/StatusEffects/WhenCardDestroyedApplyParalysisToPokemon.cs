@@ -19,7 +19,7 @@ public class WhenCardDestroyedApplyParalysisToPokemon : IStatusBuilder
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenCardDestroyed>(status =>
             {
                 status.effectToApply = Mod.GetStatus(Paralysis.Name);
-                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self 
+                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self
                                       | StatusEffectApplyX.ApplyToFlags.Allies | StatusEffectApplyX.ApplyToFlags.Enemies;
                 status.mustBeOnBoard = false;
                 status.applyConstraints =

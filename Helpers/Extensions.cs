@@ -106,7 +106,7 @@ public static class Extensions
         {
             return builder.WithCustomFrame(CardManagerPatches.AncientKey);
         }
-        
+
         public CardDataBuilder WithLegendaryFrame()
         {
             return builder.WithCustomFrame(CardManagerPatches.LegendaryKey);
@@ -189,12 +189,23 @@ public static class Extensions
     {
         return constraints.All(constraint => constraint.Check(entity));
     }
-    
+
     extension(RectTransform source)
     {
-        public Vector2 GetSize() => source.rect.size;
-        public float GetWidth() => source.rect.size.x;
-        public float GetHeight() => source.rect.size.y;
+        public Vector2 GetSize()
+        {
+            return source.rect.size;
+        }
+
+        public float GetWidth()
+        {
+            return source.rect.size.x;
+        }
+
+        public float GetHeight()
+        {
+            return source.rect.size.y;
+        }
 
         /// <summary>
         /// Sets the sources RT size to the same as the toCopy's RT size.

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
+
 // ReSharper disable Unity.PerformanceCriticalCodeInvocation
 
 namespace PokemonMod.Helpers;
@@ -36,7 +37,7 @@ public static class UICollector
         floatingText.name = "Text";
         Prefabs.Add(floatingText.name, floatingText);
         floatingText.transform.SetParent(_gameObject.transform, false);
-        
+
         yield return new WaitUntil(() => SceneManager.Loaded.ContainsKey("Town"));
         var backButton = GameObject.Find("Canvas/SafeArea/Back Button").InstantiateKeepName();
         backButton.name = "BackButton";

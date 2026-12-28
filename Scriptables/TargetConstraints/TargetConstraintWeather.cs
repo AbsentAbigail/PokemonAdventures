@@ -13,7 +13,7 @@ public class TargetConstraintWeather : TargetConstraint
         {
             return not;
         }
-        
+
         List<Entity> entities = [.. target.GetAllAllies(), .. target.GetAllEnemies()];
         return entities.Any(entity => entity.data.name == weather.name) != not;
     }

@@ -42,7 +42,7 @@ public class StatusEffectInstantCountUpStatus : StatusEffectInstant
             yield return CountUp(status);
         }
     }
-    
+
     private IEnumerator CountUp(StatusEffectData status)
     {
         yield return StatusEffectSystem.Apply(target, status.applier, status, count);

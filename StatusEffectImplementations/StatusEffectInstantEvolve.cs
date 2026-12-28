@@ -54,7 +54,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
         {
             evolvedForm.customData = target.data.customData;
         }
-        
+
         foreach (var cardUpgradeData in target.data.upgrades)
         {
             if (cardUpgradeData.type == CardUpgradeData.Type.Crown || cardUpgradeData.CanAssign(evolvedForm))
@@ -66,7 +66,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
                 inventory.upgrades.Add(cardUpgradeData.Clone());
             }
         }
-        
+
         var cardIndex = inventory.deck.IndexOf(deckCopy);
         if (inventory.deck.RemoveWhere(deckCard => deckCard.id == target.data.id))
         {
@@ -78,7 +78,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
             priority = 10,
         };
         ActionQueue.Stack(action, true);
-        
+
         CustomStats.AddPokemonEvolved();
         CardDiscoverSystem.instance.DiscoverCard(evolvedForm);
         SaveDeckMidBattleSystem.PromptSave();
@@ -128,7 +128,7 @@ public class StatusEffectInstantEvolve : StatusEffectInstant
         {
             return 0;
         }
-        
+
         card.SetCustomData(key, 0);
         return value;
     }

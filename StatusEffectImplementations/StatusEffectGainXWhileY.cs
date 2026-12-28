@@ -47,7 +47,7 @@ public class StatusEffectGainXWhileY : StatusEffectApplyX
         {
             yield break;
         }
-        
+
         var amount = GetAmount();
 
         if (_currentBonus == amount)

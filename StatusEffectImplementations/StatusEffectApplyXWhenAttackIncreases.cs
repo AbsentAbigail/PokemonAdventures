@@ -31,18 +31,18 @@ public class StatusEffectApplyXWhenAttackIncreases : StatusEffectApplyX
         {
             return;
         }
-        
+
         var difference = currentDamage - _lastDamage;
         _lastDamage = currentDamage;
-        
+
         if (difference < 0)
         {
             return;
         }
-        
+
         ActionQueue.Add(new ActionSequence(Run(GetTargets(), difference)), true);
     }
-    
+
     public override object GetMidBattleData()
     {
         return _lastDamage;

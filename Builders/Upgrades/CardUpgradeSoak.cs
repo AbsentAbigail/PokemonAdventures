@@ -13,7 +13,7 @@ public class CardUpgradeSoak : IUpgradeBuilder
     public DataFileBuilder<CardUpgradeData, CardUpgradeDataBuilder> Builder()
     {
         var type = Types.Water;
-        
+
         return new CardUpgradeDataBuilder(Mod.Instance)
             .Create(Name)
             .WithType(CardUpgradeData.Type.Charm)
@@ -26,7 +26,7 @@ public class CardUpgradeSoak : IUpgradeBuilder
                 charm.effects = [Mod.SStack(type.Name)];
                 charm.targetConstraints =
                 [
-                    TargetConstraintHelper.IsOfTypes([type.Name], not: true),
+                    TargetConstraintHelper.IsOfTypes([type.Name], true),
                     TargetConstraintHelper.IsPokemon(),
                 ];
             });

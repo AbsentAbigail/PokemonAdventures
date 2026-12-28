@@ -14,7 +14,7 @@ public class CardUpgradeBurnUp : IUpgradeBuilder
     public DataFileBuilder<CardUpgradeData, CardUpgradeDataBuilder> Builder()
     {
         var type = Types.Fire;
-        
+
         return new CardUpgradeDataBuilder(Mod.Instance)
             .Create(Name)
             .WithType(CardUpgradeData.Type.Charm)
@@ -30,7 +30,7 @@ public class CardUpgradeBurnUp : IUpgradeBuilder
                 charm.damage = 2;
                 charm.scripts =
                 [
-                    new Script<CardScriptRemoveType>($"Remove {type.ReadableName()} Type",script =>
+                    new Script<CardScriptRemoveType>($"Remove {type.ReadableName()} Type", script =>
                     {
                         script.typesToRemove = [type.Keyword()];
                     }),

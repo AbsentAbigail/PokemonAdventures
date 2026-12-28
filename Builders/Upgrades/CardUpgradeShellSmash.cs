@@ -23,7 +23,8 @@ public class CardUpgradeShellSmash : IUpgradeBuilder
             .InCharmPool()
             .SubscribeToAfterAllBuildEvent(charm =>
             {
-                charm.effects = [
+                charm.effects =
+                [
                     Mod.SStack("Demonize", 2),
                     Mod.SStack("Bonus Damage Equal To Shell"),
                 ];

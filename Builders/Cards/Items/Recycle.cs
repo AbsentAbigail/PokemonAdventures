@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Helpers;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -18,7 +19,8 @@ public class Recycle : ICardBuilder
             .SetSprites(
                 Mod.GetSprite("Recycle"),
                 Mod.GetBackgroundSprite(BackgroundSprites.Pollution))
-            .WithValue(50)
+            .WithValue(70)
+            .InItemPool()
             .SubscribeToAfterAllBuildEvent(card =>
             {
                 card.startWithEffects =

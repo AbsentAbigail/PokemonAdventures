@@ -45,7 +45,8 @@ public class PokemonTribe : IClassBuilder
                     MudBall.Name, MudBall.Name, MudBall.Name,
                     AuxPowerguard.Name, AuxPowerguard.Name,
                     Potion.Name,
-                    RareCandy.Name, Pokeball.Name, Recycle.Name,
+                    RareCandy.Name, Pokeball.Name,
+                    PokemonMerch.Name,
                     BerryBush.Name
                 ).ToList();
                 tribe.startingInventory = inventory;

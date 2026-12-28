@@ -15,7 +15,7 @@ public class LeafGuard : IKeywordBuilder
             .WithTitle("Leaf Guard")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
-            .WithDescription("While Harsh Sunlight is on the board, self and allies are immune to debuffs")
+            .WithDescription("While active, reduce incoming negative status amount to self and allies by <Harsh Sunlights> <Intensity>")
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange);
     }

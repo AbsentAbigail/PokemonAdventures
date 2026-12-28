@@ -26,7 +26,7 @@ public class Meganium : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Grass.Name),
-                    Mod.SStack(OnCardPlayedSunnyTripleOwnAttack.Name),
+                    Mod.SStack(OnCardPlayedSunnyDoubleOwnAttack.Name),
                 ];
                 card.traits =
                 [

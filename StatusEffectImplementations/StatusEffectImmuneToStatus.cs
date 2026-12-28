@@ -11,8 +11,10 @@ public class StatusEffectImmuneToStatus : StatusEffectData
     public bool ignoreInk = false;
     public string[] includeTypes = [];
     public string[] excludeTypes = [];
+    public bool reduce;
 
     public TargetConstraint[] conditions;
+    public ScriptableAmount scriptableAmount;
 
     private bool _removeAfterInk = false;
 
@@ -23,12 +25,24 @@ public class StatusEffectImmuneToStatus : StatusEffectData
 
     public override bool RunApplyStatusEvent(StatusEffectApply apply)
     {
-        if (apply.target == target && conditions.All(constraint => constraint.Check(target)) && CheckStatus(apply.effectData) && CheckInk())
+        if (apply.target != target || !conditions.All(constraint => constraint.Check(target)) || !CheckStatus(apply.effectData) || !CheckInk())
         {
-            apply.effectData = replaceWith;
+            return false;
+        }
+        
+        apply.count -= reduce ? GetAmount() : 0;
+
+        if (!reduce || apply.count <= 0)
+        {
+            apply.effectData = replaceWith;   
         }
 
         return false;
+    }
+
+    public override int GetAmount()
+    {
+        return scriptableAmount ? scriptableAmount.Get(target) : base.GetAmount();
     }
 
     public override bool RunEffectBonusChangedEvent()

@@ -606,6 +606,7 @@
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyGainHealth.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreaseOwnEffects.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSunnyAddGanlonBerryToHand.cs"/>
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSunnyIncreaseOwnAttack.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSunnyIncreaseOwnEffects.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSwapOwnAttackAndCounter.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedSwapOwnAttackAndCounterPlus.cs"/>

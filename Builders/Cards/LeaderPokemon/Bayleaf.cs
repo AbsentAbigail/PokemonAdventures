@@ -27,7 +27,7 @@ public class Bayleef : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Grass.Name),
-                    Mod.SStack(OnCardPlayedSunnyDoubleOwnAttack.Name),
+                    Mod.SStack(OnCardPlayedSunnyIncreaseOwnAttack.Name, 2),
                 ];
                 card.traits =
                 [

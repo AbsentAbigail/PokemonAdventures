@@ -28,7 +28,7 @@ public class Chikorita : ICardBuilder
                 card.startWithEffects =
                 [
                     Mod.SStack(Types.Grass.Name),
-                    Mod.SStack(OnCardPlayedSunnyDoubleOwnAttack.Name),
+                    Mod.SStack(OnCardPlayedSunnyIncreaseOwnAttack.Name),
                 ];
                 card.traits =
                 [

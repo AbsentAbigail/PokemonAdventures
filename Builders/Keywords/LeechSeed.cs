@@ -15,7 +15,7 @@ public class LeechSeed : IKeywordBuilder
             .WithTitle("Leech Seed")
             .WithTitleColour(KeywordColours.Orange)
             .WithShowName(true)
-            .WithDescription($"Dealing {Mod.KeywordTag(Constricted.Name)} damage also increases own <keyword=health>")
+            .WithDescription($"Dealing {Mod.KeywordTag(Constricted.Name)} damage also restores own <keyword=health>")
             .WithBodyColour(KeywordColours.White)
             .WithNoteColour(KeywordColours.Orange)
             .WithCanStack(false);

@@ -18,7 +18,7 @@ public class LeechSeed : IStatusBuilder
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXWhenConstrictedDamageDealt>(status =>
             {
                 status.applyToFlags = StatusEffectApplyX.ApplyToFlags.Self;
-                status.effectToApply = Mod.GetStatus("Increase Max Health");
+                status.effectToApply = Mod.GetStatus("Heal");
                 status.postHit = true;
                 status.applyEqualAmount = true;
             });

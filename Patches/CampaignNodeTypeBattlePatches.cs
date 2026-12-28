@@ -32,6 +32,10 @@ public class CampaignNodeTypeBattlePatches
         {
             yield break;
         }
+        while (rewardList.Count > 3)
+        {
+            rewardList.Remove(rewardList.RandomItem());
+        }
 
         var rewards = new CampaignNodeTypeBoss.RewardData
         {

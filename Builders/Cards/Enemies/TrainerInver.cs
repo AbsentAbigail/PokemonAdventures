@@ -34,9 +34,13 @@ public class TrainerInver : ICardBuilder
                 ];
             })
             .WithBossRewards([
-                Mod.PrefixGuid(CardUpgradeSludge.Name),
-                Mod.PrefixGuid(CardUpgradeSupersonic.Name),
-                Mod.PrefixGuid(CardUpgradeLick.Name),
+                Mod.PrefixGuid(CardUpgradeForestCurse.Name),
+                Mod.PrefixGuid(CardUpgradeTrickOrTreat.Name),
+                Mod.PrefixGuid(CardUpgradeSoak.Name),
+                Mod.PrefixGuid(CardUpgradeMagicPowder.Name),
+                
+                Mod.PrefixGuid(CardUpgradeBurnUp.Name),
+                Mod.PrefixGuid(CardUpgradeDoubleShock.Name),
             ]);
     }
 

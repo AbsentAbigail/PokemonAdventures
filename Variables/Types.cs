@@ -330,6 +330,13 @@ public static class Types
         ],
         ImmuneTypes = [],
     };
+    public static readonly Type Typeless = new(TypelessId)
+    {
+        WeakTypes = [],
+        ResistingTypes = [],
+        ImmuneTypes = [],
+    };
+
 
     private const string NormalId = "NormalType";
     private const string FightingId = "FightingType";
@@ -349,6 +356,7 @@ public static class Types
     private const string DragonId = "DragonType";
     private const string DarkId = "DarkType";
     private const string FairyId = "FairyType";
+    private const string TypelessId = "Typeless";
 
     public static readonly Type[] TypeChart =
     [
@@ -370,6 +378,7 @@ public static class Types
         Dragon,
         Dark,
         Fairy,
+        Typeless,
     ];
 
     public class Type(string name)
@@ -381,7 +390,7 @@ public static class Types
 
         public string ReadableName()
         {
-            return Name.Replace("Type", string.Empty);
+            return Name == TypelessId ? Name : Name.Replace("Type", string.Empty);
         }
 
         public string Keyword()

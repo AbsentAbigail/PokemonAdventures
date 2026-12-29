@@ -474,6 +474,7 @@
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageIfDebuffed.cs"/>
         <Compile Include="Builders\StatusEffects\DollReward.cs"/>
         <Compile Include="Builders\StatusEffects\ErikaAndVileplumePhase2.cs"/>
+        <Compile Include="Builders\StatusEffects\Phase2ErikaAndVileplume.cs" />
         <Compile Include="Builders\StatusEffects\HitAllPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\HitAllPokemonExceptRockSteelGround.cs"/>
         <Compile Include="Builders\StatusEffects\ImmuneToBomDemonizeSpiceFrost.cs"/>
@@ -558,7 +559,7 @@
         <Compile Include="Builders\StatusEffects\Intensity.cs"/>
         <Compile Include="Builders\StatusEffects\MaxRevive.cs"/>
         <Compile Include="Builders\StatusEffects\Metronome.cs"/>
-        <Compile Include="Builders\StatusEffects\MistyAndStarmiePhase2.cs"/>
+        <Compile Include="Builders\StatusEffects\Phase2MistyAndStarmie.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedAddBulletPunchToHand.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedAddFrenzyToDamagedAllies.cs"/>
         <Compile Include="Builders\StatusEffects\OnCardPlayedApplySnowToAllPokemon.cs"/>
@@ -645,7 +646,7 @@
         <Compile Include="Builders\StatusEffects\ShroomResist.cs"/>
         <Compile Include="Builders\StatusEffects\Substitute.cs"/>
         <Compile Include="Builders\StatusEffects\SummonPokeball.cs"/>
-        <Compile Include="Builders\StatusEffects\SurgeAndRaichuPhase2.cs"/>
+        <Compile Include="Builders\StatusEffects\Phase2SurgeAndRaichu.cs" />
         <Compile Include="Builders\StatusEffects\TagTeamJessieAndJames.cs"/>
         <Compile Include="Builders\StatusEffects\TagTeamPunkCouple.cs"/>
         <Compile Include="Builders\StatusEffects\SummonSubstitute.cs"/>

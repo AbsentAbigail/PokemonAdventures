@@ -27,7 +27,7 @@ public class LtSurgeAndRaichu : ICardBuilder
                 [
                     Mod.SStack(Types.Electric.Name),
                     Mod.SStack(WhenCardDestroyedApplyParalysisToPokemon.Name),
-                    Mod.SStack(SurgeAndRaichuPhase2.Name),
+                    Mod.SStack(Phase2SurgeAndRaichu.Name),
                 ];
                 card.traits =
                 [

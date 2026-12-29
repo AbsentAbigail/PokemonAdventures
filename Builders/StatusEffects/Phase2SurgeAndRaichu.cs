@@ -7,7 +7,7 @@ using PokemonMod.Builders.Interfaces;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class SurgeAndRaichuPhase2 : IStatusBuilder
+public class Phase2SurgeAndRaichu : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {

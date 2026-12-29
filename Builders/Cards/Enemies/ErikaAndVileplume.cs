@@ -29,7 +29,7 @@ public class ErikaAndVileplume : ICardBuilder
                     Mod.SStack(Types.Poison.Name),
                     Mod.SStack(OnCardPlayedAddLumBerryToHand.Name),
                     Mod.SStack(WhenBerryPlayedRestoreOwnHealth.Name, 2),
-                    Mod.SStack(ErikaAndVileplumePhase2.Name),
+                    Mod.SStack(Phase2ErikaAndVileplume.Name),
                 ];
                 card.traits =
                 [

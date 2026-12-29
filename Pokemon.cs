@@ -151,9 +151,9 @@ public class Pokemon : WildfrostMod
         var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
         var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
         removePassiveEffects?.excluding = removePassiveEffects.excluding
-            .AddItem(Mod.GetStatus(ErikaAndVileplumePhase2.Name))
-            .AddItem(Mod.GetStatus(MistyAndStarmiePhase2.Name))
-            .AddItem(Mod.GetStatus(SurgeAndRaichuPhase2.Name))
+            .AddItem(Mod.GetStatus(Phase2ErikaAndVileplume.Name))
+            .AddItem(Mod.GetStatus(Phase2MistyAndStarmie.Name))
+            .AddItem(Mod.GetStatus(Phase2SurgeAndRaichu.Name))
             .ToArray();
         StopwatchLap("Modified vanilla things in {0}");
 
@@ -232,9 +232,9 @@ public class Pokemon : WildfrostMod
         var durianCharm = Mod.GetCardUpgrade("CardUpgradeAttackRemoveEffects");
         var removePassiveEffects = durianCharm.scripts.FirstOrDefault(script => script is CardScriptRemovePassiveEffect) as CardScriptRemovePassiveEffect;
         removePassiveEffects?.excluding = removePassiveEffects.excluding
-            .RemoveFromArray(Mod.GetStatus(ErikaAndVileplumePhase2.Name))
-            .RemoveFromArray(Mod.GetStatus(MistyAndStarmiePhase2.Name))
-            .RemoveFromArray(Mod.GetStatus(SurgeAndRaichuPhase2.Name));
+            .RemoveFromArray(Mod.GetStatus(Phase2ErikaAndVileplume.Name))
+            .RemoveFromArray(Mod.GetStatus(Phase2MistyAndStarmie.Name))
+            .RemoveFromArray(Mod.GetStatus(Phase2SurgeAndRaichu.Name));
 
         base.Unload();
 

@@ -28,7 +28,7 @@ public class MistyAndStarmie : ICardBuilder
                     Mod.SStack(Types.Water.Name),
                     Mod.SStack(Types.Psychic.Name),
                     Mod.SStack(WhileActiveFrenzyEqualToAllies.Name),
-                    Mod.SStack(MistyAndStarmiePhase2.Name),
+                    Mod.SStack(Phase2MistyAndStarmie.Name),
                 ];
             })
             .WithBossRewards([

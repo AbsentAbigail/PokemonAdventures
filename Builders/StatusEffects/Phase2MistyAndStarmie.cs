@@ -7,7 +7,7 @@ using PokemonMod.Builders.Interfaces;
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class ErikaAndVileplumePhase2 : IStatusBuilder
+public class Phase2MistyAndStarmie : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
@@ -18,7 +18,7 @@ public class ErikaAndVileplumePhase2 : IStatusBuilder
             .SubscribeToAfterAllBuildEvent<StatusEffectNextPhase>(status =>
             {
                 status.animation = Mod.GetStatusOf<StatusEffectNextPhase>("FinalBossPhase2").animation;
-                status.nextPhase = Mod.GetCard(ErikaAndVileplume2.Name);
+                status.nextPhase = Mod.GetCard(MistyAndStarmie2.Name);
                 status.preventDeath = true;
             });
     }

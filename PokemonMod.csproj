@@ -666,7 +666,6 @@
         <Compile Include="Builders\StatusEffects\TemporaryExplode.cs"/>
         <Compile Include="Builders\StatusEffects\TriggerAgainstWhenDemonizeApplied.cs"/>
         <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffects.cs"/>
-        <Compile Include="Builders\StatusEffects\WhenACardEvolvesIncreaseOwnEffectsWithText.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyHitGainEqualSpice.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyIsKilledDoubleAttack.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAllyRecalledCountDownRedrawBell.cs"/>

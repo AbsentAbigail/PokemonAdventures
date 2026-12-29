@@ -3,6 +3,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using PokemonMod.Builders.Interfaces;
 using PokemonMod.Builders.StatusEffects;
+using PokemonMod.Builders.Traits;
 using PokemonMod.Variables;
 
 namespace PokemonMod.Builders.Cards.Items;
@@ -24,8 +25,12 @@ public class PokemonMerch : ICardBuilder
             {
                 card.startWithEffects =
                 [
-                    Mod.SStack(OnCardPlayedGainBling.Name, 2),
-                    Mod.SStack(WhenACardEvolvesIncreaseOwnEffectsWithText.Name, 2),
+                    Mod.SStack(OnCardPlayedGainBling.Name),
+                    Mod.SStack("MultiHit"),
+                ];
+                card.traits =
+                [
+                    Mod.TStack(PokeMerch.Name),
                 ];
             });
     }

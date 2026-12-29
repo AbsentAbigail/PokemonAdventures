@@ -21,7 +21,7 @@ public class InstantSnowyApplySnow : IStatusBuilder
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectInstantApplyEffectAndUpdate>(status =>
             {
-                status.effectToApply = Mod.GetStatus(BerryWhenHitGainBlock.Name);
+                status.effectToApply = Mod.GetStatus("Snow");
             });
     }
 }

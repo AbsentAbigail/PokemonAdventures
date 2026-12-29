@@ -100,6 +100,7 @@
         <Compile Include="Battles\LassFight.cs"/>
         <Compile Include="Battles\LtSurgeGym.cs"/>
         <Compile Include="Battles\MistyGym.cs"/>
+        <Compile Include="Battles\PryceGym.cs" />
         <Compile Include="Battles\PsychicInver.cs"/>
         <Compile Include="Battles\PunkCoupleFight.cs"/>
         <Compile Include="Battles\TeamRocketFight.cs"/>
@@ -234,12 +235,15 @@
         <Compile Include="Builders\Cards\Enemies\Nidoran.cs"/>
         <Compile Include="Builders\Cards\Enemies\Nidorina.cs"/>
         <Compile Include="Builders\Cards\Enemies\Nidorino.cs"/>
+        <Compile Include="Builders\Cards\Enemies\NinetalesAlola.cs" />
         <Compile Include="Builders\Cards\Enemies\Noctowl.cs"/>
         <Compile Include="Builders\Cards\Enemies\Octillery.cs"/>
         <Compile Include="Builders\Cards\Enemies\Onix.cs"/>
         <Compile Include="Builders\Cards\Enemies\Phanpy.cs"/>
         <Compile Include="Builders\Cards\Enemies\Piloswine.cs"/>
         <Compile Include="Builders\Cards\Enemies\Ponyta.cs"/>
+        <Compile Include="Builders\Cards\Enemies\PryceAndLapras.cs" />
+        <Compile Include="Builders\Cards\Enemies\PryceAndLapras2.cs" />
         <Compile Include="Builders\Cards\Enemies\Pupitar.cs"/>
         <Compile Include="Builders\Cards\Enemies\Quagsire.cs"/>
         <Compile Include="Builders\Cards\Enemies\Rapidash.cs"/>
@@ -247,6 +251,8 @@
         <Compile Include="Builders\Cards\Enemies\Rhydon.cs"/>
         <Compile Include="Builders\Cards\Enemies\Rhyhorn.cs"/>
         <Compile Include="Builders\Cards\Enemies\Rhyperior.cs"/>
+        <Compile Include="Builders\Cards\Enemies\SandshrewAlola.cs" />
+        <Compile Include="Builders\Cards\Enemies\SandslashAlola.cs" />
         <Compile Include="Builders\Cards\Enemies\Seadra.cs"/>
         <Compile Include="Builders\Cards\Enemies\Seel.cs"/>
         <Compile Include="Builders\Cards\Enemies\Shellder.cs"/>
@@ -285,6 +291,7 @@
         <Compile Include="Builders\Cards\Enemies\Venonat.cs"/>
         <Compile Include="Builders\Cards\Enemies\Victreebel.cs"/>
         <Compile Include="Builders\Cards\Enemies\Vileplume.cs"/>
+        <Compile Include="Builders\Cards\Enemies\VulpixAlola.cs" />
         <Compile Include="Builders\Cards\Enemies\Weedle.cs"/>
         <Compile Include="Builders\Cards\Enemies\Weepinbell.cs"/>
         <Compile Include="Builders\Cards\Enemies\Weezing.cs"/>
@@ -473,7 +480,10 @@
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageEqualToFairyTypes.cs"/>
         <Compile Include="Builders\StatusEffects\DealAdditionalDamageIfDebuffed.cs"/>
         <Compile Include="Builders\StatusEffects\DollReward.cs"/>
-        <Compile Include="Builders\StatusEffects\ErikaAndVileplumePhase2.cs"/>
+        <Compile Include="Builders\StatusEffects\InstantApplySafeguard.cs" />
+        <Compile Include="Builders\StatusEffects\InstantMultipleCountDownAndSafeguard.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreasePositiveStatusOfAlliesInRow.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreaseStatusOfAlliesInRow.cs" />
         <Compile Include="Builders\StatusEffects\Phase2ErikaAndVileplume.cs" />
         <Compile Include="Builders\StatusEffects\HitAllPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\HitAllPokemonExceptRockSteelGround.cs"/>
@@ -635,6 +645,7 @@
         <Compile Include="Builders\StatusEffects\OnKillTakeDamage.cs"/>
         <Compile Include="Builders\StatusEffects\ParalysisResist.cs"/>
         <Compile Include="Builders\StatusEffects\PermanentSplash.cs"/>
+        <Compile Include="Builders\StatusEffects\Phase2PryceAndLapras.cs" />
         <Compile Include="Builders\StatusEffects\Redraw.cs"/>
         <Compile Include="Builders\StatusEffects\ReduceSuperEffectiveDamage.cs"/>
         <Compile Include="Builders\StatusEffects\Insomnia.cs"/>
@@ -644,6 +655,7 @@
         <Compile Include="Builders\StatusEffects\RetaliateSoulbound.cs"/>
         <Compile Include="Builders\StatusEffects\Revive.cs"/>
         <Compile Include="Builders\StatusEffects\ShroomResist.cs"/>
+        <Compile Include="Builders\StatusEffects\OnTurnSnowyCountDownAnExtraTime.cs" />
         <Compile Include="Builders\StatusEffects\Substitute.cs"/>
         <Compile Include="Builders\StatusEffects\SummonPokeball.cs"/>
         <Compile Include="Builders\StatusEffects\Phase2SurgeAndRaichu.cs" />
@@ -725,6 +737,9 @@
         <Compile Include="Builders\StatusEffects\WhenSandstormPlayedCountDownAlliedPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\WhenSandstormPlayedReduceCounter.cs"/>
         <Compile Include="Builders\StatusEffects\WhenSnowedGainEqualHealth.cs"/>
+        <Compile Include="Builders\StatusEffects\WhenSnowfallDestroyedCastSnowfall.cs" />
+        <Compile Include="Builders\StatusEffects\WhenSnowfallPlayedApplySafeguardAndCountdownToAllies.cs" />
+        <Compile Include="Builders\StatusEffects\WhenSnowfallPlayedApplySafeguardToAlliesAndSelf.cs" />
         <Compile Include="Builders\StatusEffects\WhenSnowfallPlayedDealEqualDamageToNonIce.cs"/>
         <Compile Include="Builders\StatusEffects\WhenUnitIsKilledApplySleepToRandomEnemy.cs"/>
         <Compile Include="Builders\StatusEffects\WhenAnEnemyTakesShroomDamageGainEqualHealth.cs"/>
@@ -953,6 +968,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXWhenEnemyEntersBattle.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectApplyXBeforeEvolving.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectBadlyShroomed.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectCountDownOnTurnEnd.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectCursola.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectExtraCardReward.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectIncreaseUses.cs"/>

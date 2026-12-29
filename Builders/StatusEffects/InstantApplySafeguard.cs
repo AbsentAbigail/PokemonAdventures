@@ -1,27 +1,24 @@
 ﻿using Deadpan.Enums.Engine.Components.Modding;
 using HarmonyLib;
 using JetBrains.Annotations;
-using PokemonMod.Builders.Cards.Enemies;
 using PokemonMod.Builders.Interfaces;
 
 namespace PokemonMod.Builders.StatusEffects;
 
 [UsedImplicitly]
-public class MistyAndStarmiePhase2 : IStatusBuilder
+public class InstantApplySafeguard : IStatusBuilder
 {
     public DataFileBuilder<StatusEffectData, StatusEffectDataBuilder> Builder()
     {
         return new StatusEffectDataBuilder(Mod.Instance)
-            .Create<StatusEffectNextPhase>(Name)
-            .WithStackable(false)
+            .Create<StatusEffectInstantApplyEffect>(Name)
+            .WithStackable(true)
             .WithCanBeBoosted(false)
-            .SubscribeToAfterAllBuildEvent<StatusEffectNextPhase>(status =>
+            .SubscribeToAfterAllBuildEvent<StatusEffectInstantApplyEffect>(status =>
             {
-                status.animation = Mod.GetStatusOf<StatusEffectNextPhase>("FinalBossPhase2").animation;
-                status.nextPhase = Mod.GetCard(MistyAndStarmie2.Name);
-                status.preventDeath = true;
+                status.effectToApply = Mod.GetStatus(Safeguard.Name);
             });
     }
-
+    
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;
 }

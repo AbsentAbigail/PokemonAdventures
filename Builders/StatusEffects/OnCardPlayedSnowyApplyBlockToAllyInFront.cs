@@ -15,13 +15,13 @@ public class OnCardPlayedSnowyApplyBlockToAllyInFront : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectApplyXOnCardPlayed>(Name)
-            .WithText($"{Mod.KeywordTag(Snowy.Name)}: Apply <{{a}}><keyword=block> to allies in row")
+            .WithText($"{Mod.KeywordTag(Snowy.Name)}: Apply <{{a}}><keyword=block> to ally in front")
             .WithStackable(true)
             .WithCanBeBoosted(true)
             .SubscribeToAfterAllBuildEvent<StatusEffectApplyXOnCardPlayed>(status =>
             {
                 status.effectToApply = Mod.GetStatus("Block");
-                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.AlliesInRow;
+                status.applyToFlags = StatusEffectApplyX.ApplyToFlags.AllyInFrontOf;
                 status.applyConstraints =
                 [
                     TargetConstraintHelper.WeatherActive(Snowfall.Name),

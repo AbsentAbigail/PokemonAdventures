@@ -17,6 +17,7 @@ public static class Battles
         // Fight 3
         MistyGym.AddBattle();
         ErikaGym.AddBattle();
+        PryceGym.AddBattle();
 
         // Fight 4
         BikerFight.AddBattle();
@@ -30,7 +31,7 @@ public static class Battles
         LtSurgeGym.AddBattle();
 
         // Fight 7
-        // TeamRocketFight.AddBattle();
+        TeamRocketFight.AddBattle();
         PsychicInver.AddBattle();
 
         // Eye of the Storm

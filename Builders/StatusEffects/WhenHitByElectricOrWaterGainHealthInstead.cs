@@ -15,7 +15,7 @@ public class WhenHitByElectricOrWaterGainHealthInstead : IStatusBuilder
     {
         return new StatusEffectDataBuilder(Mod.Instance)
             .Create<StatusEffectWhenHitRestoreHealthInstead>(Name)
-            .WithText($"When hit by a <sprite name={Types.Water.Keyword()}> or <sprite name={Types.Electric.Keyword()}> Pokemon, restore equal <keyword=health> instead")
+            .WithText($"When hit by a <sprite name={Types.Water.Keyword()}> or <sprite name={Types.Electric.Keyword()}> Pokemon, gain equal <keyword=health> instead")
             .WithStackable(false)
             .WithCanBeBoosted(false)
             .SubscribeToAfterAllBuildEvent<StatusEffectWhenHitRestoreHealthInstead>(status =>

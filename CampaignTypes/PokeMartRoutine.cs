@@ -220,7 +220,6 @@ public class PokeMartRoutine : EventRoutine
             pokeballPriceText.transform.SetScaleY(1f);
 
             pokeballUpgradeSlot.pop.keywords = [Mod.GetKeyword(_nextPokeball.KeywordName)];
-            pokeballUpgradeSlot.image.sprite = Mod.GetCard(_nextPokeball.UpgradeTo).mainSprite;
         }
         if (!_nextPotion.Consumed)
         {
@@ -231,7 +230,6 @@ public class PokeMartRoutine : EventRoutine
             potionPriceText.transform.SetScaleX(1f);
             potionPriceText.transform.SetScaleY(1f);
             potionUpgradeSlot.pop.keywords = [Mod.GetKeyword(_nextPotion.KeywordName)];
-            potionUpgradeSlot.image.sprite = Mod.GetCard(_nextPotion.UpgradeTo).mainSprite;
         }
 
         backButton.GetComponentInChildren<Button>().onClick.SetPersistentListenerState(0, UnityEventCallState.Off);
@@ -318,7 +316,7 @@ public class PokeMartRoutine : EventRoutine
 
     private IEnumerator UpgradePokeballRoutine()
     {
-        pokeballUpgradeSlot.image.enabled = false;
+        pokeballUpgradeSlot.image.sprite = pokeballUpgradeSlot.soldSprite;
         promptUpgradePokeball = false;
         SfxSystem.OneShot("event:/sfx/location/shop/buying");
         cardController.enabled = false;
@@ -376,7 +374,7 @@ public class PokeMartRoutine : EventRoutine
 
     private IEnumerator UpgradePotionRoutine()
     {
-        potionUpgradeSlot.image.enabled = false;
+        potionUpgradeSlot.image.sprite = potionUpgradeSlot.soldSprite;
         promptUpgradePotion = false;
         SfxSystem.OneShot("event:/sfx/location/shop/buying");
         cardController.enabled = false;

@@ -148,7 +148,8 @@ public static class UICollector
 
         pokeballUpgradeSlot.pop = pokeballUpgrade.AddComponent<CardPopUpTarget>();
         pokeballUpgradeSlot.image = pokeballUpgrade.AddComponent<Image>();
-        pokeballUpgradeSlot.image.preserveAspect = true;
+        pokeballUpgradeSlot.image.sprite = Mod.GetEventSprite("PokeballUpgrade");
+        pokeballUpgradeSlot.soldSprite = Mod.GetEventSprite("ComeBackLater");
         pokeballUpgradeSlot.pop.keywords = [];
 
 
@@ -162,7 +163,8 @@ public static class UICollector
 
         potionUpgradeSlot.pop = potionUpgrade.AddComponent<CardPopUpTarget>();
         potionUpgradeSlot.image = potionUpgrade.AddComponent<Image>();
-        potionUpgradeSlot.image.preserveAspect = true;
+        potionUpgradeSlot.image.sprite = Mod.GetEventSprite("PotionUpgrade");
+        potionUpgradeSlot.soldSprite = Mod.GetEventSprite("ComeBackLater");
         potionUpgradeSlot.pop.keywords = [];
 
 

@@ -26,6 +26,9 @@ public class UpgradeSlot : MonoBehaviour
         yield break;
     }
 
+    private readonly Vector3 _hoverScale = new(0.003f, 0.003f, 0f);
+    private Vector3? _originalScale;
+    
     public void Hover()
     {
         if (hover || !enabled || running)
@@ -33,6 +36,8 @@ public class UpgradeSlot : MonoBehaviour
             return;
         }
         hover = true;
+        _originalScale ??= image.transform.localScale;
+        LeanTween.scale(image.gameObject, _originalScale.Value + _hoverScale, 0.05f);
         pop.Pop();
     }
 
@@ -43,6 +48,7 @@ public class UpgradeSlot : MonoBehaviour
             return;
         }
         hover = false;
+        LeanTween.scale(image.gameObject, _originalScale!.Value, 0.05f);
         pop.UnPop();
     }
 }

@@ -125,6 +125,7 @@
         <Compile Include="Builders\Cards\Companions\Corsola.cs"/>
         <Compile Include="Builders\Cards\Companions\CorsolaGalar.cs"/>
         <Compile Include="Builders\Cards\Companions\Cursola.cs"/>
+        <Compile Include="Builders\Cards\Companions\Ditto.cs" />
         <Compile Include="Builders\Cards\Companions\DomeFossil.cs"/>
         <Compile Include="Builders\Cards\Companions\Flaaffy.cs"/>
         <Compile Include="Builders\Cards\Companions\Gastly.cs"/>
@@ -407,7 +408,7 @@
         <Compile Include="Builders\Icons\BadlyShroomed.cs"/>
         <Compile Include="Builders\Icons\Burn.cs"/>
         <Compile Include="Builders\Icons\Constricted.cs"/>
-        <Compile Include="Builders\Icons\Lum.cs"/>
+        <Compile Include="Builders\Icons\Safeguard.cs" />
         <Compile Include="Builders\Icons\Paralysis.cs"/>
         <Compile Include="Builders\Icons\ParalysisResist.cs"/>
         <Compile Include="Builders\Icons\ShroomResist.cs"/>
@@ -482,8 +483,10 @@
         <Compile Include="Builders\StatusEffects\DollReward.cs"/>
         <Compile Include="Builders\StatusEffects\InstantApplySafeguard.cs" />
         <Compile Include="Builders\StatusEffects\InstantMultipleCountDownAndSafeguard.cs" />
+        <Compile Include="Builders\StatusEffects\InstantTransform.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreasePositiveStatusOfAlliesInRow.cs" />
         <Compile Include="Builders\StatusEffects\OnCardPlayedSnowyIncreaseStatusOfAlliesInRow.cs" />
+        <Compile Include="Builders\StatusEffects\OnCardPlayedTransformIntoFrontEnemy.cs" />
         <Compile Include="Builders\StatusEffects\Phase2ErikaAndVileplume.cs" />
         <Compile Include="Builders\StatusEffects\HitAllPokemon.cs"/>
         <Compile Include="Builders\StatusEffects\HitAllPokemonExceptRockSteelGround.cs"/>
@@ -659,6 +662,7 @@
         <Compile Include="Builders\StatusEffects\Substitute.cs"/>
         <Compile Include="Builders\StatusEffects\SummonPokeball.cs"/>
         <Compile Include="Builders\StatusEffects\Phase2SurgeAndRaichu.cs" />
+        <Compile Include="Builders\StatusEffects\SummonTransform.cs" />
         <Compile Include="Builders\StatusEffects\TagTeamJessieAndJames.cs"/>
         <Compile Include="Builders\StatusEffects\TagTeamPunkCouple.cs"/>
         <Compile Include="Builders\StatusEffects\SummonSubstitute.cs"/>
@@ -984,6 +988,7 @@
         <Compile Include="StatusEffectImplementations\StatusEffectInstantMoveToHand.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentlyIncreaseStat.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantPermanentTrait.cs"/>
+        <Compile Include="StatusEffectImplementations\StatusEffectInstantTransform.cs" />
         <Compile Include="StatusEffectImplementations\StatusEffectInstantSummonSubstitute.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectInstantTransferStatus.cs"/>
         <Compile Include="StatusEffectImplementations\StatusEffectLoseHealthWhenPlayed.cs"/>

@@ -7,7 +7,8 @@ namespace PokemonMod.StatusEffectImplementations;
 
 public class StatusEffectSubstitute : StatusEffectData
 {
-    private const string Key = "substitute";
+    public const string Key = "substitute";
+    public const string TransformKey = "transform";
     private static CardContainer ReserveContainer => References.Player.reserveContainer;
 
     public override void Init()
@@ -32,7 +33,8 @@ public class StatusEffectSubstitute : StatusEffectData
             yield break;
         }
 
-        var localisedString = Mod.GetLocalizedString("BreakSubstitute");
+        target.data.TryGetCustomData(TransformKey, out var transform, false);
+        var localisedString = transform ? Mod.GetLocalizedString("BreakTransform") : Mod.GetLocalizedString("BreakSubstitute");
         FindObjectOfType<BattleLogSystem>()?.Log(localisedString, BattleLogType.Debuff, BattleLogSystem.GetBattleEntity(target));
 
         const float animationTime = 0.4f;

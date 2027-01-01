@@ -73,7 +73,7 @@ public class StatusEffectInstantSummonSubstitute : StatusEffectInstantSummon
             .. target.traits.Select(trait => new CardData.TraitStacks(trait.data, trait.count)),
         ];
 
-        cardData.SetCustomData("substitute", target.data.id);
+        cardData.SetCustomData(StatusEffectSubstitute.Key, target.data.id);
         return cardData;
     }
 

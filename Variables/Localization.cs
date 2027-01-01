@@ -56,5 +56,8 @@ public static class Localization
         uiText.SetString("SummonSubstitute", "{0} hid behind a substitute!");
         uiText.SetString("BreakSubstitute", "{0}'s substitute broke!");
         uiText.SetString("NotEnoughHealthSubstitute", "{0} did not have enough health to make a substitute");
+        
+        uiText.SetString("SummonTransform", "{0} transformed into {1}!");
+        uiText.SetString("BreakTransform", "{0}'s transform wore off!");
     }
 }

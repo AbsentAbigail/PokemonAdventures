@@ -55,23 +55,24 @@ public class LinkCableScript : CardScript
         yield return _sequence.Run();
 
         var cardData = _selected.data.Clone();
-        if (References.PlayerData.inventory.deck.Contains(target))
+        var inDeck = false;
+        var inventory = References.PlayerData.inventory; 
+        if (inventory.deck.Contains(target))
         {
-            References.PlayerData.inventory.deck.Add(cardData);
+            inDeck = true;
+            inventory.deck.Insert(inventory.deck.IndexOf(target), cardData);
         }
         else
         {
-            References.PlayerData.inventory.reserve.Add(cardData);
+            inventory.reserve.Insert(inventory.reserve.IndexOf(target), cardData);
         }
-
-        var card = CardManager.Get(cardData, _cardController, References.Player,
-            false,
-            true);
-        References.instance.StartCoroutine(Animation(target, card));
 
         _selected = null;
 
         _cardContainer?.ClearAndDestroyAllImmediately();
+
+        var card = CardManager.Get(cardData, _cardController, References.Player, false, true);
+        yield return Animation(target, card, inDeck);
 
         cardController.canPress = false;
         cardController.pressEvent.RemoveListener(ChooseCard);
@@ -81,6 +82,41 @@ public class LinkCableScript : CardScript
         CinemaBarSystem.Out();
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
+    private static IEnumerator Animation(CardData target, Card newCard, bool inDeck)
+    {
+        var original = FindObjectsOfType<Entity>().FirstOrDefault(entity => entity.data == target);
+        var position = original!.gameObject.transform.position;
+        var cardSize = newCard.transform.localScale;
+        LeanTween.scale(newCard.gameObject, Vector3.zero, 0f);
+        LeanTween.move(newCard.gameObject, position, 0f);
+        original.flipper.FlipDown();
+        yield return new WaitForSeconds(0.5f);
+        
+        var deckDisplaySequence = FindObjectOfType<DeckDisplaySequence>();
+        if (deckDisplaySequence is null)
+        {
+            yield break;
+        }
+
+        var list = (inDeck ? deckDisplaySequence.activeCardsGroup : deckDisplaySequence.reserveCardsGroup).GetGrid(newCard);
+        list.Insert(list.IndexOf(original), newCard.entity);
+        
+        CardScriptDestroyCard.RemoveFromDeck(target);
+        original.RemoveFromContainers();
+        original.display.GetCanvas().sortingLayerName = "Inspect";
+
+        CardManager.ReturnToPool(original.gameObject.GetComponent<Card>());
+        
+        yield return newCard.UpdateData();
+        newCard.entity.flipper.FlipDownInstant();
+        LeanTween.scale(newCard.gameObject, cardSize, 0f);
+        newCard.entity.flipper.FlipUp();
+        yield return new WaitForSeconds(0.5f);
+        
+        deckDisplaySequence.UpdatePositions();
+    }
+    
     private static void ChooseCard(Entity entity)
     {
         _selected = entity;
@@ -166,41 +202,5 @@ public class LinkCableScript : CardScript
         var scroller = parentObject.GetOrAdd<Scroller>(); // Scroll with mouse
         parentObject.GetOrAdd<ScrollToNavigation>().scroller = scroller; // Scroll with controllers
         parentObject.GetOrAdd<TouchScroller>().scroller = scroller; // Scroll with touchscreen
-    }
-
-    // Copied from Pokefrosts CardScriptCopy
-    // ReSharper disable Unity.PerformanceAnalysis
-    private static IEnumerator Animation(CardData target, Card card)
-    {
-        var original = FindObjectsOfType<Entity>().FirstOrDefault(entity => entity.data == target);
-        var position = original!.gameObject.transform.position;
-        // var animation = VFXHelper.VFX.TryPlayEffect("trade", position, Vector3.zero);
-        // LeanTween.scale(animation, Vector3.one, 0.1f);
-        var cardSize = card.transform.localScale;
-        LeanTween.scale(card.gameObject, Vector3.zero, 0f);
-        LeanTween.move(card.gameObject, position, 0f);
-        LeanTween.scale(original.gameObject, Vector3.zero, 0.5f);
-        yield return new WaitForSeconds(0.2f);
-
-        CardScriptDestroyCard.RemoveFromDeck(target);
-        original.RemoveFromContainers();
-        original.display.GetCanvas().sortingLayerName = "Inspect";
-
-        yield return card.UpdateData();
-        LeanTween.scale(card.gameObject, cardSize, 0.5f);
-        yield return new WaitForSeconds(0.5f);
-        card.entity.curveAnimator.Ping();
-
-
-        var deckDisplaySequence = FindObjectOfType<DeckDisplaySequence>();
-        if (deckDisplaySequence is null)
-        {
-            yield break;
-        }
-
-        deckDisplaySequence.activeCardsGroup.GetGrid(card).Add(card.entity);
-
-        CardManager.ReturnToPool(original.gameObject.GetComponent<Card>());
-        deckDisplaySequence.UpdatePositions();
     }
 }

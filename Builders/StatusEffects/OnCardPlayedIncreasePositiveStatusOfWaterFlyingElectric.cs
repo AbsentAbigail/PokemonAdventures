@@ -25,9 +25,11 @@ public class OnCardPlayedIncreasePositiveStatusOfWaterFlyingElectric : IStatusBu
 
                 status.applyConstraints =
                 [
-                    TargetConstraintHelper.HasStatus(Types.Water.Name),
-                    TargetConstraintHelper.HasStatus(Types.Electric.Name),
-                    TargetConstraintHelper.HasStatus(Types.Flying.Name),
+                    TargetConstraintHelper.IsOfTypes([
+                        Types.Water.Name,
+                        Types.Electric.Name,
+                        Types.Flying.Name,
+                    ]),
                 ];
             });
     }

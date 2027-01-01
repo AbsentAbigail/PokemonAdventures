@@ -13,13 +13,13 @@ public class Safeguard : IKeywordBuilder
         return new KeywordDataBuilder(Mod.Instance)
             .Create(Name)
             .WithTitle("Safeguard")
-            .WithTitleColour(KeywordColours.Orange)
+            .WithTitleColour(KeywordColours.Safeguard)
             .WithDescription("""
                              When debuffed, <keyword=cleanse>
                              |Counts down when activated
                              """)
             .WithBodyColour(KeywordColours.White)
-            .WithNoteColour(KeywordColours.Orange)
+            .WithNoteColour(KeywordColours.Safeguard)
             .WithCanStack(true);
     }
 

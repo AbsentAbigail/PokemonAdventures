@@ -27,6 +27,10 @@ public static class KeywordColours
     public static readonly Color BurnLight = Color(255, 182, 109);
     public static readonly Color SleepDark = Color(62, 51, 118);
     public static readonly Color SleepLight = Color(161, 193, 235);
+    public static readonly Color Safeguard = Color(102, 222, 190);
+    public static readonly Color SafeguardLabel = Color(232, 252, 248);
+
+    public static readonly Color ShadowPokemon = Color(154, 120, 167);
 
     private static Color Color(int r, int g, int b)
     {

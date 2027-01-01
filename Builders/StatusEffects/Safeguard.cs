@@ -17,7 +17,7 @@ public class Safeguard : IStatusBuilder
             .Create<StatusEffectLumBerry>(Name)
             .WithStackable(true)
             .WithCanBeBoosted(false)
-            .WithType("lum")
+            .WithType("safeguard")
             .SubscribeToAfterAllBuildEvent<StatusEffectLumBerry>(status =>
             {
                 status.doNothing = Mod.GetStatus(InstantDoNothing.Name);
@@ -28,7 +28,7 @@ public class Safeguard : IStatusBuilder
                     TargetConstraintHelper.General<TargetConstraintIsUnit>(),
                 ];
             })
-            .Subscribe_WithStatusIcon("lum");
+            .Subscribe_WithStatusIcon("safeguard");
     }
 
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name;

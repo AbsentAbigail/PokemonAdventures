@@ -8,19 +8,19 @@ using WildfrostHopeMod.VFX;
 namespace PokemonMod.Builders.Icons;
 
 [UsedImplicitly]
-public class Lum : IIconBuilder
+public class Safeguard : IIconBuilder
 {
     public DataFileBuilder<_StatusIconData, StatusIconBuilder> Builder()
     {
         return new StatusIconBuilder(Mod.Instance)
             .Create(Name,
-                "lum",
-                Mod.GetIconSprite("lum"))
+                "safeguard",
+                Mod.GetIconSprite("safeguard"))
             .WithIconGroupName(StatusIconBuilder.IconGroups.health)
             .WithTextColour(KeywordColours.DarkLabel)
-            .WithTextShadow(KeywordColours.SleepDark)
+            .WithTextShadow(KeywordColours.SafeguardLabel)
             .WithTextboxSprite()
-            .WithKeywords(Safeguard.Name);
+            .WithKeywords(Keywords.Safeguard.Name);
     }
 
     public static string Name { get; } = AccessTools.GetOutsideCaller().DeclaringType!.Name.ToLower();

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using PokemonMod.Helpers;
+using WildfrostHopeMod.VFX;
 
 namespace PokemonMod.StatusEffectImplementations;
 
@@ -38,6 +39,7 @@ internal class StatusEffectLumBerry : StatusEffectData
             yield break;
         }
 
+        VFXHelper.VFX.TryPlayEffect("safeguard", target.gameObject.transform.position, target.transform.lossyScale, GIFLoader.PlayType.oneshotAnimation);
         _isActive = true;
     }
 

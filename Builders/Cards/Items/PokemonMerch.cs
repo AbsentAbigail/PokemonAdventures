@@ -19,7 +19,7 @@ public class PokemonMerch : ICardBuilder
             .NeedsTarget(false)
             .SetSprites(
                 Mod.GetSprite("PokemonMerch"),
-                Mod.GetBackgroundSprite(BackgroundSprites.Pokeball))
+                Mod.GetBackgroundSprite(BackgroundSprites.Surge))
             .WithValue(50)
             .SubscribeToAfterAllBuildEvent(card =>
             {

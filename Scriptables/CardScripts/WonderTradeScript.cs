@@ -1,45 +1,43 @@
 ﻿using System.Collections;
 using PokemonMod.Variables;
+using UnityEngine;
 
 namespace PokemonMod.Scriptables.CardScripts;
 
 public class WonderTradeScript : CardScript
 {
-    private static CardControllerDeck _cardController;
-
     public override void Run(CardData target)
     {
-        _cardController = FindObjectOfType<CardControllerDeck>();
-
         string[] pool =
         [
             .. CardPools.GetFullPool(CardPools.BabyKey),
             .. CardPools.GetFullPool(CardPools.LegendaryKey),
         ];
-        var cardData = Mod.GetCard(pool.RandomItem());
+        var cardData = Mod.GetCard(pool.RandomItem()).Clone();
 
+        var inDeck = false;
         if (References.PlayerData.inventory.deck.Contains(target))
         {
+            inDeck = true;
             References.PlayerData.inventory.deck.Add(cardData);
         }
         else
         {
             References.PlayerData.inventory.reserve.Add(cardData);
         }
-
         CardScriptDestroyCard.RemoveFromDeck(target);
-        CardScriptDestroyCard.DestroyEntities(target);
 
-        var card = CardManager.Get(cardData, _cardController, References.Player,
-            false,
-            true);
-        References.instance.StartCoroutine(Animation(card));
+        var card = CardManager.Get(cardData, FindObjectOfType<CardControllerDeck>(), References.Player, inPlay: false, isPlayerCard: true);
+
+        References.instance.StartCoroutine(Animation(target, card, inDeck));
     }
 
     // Copied from Pokefrosts CardScriptCopy
     // ReSharper disable Unity.PerformanceAnalysis
-    private static IEnumerator Animation(Card card)
+    private static IEnumerator Animation(CardData original, Card card, bool inDeck)
     {
+        yield return new WaitForSeconds(1f);
+
         yield return card.UpdateData();
 
         var deckDisplaySequence = FindObjectOfType<DeckDisplaySequence>();
@@ -48,15 +46,24 @@ public class WonderTradeScript : CardScript
             yield break;
         }
 
-        if (References.PlayerData.inventory.deck.Contains(card.entity.data))
-        {
-            deckDisplaySequence.activeCardsGroup.GetGrid(card).Add(card.entity);
-        }
-        else
-        {
-            deckDisplaySequence.reserveCardsGroup.GetGrid(card).Add(card.entity);
-        }
-
+        DestroyEntity(original);
+        var entity = card.entity;
+        (inDeck ? deckDisplaySequence.activeCardsGroup : deckDisplaySequence.reserveCardsGroup).GetGrid(card).Add(entity);
         deckDisplaySequence.UpdatePositions();
+    }
+
+    private static void DestroyEntity(CardData target)
+    {
+        foreach (var entity in FindObjectsOfType<Entity>())
+        {
+            if (entity.data != target)
+            {
+                continue;
+            }
+            
+            entity.RemoveFromContainers();
+            entity.display.GetCanvas().sortingLayerName = "Inspect";
+            CardManager.ReturnToPool((Card)entity.display);
+        }
     }
 }
